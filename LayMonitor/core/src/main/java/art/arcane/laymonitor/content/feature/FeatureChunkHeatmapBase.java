@@ -71,6 +71,11 @@ abstract class FeatureChunkHeatmapBase extends LayMonitorFeature implements LayM
     return current;
   }
 
+  /** Returns the normalized chunk score used by this feature's local heatmap renderer. */
+  public final double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
+    return renderer().scoreChunk(world, chunkX, chunkZ);
+  }
+
   @Override
   public int chunkPixelSize() {
     return chunkPixelSize;

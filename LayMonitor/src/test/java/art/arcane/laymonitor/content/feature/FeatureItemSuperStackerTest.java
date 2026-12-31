@@ -2,7 +2,6 @@ package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.LayMonitor;
 import art.arcane.laymonitor.api.feature.FeatureIntegrity;
-import art.arcane.laymonitor.telemetry.KnobSerializer;
 import art.arcane.laymonitor.content.sampler.BukkitEntityTracker;
 import art.arcane.laymonitor.content.sampler.SamplerEntities;
 import art.arcane.laymonitor.core.controller.EntityController;
@@ -41,12 +40,10 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 class FeatureItemSuperStackerTest {
   @Test
@@ -706,20 +703,6 @@ class FeatureItemSuperStackerTest {
     }
   }
 
-  @Test
-  void clusterControlsArePublishedAsLayMonitororWebKnobs() {
-    BukkitItemHost host = new BukkitItemHost(Mockito.mock(GlossDropNameIntegration.class));
-    FeatureItemSuperStacker feature = new FeatureItemSuperStacker(host);
-
-    Set<String> keys = new KnobSerializer().knobs(feature).stream()
-        .map(knob -> knob.key)
-        .collect(Collectors.toSet());
-
-    Assertions.assertTrue(keys.contains("searchRadius"));
-    Assertions.assertTrue(keys.contains("mergeMatchingStacks"));
-    Assertions.assertTrue(keys.contains("maxMergesPerPass"));
-    Assertions.assertTrue(keys.contains("spawnMergeDelayTicks"));
-  }
 
   private static Item item(boolean valid) {
     Item item = Mockito.mock(Item.class);

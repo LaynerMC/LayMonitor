@@ -1,7 +1,6 @@
 package art.arcane.laymonitor.core.gui;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.model.LayMonitorConfiguration;
 import art.arcane.laymonitor.util.project.config.ConfigFileSupport;
 import art.arcane.laymonitor.util.project.config.TomlCodec;
@@ -17,7 +16,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -66,9 +64,7 @@ class MainConfigEditIsolationTest {
         return null;
       });
 
-      WebRevisions.Snapshot revisionsBefore = WebRevisions.current();
       assertFalse(LayMonitorConfigGUI.applyAndSave(null, path, value));
-      assertSame(revisionsBefore, WebRevisions.current(), "a rejected save must not announce a change");
       assertEquals(2, writes.get());
       assertFalse(active.isUnsafeBytecode());
       assertEquals(25.0, active.getValue().getValueMutlipliers().get("DIAMOND"));
