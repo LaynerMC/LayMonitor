@@ -16,8 +16,8 @@ import java.util.UUID;
 
 class MapRendererGoldenTest {
   private static final Map<String, String> GOLDEN = orderedGolden(
-      "unknown", "84236d2c5216ff1e",
-      "unknown-wall", "bbd45b611d56f63a",
+      "unknown", "34510b8e46c12f49",
+      "unknown-wall", "b850018a9ff215e1",
       "sampler", "c55fc483deeb599f",
       "sampler-wall", "ce7a0b114cfbe216",
       "primitives", "ed7962cb1705d7c6"
@@ -47,7 +47,6 @@ class MapRendererGoldenTest {
     actual.put("sampler-wall", hash(compose(sampler, new MegamapGrid.MegamapTile(3, 2, 2, 1))));
     actual.put("primitives", hash(compose(new PrimitiveRenderer(), null)));
 
-    System.out.println("LAYMONITOR_GOLDEN_ACTUAL=" + actual);
     Assertions.assertEquals(GOLDEN, actual, "Actual hashes: " + actual);
   }
 

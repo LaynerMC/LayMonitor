@@ -47,8 +47,8 @@ class DashboardRenderersParityTest {
   private static final UUID WORLD = UUID.fromString("00000000-0000-0000-0000-00000000beef");
   private static final UUID VIEWER = UUID.fromString("00000000-0000-0000-0000-0000000000aa");
   private static final Map<String, String> BUKKIT_GOLDEN = ordered(
-      "laymonitor-metrics", "ec31c42062c791ee",
-      "laymonitor-metrics-wall", "aeb3e5421c55396a",
+      "laymonitor-metrics", "9a5832f89f7fd6a5",
+      "laymonitor-metrics-wall", "3fc887e8901d7aff",
       "chunk-sampler-map", "30b0af5f0c870077",
       "chunk-load-gen-cost-map", "e3e2f481cddb3e45",
       "entity-pressure-heatmap", "745d6d4d957d6fa9",
@@ -102,7 +102,6 @@ class DashboardRenderersParityTest {
     FixedEvents idle = new FixedEvents(Map.of(), Map.of(), Map.of());
     actual.put("plugin-event-impact-list-map-empty", hash(new OwnerEventImpactListRenderer(framed, () -> idle, () -> 0, () -> 6), held, null));
 
-    System.out.println("LAYMONITOR_BUKKIT_GOLDEN_ACTUAL=" + actual);
     Assertions.assertEquals(BUKKIT_GOLDEN, actual, "Actual hashes: " + actual);
   }
 

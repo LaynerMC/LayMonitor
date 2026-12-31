@@ -1,6 +1,7 @@
 package art.arcane.laymonitor.content.directorcommand;
 
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
+import art.arcane.laymonitor.localization.catalog.CommandMessages;
 import art.arcane.laymonitor.platform.LayMonitorCommandSender;
 import art.arcane.volmlib.util.diagnostics.BukkitDebugMessages;
 import art.arcane.volmlib.util.director.help.DirectorMiniMenu;
@@ -206,7 +207,7 @@ public final class DebugDump {
     }
     if (!result.url().isEmpty()) {
       URI url = URI.create(result.url());
-      entries.add(themed(text(sender, BukkitDebugMessages.UPLOADED_AS, MessageArgument.untrusted("plugin", name),
+      entries.add(themed(text(sender, CommandMessages.DEBUG_DUMP_UPLOADED_AS, MessageArgument.untrusted("plugin", name),
           MessageArgument.untrusted("version", version)), THEME.description()));
       entries.add(action(text(sender, BukkitDebugMessages.OPEN_LABEL, MessageArgument.untrusted("url", url)),
           text(sender, BukkitDebugMessages.OPEN_DESCRIPTION), url.toString()).clickOpenUrl(url));

@@ -6,6 +6,7 @@ import art.arcane.volmlib.util.localization.TextKey;
 public final class CommandMessages {
   public static final TextKey DEBUG_DUMP_DESCRIPTION = TextKey.of("command.description.debugdump", "Create and optionally upload a diagnostic report");
   public static final TextKey DEBUG_DUMP_UPLOAD = TextKey.of("command.parameter.debugdump_upload", "Upload the report to mclo.gs");
+  public static final TextKey DEBUG_DUMP_UPLOADED_AS = TextKey.of("command.runtime.debugdump.uploaded_as", "⇀ Uploaded as LaynerMC - {plugin} - v{version}.");
   public static final TextKey ROOT_DESCRIPTION = TextKey.of("command.description.root", "The root LayMonitor command");
   public static final TextKey LANGUAGE_DESCRIPTION = TextKey.of("command.description.language", "Choose your language or the server language");
   public static final TextKey MONITOR_DESCRIPTION = TextKey.of("command.description.monitor", "Monitor the server through the action bar");
@@ -179,6 +180,7 @@ public final class CommandMessages {
   public static void addTo(MessageCatalog.Builder builder) {
     builder.add(DEBUG_DUMP_DESCRIPTION);
     builder.add(DEBUG_DUMP_UPLOAD);
+    builder.add(DEBUG_DUMP_UPLOADED_AS);
     builder.add(ROOT_DESCRIPTION);
     builder.add(LANGUAGE_DESCRIPTION);
     builder.add(MONITOR_DESCRIPTION);
