@@ -284,13 +284,6 @@ players = "合成玩家數量"
 target = "目標世界或玩家；預設採用指令執行者的目前環境"
 value = "以區塊為單位的距離；支援繼承設定時可使用 -1"
 
-[command.parameter.web]
-expires = "配對在未使用時持續多久，例如 7d"
-id = "權杖 ID，或 all"
-label = "此權杖的人類可讀標籤"
-role = "此權杖的角色：viewer、operator 或 admin"
-scopes = "取代角色的權限，例如 read,op:execute"
-
 [command.parameter.snapshot]
 label = "快照標籤"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} 每 {period} ms | {rate}/s | {re
 status = "&b用戶端連結&r {state} | {count} 個工作階段 | {rate}/s | {requests} 個請求"
 
 [command.runtime.debug]
+uploaded_as = "已上傳為 LaynerMC - {plugin} - v{version}。"
 crowding = "&b擁擠度：&r {value}"
 nearest_player = "&b最近的玩家：&r {value}"
 priority = "&b優先順序：&r {value}"

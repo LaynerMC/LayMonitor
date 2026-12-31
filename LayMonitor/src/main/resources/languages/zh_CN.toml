@@ -284,13 +284,6 @@ players = "合成玩家数量"
 target = "目标世界或玩家；默认采用命令执行者的当前环境"
 value = "以区块为单位的距离；支持继承设置时可使用 -1"
 
-[command.parameter.web]
-expires = "配对在未使用时持续多久，例如 7d"
-id = "令牌 ID，或 all"
-label = "此令牌的可读标签"
-role = "此令牌的角色：viewer、operator 或 admin"
-scopes = "代替角色的权限，例如 read,op:execute"
-
 [command.parameter.snapshot]
 label = "快照标签"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} 每 {period} ms | {rate}/s | {re
 status = "&b客户端连接&r {state} | {count} 个会话 | {rate}/s | {requests} 个请求"
 
 [command.runtime.debug]
+uploaded_as = "已上传为 LaynerMC - {plugin} - v{version}。"
 crowding = "&b拥挤度：&r {value}"
 nearest_player = "&b最近的玩家：&r {value}"
 priority = "&b优先级：&r {value}"
