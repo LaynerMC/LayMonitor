@@ -27,12 +27,7 @@ public final class FrameLimits {
   public static final int HUD_BYTES_PER_SECOND = 2048;
   public static final long BUDGET_WINDOW_MILLIS = 10_000L;
 
-  /** API bodies larger than this travel deflated. */
   public static final int DEFLATE_THRESHOLD_BYTES = 512;
-  public static final String API_PREFIX = "/api/v1/";
-  public static final int REQUESTS_PER_PLAYER = 2;
-  public static final int REQUESTS_TOTAL = 8;
-  public static final long REQUEST_TIMEOUT_MILLIS = 15_000L;
 
   public static final int MAP_TILE_PIXELS = 128;
   public static final int MAX_MAP_GRID = 8;

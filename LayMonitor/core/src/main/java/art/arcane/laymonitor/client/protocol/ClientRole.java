@@ -1,25 +1,19 @@
 package art.arcane.laymonitor.client.protocol;
 
-import java.util.Set;
 
 /** What a negotiated player may do. The code is the {@code u8 role} of {@code Accept}. */
 public enum ClientRole {
-  VIEWER(0, ClientCapabilities.HUD | ClientCapabilities.API | ClientCapabilities.EVENTS | ClientCapabilities.MAPS
-      | ClientCapabilities.SCREENS,
-      Set.of("read")),
-  OPERATOR(1, VIEWER.mask | ClientCapabilities.OPERATE, Set.of("read", "op:execute")),
-  ADMIN(2, OPERATOR.mask | ClientCapabilities.ADMIN, Set.of("read", "op:execute", "admin"));
+  VIEWER(0, ClientCapabilities.HUD | ClientCapabilities.EVENTS | ClientCapabilities.MAPS | ClientCapabilities.SCREENS),
+  OPERATOR(1, VIEWER.mask | ClientCapabilities.OPERATE),
+  ADMIN(2, OPERATOR.mask | ClientCapabilities.ADMIN);
 
   private static final ClientRole[] BY_CODE = values();
 
   private final int code;
   private final int mask;
-  private final Set<String> scopes;
-
-  ClientRole(int code, int mask, Set<String> scopes) {
+  ClientRole(int code, int mask) {
     this.code = code;
     this.mask = mask;
-    this.scopes = scopes;
   }
 
   public int code() {
@@ -29,11 +23,6 @@ public enum ClientRole {
   /** The capabilities this role may negotiate. */
   public int mask() {
     return mask;
-  }
-
-  /** The web API scopes a client request carries for this role. */
-  public Set<String> scopes() {
-    return scopes;
   }
 
   public boolean atLeast(ClientRole other) {
