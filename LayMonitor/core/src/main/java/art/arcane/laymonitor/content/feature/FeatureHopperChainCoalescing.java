@@ -122,6 +122,7 @@ public class FeatureHopperChainCoalescing extends LayMonitorFeature {
       "MANGROVE_SHELF",
       "OAK_SHELF",
       "PALE_OAK_SHELF",
+      "POPLAR_SHELF",
       "SPRUCE_SHELF",
       "WARPED_SHELF"
   );

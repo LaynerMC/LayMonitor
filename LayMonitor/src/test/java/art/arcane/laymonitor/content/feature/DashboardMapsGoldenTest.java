@@ -74,7 +74,7 @@ class DashboardMapsGoldenTest {
       "plugin-event-impact-pie-map", "1228ac91f6fc8989",
       "plugin-event-impact-pie-map-wall", "1d759bb5d2279ec8",
       "tick-spike-origin-replay-map", "0f60933dcf71e485",
-      "tick-spike-origin-replay-map-wall", "536f40c7b91bbcbc",
+      "tick-spike-origin-replay-map-wall", "536f40c7b91bb2c0",
       "animus-runtime-pressure-overlay", "9c32007fb7620a3c",
       "adapt-runtime-pressure-overlay", "d45a6fdcc6c8d4fc",
       "iris-generation-pressure-overlay", "6d462d65f9a79675",
