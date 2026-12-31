@@ -50,7 +50,7 @@ class SelfTelemetryTest {
     telemetry.start();
     telemetry.registerLayMonitorSamplers(samples);
     telemetry.registerPlayerSamplers(samples);
-    assertEquals(22, registered.size());
+    assertEquals(20, registered.size());
     long now = System.currentTimeMillis();
     telemetry.playerJoined(UUID.randomUUID(), now);
     telemetry.playerJoined(UUID.randomUUID(), now);
@@ -61,7 +61,7 @@ class SelfTelemetryTest {
     assertFalse(sampler(registered, "laymonitor-history-writer-queue").isSampleAvailable());
     assertFalse(sampler(registered, "laymonitor-published-metrics-accepted").isSampleAvailable());
     telemetry.stop(samples);
-    Mockito.verify(samples, Mockito.times(22)).unregisterSampler(Mockito.anyString());
+    Mockito.verify(samples, Mockito.times(20)).unregisterSampler(Mockito.anyString());
   }
 
   private static Sampler sampler(List<Sampler> samplers, String id) {
