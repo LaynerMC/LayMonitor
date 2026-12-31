@@ -2,7 +2,7 @@
 
 LayMonitor is a Minecraft server monitoring plugin maintained by LaynerMC.
 
-The codebase includes GPL-licensed upstream components by Arcane Arts (Volmit Software). Original copyright notices and GPL terms are retained.
+The codebase is derived from the GPL-licensed React project by Arcane Arts (Volmit Software). Original copyright notices and the GPL license are retained as required.
 
 ## Build
 
