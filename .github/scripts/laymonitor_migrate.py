@@ -27,9 +27,9 @@ for path in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=True)
         or "/telemetry/ws/" in "/" + rel.lower()
         or name in {"web.toml", "web.json", "web.yml", "web.yaml"}
         or "web" in name
-        or name in {"apitunnel.java", "apiresponse.java", "clientcontroller.java", "bukkitclientlink.java",
-                    "commandprofiler.java", "commandnetwork.java", "commandclient.java", "commandsnapshot.java",
-                    "profilerownershare.java"}
+        or name in {"apitunnel.java", "apiresponse.java", "clientcontroller.java", "bukkitclientlink.java"}
+        or name.startswith(("commandprofiler", "commandnetwork", "commandclient", "commandsnapshot",
+                            "commandweb", "profilerownershare"))
     )
     firebase_path = "firebase" in rel.lower() or "react-web" in rel.lower()
     if web_path or firebase_path:
@@ -215,6 +215,11 @@ for path in PROJECT.rglob("*"):
     if path.name == "DirectorHosts.java":
         content = content.replace("import java.util.Optional;\n", "")
         content = re.sub(r"\n  public static Optional<LayMonitorWebServer> webServer\(\) \{.*?\n  \}\n", "\n", content, flags=re.S)
+
+    if path.name == "PluginApiPacks.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\\n", "")
+        content = content.replace("    WebRevisions.bump(WebRevisions.Kind.PACKS);\\n", "")
+        content = content.replace("      WebRevisions.bump(WebRevisions.Kind.PACKS);\\n", "")
 
     if path.name == "LayMonitorSettingsMenu.java":
         content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
