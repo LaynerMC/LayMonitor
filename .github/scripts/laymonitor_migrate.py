@@ -42,14 +42,19 @@ for directory in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=
             pass
 
 # Remove Javalin dependencies without deleting surrounding multiline dependency declarations.
-import re
 def remove_javalin_dependencies(source):
-    source = re.sub(r"(?m)^\\s*(?:compileOnly|implementation|testImplementation|slim)\\('io\\.javalin:javalin:[^']+'\\)\\s*\\n", "", source)
-    source = re.sub(r"(?m)^\\s*'io\\.javalin:javalin:[^']+',\\s*\\n", "", source)
-    source = source.replace("'io.javalin:javalin:6.4.0', ", "")
-    source = source.replace("'io.javalin:javalin:6.4.0'", "")
-    source = re.sub(r"(?m)^\\s*'io\\.javalin':\\s*'javalin',?\\s*\\n", "", source)
-    return source
+    lines = []
+    for line in source.splitlines(keepends=True):
+        stripped = line.strip()
+        if "io.javalin:javalin" in line:
+            if stripped.startswith(("compileOnly(", "implementation(", "testImplementation(", "slim(", "'io.javalin:javalin:")):
+                continue
+            line = line.replace("'io.javalin:javalin:6.4.0', ", "")
+            line = line.replace("'io.javalin:javalin:6.4.0'", "")
+        if "'io.javalin': 'javalin'" in line:
+            continue
+        lines.append(line)
+    return "".join(lines)
 
 for path in PROJECT.rglob("*"):
     if path.is_file() and path.suffix.lower() in {".gradle", ".kts"}:
