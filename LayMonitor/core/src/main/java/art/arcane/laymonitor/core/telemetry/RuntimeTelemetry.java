@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * The parts of LayMonitor's own telemetry that Bukkit runs as controllers: host telemetry refreshed once a second off the
- * server thread, the budgeted job queue behind {@code J.s}, the metric history that web routes and map graphs read, and
+ * server thread, the budgeted job queue behind {@code J.s}, the metric history that local maps and diagnostics read, and
  * the pathfinding rates that Bukkit's runtime telemetry controller publishes. A game server also gets LayMonitor's
  * self-telemetry, observation rates, runtime diagnostics and JFR samplers through {@link Server}.
  */
@@ -43,10 +43,6 @@ public final class RuntimeTelemetry {
 
     /** The game server's own sources for the self-telemetry samplers. */
     public interface ServerSources {
-        boolean webAvailable();
-
-        int activeWebSocketSessions();
-
         /** Null while nothing publishes metrics. */
         PublishedMetricStore publishedStore();
 
