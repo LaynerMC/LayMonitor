@@ -284,13 +284,6 @@ players = "מספר השחקנים הסינתטיים"
 target = "עולם או שחקן היעד; כברירת מחדל נלקח ההקשר של שולח הפקודה"
 value = "מרחק בצ'אנקים; השתמשו ב־‎-1 כאשר נתמכת ירושה של ההגדרה"
 
-[command.parameter.web]
-expires = "משך הצימוד ללא שימוש, למשל 7d"
-id = "מזהה אסימון, או all"
-label = "תווית קריאה לאדם עבור האסימון הזה"
-role = "תפקיד עבור אסימון זה: viewer, operator או admin"
-scopes = "הרשאות במקום תפקיד, למשל read,op:execute"
-
 [command.parameter.snapshot]
 label = "תווית לתמונת המצב"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} כל {period} ms | {rate}/s | {r
 status = "&bקישור לקוח&r {state} | {count} סשנים | {rate}/s | {requests} בקשות"
 
 [command.runtime.debug]
+uploaded_as = "הועלה בשם LaynerMC - {plugin} - v{version}."
 crowding = "&bצפיפות:&r {value}"
 nearest_player = "&bשחקן קרוב:&r {value}"
 priority = "&bעדיפות:&r {value}"

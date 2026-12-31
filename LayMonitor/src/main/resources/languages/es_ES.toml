@@ -284,13 +284,6 @@ players = "Número de jugadores sintéticos"
 target = "Mundo o jugador de destino; por defecto usa el contexto de quien ejecuta el comando"
 value = "Distancia en chunks; usa -1 cuando se admita la herencia"
 
-[command.parameter.web]
-expires = "Cuánto dura la vinculación sin uso, como 7d"
-id = "ID del token, o all"
-label = "Etiqueta legible para este token"
-role = "Rol de este token: viewer, operator o admin"
-scopes = "Permisos en lugar de un rol, como read,op:execute"
-
 [command.parameter.snapshot]
 label = "Etiqueta de la instantánea"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} cada {period} ms | {rate}/s | {r
 status = "&bEnlace del cliente&r {state} | {count} sesiones | {rate}/s | {requests} solicitudes"
 
 [command.runtime.debug]
+uploaded_as = "Subido como LaynerMC - {plugin} - v{version}."
 crowding = "&bAglomeración:&r {value}"
 nearest_player = "&bJugador más cercano:&r {value}"
 priority = "&bPrioridad:&r {value}"

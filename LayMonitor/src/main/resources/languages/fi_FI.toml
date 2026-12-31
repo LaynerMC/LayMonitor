@@ -284,13 +284,6 @@ players = "Synteettisten pelaajien määrä"
 target = "Kohdemaailma tai -pelaaja; oletuksena komennon lähettäjän ympäristö"
 value = "Etäisyys chunkeina; arvo -1 perii asetuksen, jos perimistä tuetaan"
 
-[command.parameter.web]
-expires = "Kuinka kauan paritus kestää käyttämättä, esimerkiksi 7d"
-id = "Tunnuksen ID tai all"
-label = "Tokenin ihmisen luettava nimiö"
-role = "Tämän tokenin rooli: viewer, operator tai admin"
-scopes = "Oikeudet roolin sijaan, esimerkiksi read,op:execute"
-
 [command.parameter.snapshot]
 label = "Tilannekuvan nimi"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} {period} ms välein | {rate}/s |
 status = "&bAsiakasyhteys&r {state} | {count} istuntoa | {rate}/s | {requests} pyyntöä"
 
 [command.runtime.debug]
+uploaded_as = "Ladattu palveluun nimellä LaynerMC - {plugin} - v{version}."
 crowding = "&bTungos:&r {value}"
 nearest_player = "&bLähin pelaaja:&r {value}"
 priority = "&bPrioriteetti:&r {value}"

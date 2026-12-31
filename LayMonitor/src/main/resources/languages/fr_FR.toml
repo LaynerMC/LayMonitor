@@ -284,13 +284,6 @@ players = "Nombre de joueurs synthétiques"
 target = "Monde ou joueur ciblé ; utilise par défaut le contexte de l’émetteur de la commande"
 value = "Distance en chunks ; utilisez -1 si l’héritage est pris en charge"
 
-[command.parameter.web]
-expires = "Durée de l'appairage sans utilisation, par exemple 7d"
-id = "ID du jeton, ou all"
-label = "Libellé lisible pour ce jeton"
-role = "Rôle de ce jeton : viewer, operator ou admin"
-scopes = "Permissions à la place d'un rôle, par exemple read,op:execute"
-
 [command.parameter.snapshot]
 label = "Libellé de l'instantané"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} toutes les {period} ms | {rate}/
 status = "&bLiaison client&r {state} | {count} sessions | {rate}/s | {requests} requêtes"
 
 [command.runtime.debug]
+uploaded_as = "Téléversé sous le nom LaynerMC - {plugin} - v{version}."
 crowding = "&bEncombrement :&r {value}"
 nearest_player = "&bJoueur le plus proche :&r {value}"
 priority = "&bPriorité :&r {value}"
