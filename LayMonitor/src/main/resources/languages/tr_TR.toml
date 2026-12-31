@@ -27,9 +27,7 @@
 #   {actionbar}  LayMonitor istemcili bir oyuncunun eylem çubuğu monitörünü hâlâ görüp görmediği: açık veya kapalı
 #   {actions}  Kuyruktaki eylem sayısı veya hariç tutulan eylem adları listesi
 #   {active}  Etkin özellik veya ince ayar sayısı
-#   {actor}  Değişikliği yapan web kullanıcısı
 #   {added}  Etkinleştirmeden sonra özelliğin etkin kayıt listesine yeniden katılıp katılmadığı; Dil güncellemesiyle eklenen iletiler
-#   {address}  Proxy arkasındaki bir sunucunun ana makinesi ve portu
 #   {after}  Değişiklikten sonraki yapılandırma değeri, dil iletisi veya yığın bellek kullanımı
 #   {age}  Entegrasyon verisinin saniye cinsinden yaşı
 #   {amount}  Verilecek eşya sayısı
@@ -60,7 +58,6 @@
 #   {exceptions}  Bir yük testi turunda kaydedilen LayMonitor istisnaları
 #   {fail}  Başarısız kontrol sayısı
 #   {file}  Yapılandırma, dil veya eklenti API dosyasının adı
-#   {fingerprint}  Sunucu veya web erişim belirtecinin parmak izi
 #   {finite}  Sonlu değer döndüren örnekleyici sayısı
 #   {frames}  Etkin harita duvarındaki eşya çerçevesi sayısı
 #   {free}  Boş fiziksel veya sanal bellek
@@ -105,7 +102,6 @@
 #   {offenders}  Sonlu olmayan değer döndüren örnekleyici sayısı
 #   {options}  Kabul edilen yapılandırma değerleri
 #   {p95}  Yük testi sırasında tik süresinin 95. yüzdelik değeri, ms cinsinden
-#   {origin}  Bir isteğin geldiği tarayıcı kaynağı
 #   {parameter}  Komut parametresinin adı
 #   {parameters}  Yok sayılan komut parametreleri
 #   {pass}  Başarılı kontrol sayısı

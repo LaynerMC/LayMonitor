@@ -27,9 +27,7 @@
 #   {actionbar}  Người chơi dùng client LayMonitor có còn thấy bộ giám sát trên thanh hành động không: bật hoặc tắt
 #   {actions}  Số hành động trong hàng đợi hoặc danh sách tên hành động bị loại trừ
 #   {active}  Số tính năng hoặc tinh chỉnh đang hoạt động
-#   {actor}  Người dùng web thực hiện thay đổi
 #   {added}  Tính năng có được đưa lại vào danh sách đăng ký đang hoạt động sau khi kích hoạt hay không; Thông báo được thêm bởi bản cập nhật ngôn ngữ
-#   {address}  Host và cổng của một máy chủ phía sau proxy
 #   {after}  Giá trị cấu hình, thông điệp ngôn ngữ hoặc mức dùng bộ nhớ heap sau thay đổi
 #   {age}  Tuổi của dữ liệu tích hợp, tính bằng giây
 #   {amount}  Số vật phẩm cần cấp
@@ -60,7 +58,6 @@
 #   {exceptions}  Các ngoại lệ LayMonitor ghi nhận trong một lượt kiểm thử tải
 #   {fail}  Số phép kiểm tra thất bại
 #   {file}  Tên tệp cấu hình, ngôn ngữ hoặc API phần bổ trợ
-#   {fingerprint}  Dấu vân tay máy chủ hoặc mã truy cập web
 #   {finite}  Số bộ lấy mẫu trả về giá trị hữu hạn
 #   {frames}  Số khung vật phẩm trong tường bản đồ đang hoạt động
 #   {free}  Bộ nhớ vật lý hoặc bộ nhớ ảo còn trống
@@ -105,7 +102,6 @@
 #   {offenders}  Số bộ lấy mẫu trả về giá trị không hữu hạn
 #   {options}  Các giá trị cấu hình được chấp nhận
 #   {p95}  Phân vị thứ 95 của thời gian nhịp trong kiểm thử tải, tính bằng ms
-#   {origin}  Nguồn trình duyệt của một yêu cầu
 #   {parameter}  Tên tham số lệnh
 #   {parameters}  Các tham số lệnh bị bỏ qua
 #   {pass}  Số phép kiểm tra thành công
