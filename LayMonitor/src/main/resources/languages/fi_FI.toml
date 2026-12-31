@@ -813,62 +813,62 @@ summary = "Maailman nimen suodatin trim entities by age priority -toiminnoille."
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Tuntemattoman toiminnon asetukset. Käytöstä poistettu paikkamerkki, jota käytetään suojana, kun toiminnon tunnistus epäonnistuu."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Activation Range Governor -ominaisuuden asetukset. Pienentää väliaikaisesti maailmakohtaisia entiteettien aktivointialueita, kun palvelin on jatkuvassa paineessa, jolloin palvelin itse poistaa kaukaiset entiteetit käytöstä sen sijaan, että käsittelisi niiden tickejä. Toisin kuin dynamic-activation-range (joka mittaa ja pysäyttää entiteettejä yksi kerrallaan), palvelin lukee nämä alueet joka tick ja ne koskevat kaikkia entiteettejä välittömästi. Alueet ja kyläläisten tickaus palautetaan, kun palvelin on toipunut."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Pienemmät arvot poistavat kaukaiset eläimet käytöstä aiemmin painejaksojen aikana."
 summary = "Skaalauskerroin, jota sovelletaan eläinten aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Pienemmät arvot supistavat aktivointialueita aiemmin; suuremmat arvot varaavat sen raskaammalle kuormalle."
 summary = "the governor: keskimääräinen tick-aika (ms), joka vaaditaan ennen kytkeytymistä."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Pienemmät arvot poistavat kaukaiset phantomit ja ghastit käytöstä aiemmin painejaksojen aikana."
 summary = "Skaalauskerroin, jota sovelletaan lentävien hirviöiden aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Suuremmat arvot rajoittavat, kuinka aggressiivisesti alueet kutistuvat; pienemmät arvot sallivat syvempiä leikkauksia."
 summary = "Pienin aktivointialue lohkoina skaalauksen jälkeen."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Pienemmät arvot poistavat kaukaiset esineet, ammukset ja ympäristöentiteetit käytöstä aiemmin."
 summary = "Skaalauskerroin, jota sovelletaan sekalaisten entiteettien aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Pienemmät arvot poistavat kaukaiset hirviöt käytöstä aiemmin; mobit jäätyvät näkyvästi, kunnes niitä lähestytään."
 summary = "Skaalauskerroin, jota sovelletaan hirviöiden aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Pienemmät arvot vähentävät ryöstäjien AI-kustannusta mutta voivat hidastaa käynnissä olevia ryöstöjä; oletuksena varovainen."
 summary = "Skaalauskerroin, jota sovelletaan ryöstäjien aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Pienemmät arvot pitävät vähennyksen voimassa pidempään vakauden vuoksi; suuremmat arvot palauttavat täydet alueet aiemmin."
 summary = "Keskimääräinen tick-aika (ms), jonka alle palvelimen on pysyttävä ennen vapautusta: the governor."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Ota käyttöön pysäyttääksesi passiivisten kyläläisten täydennys- ja aivotickit painejaksojen aikana; poista käytöstä, jos haluat vain skaalata alueita."
 summary = "Pysäyttää myös passiivisten kyläläisten tickauksen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Suuremmat arvot ohittavat lyhyet piikit; pienemmät arvot kytkeytyvät nopeammin."
 summary = "Jatkuvan paineen kesto, joka vaaditaan ennen kytkeytymistä (millisekuntia)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Suuremmat arvot estävät tilojen välillä värähtelyn; pienemmät arvot palauttavat alueet aiemmin."
 summary = "Jatkuvan palautumisen kesto, joka vaaditaan ennen vapautusta (millisekuntia)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Pienemmät arvot reagoivat nopeammin mutta kuluttavat enemmän CPU:ta; suuremmat arvot vähentävät kuormaa mutta reagoivat myöhemmin."
 summary = "activation range governor: pääarviointiväli millisekunteina."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Pienemmät arvot vähentävät kyläläisten aivojen ja POI:n kustannusta, joka on kallein entiteettiluokka; kaukaiset kyläläiset jäävät lepotilaan, kunnes niitä lähestytään."
 summary = "Skaalauskerroin, jota sovelletaan kyläläisten aktivointialueeseen kytkennän aikana."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Pienemmät arvot poistavat kaukaiset vesimobit käytöstä aiemmin painejaksojen aikana."
 summary = "Skaalauskerroin, jota sovelletaan vesimobien aktivointialueeseen kytkennän aikana."
 

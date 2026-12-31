@@ -813,62 +813,62 @@ summary = "Filtre de nom de monde pour les opérations d'élagage des entités p
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Configuration de l'action Inconnue. Espace réservé désactivé servant de garde-fou lorsque la résolution d'action échoue."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Configuration de la fonctionnalité Régulateur de plage d'activation. Réduit temporairement les plages d'activation des entités par monde lorsque le serveur subit une pression soutenue, afin que le serveur désactive lui-même les entités éloignées au lieu de les traiter à chaque tick. Contrairement à dynamic-activation-range (qui échantillonne et met en pause les entités une par une), ces plages sont lues par le serveur à chaque tick et s'appliquent instantanément à toutes les entités. Les plages et le traitement des villageois sont rétablis une fois que le serveur récupère."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Des valeurs inférieures désactivent les animaux éloignés plus tôt pendant les fenêtres de pression."
 summary = "Facteur d'échelle appliqué à la plage d'activation animale pendant l'engagement."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Les valeurs inférieures réduisent les plages d'activation plus tôt; les valeurs supérieures le réservent pour une charge plus lourde."
 summary = "Millisecondes moyennes par tick requises avant que le régulateur n'intervienne."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Des valeurs plus basses désactivent plus tôt les fantômes et les ghasts éloignés pendant les fenêtres de pression."
 summary = "Facteur d'échelle appliqué à la plage d'activation des monstres volants pendant l'intervention."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Des valeurs plus élevées limitent l'agressivité de la réduction des plages ; des valeurs plus basses permettent des réductions plus fortes."
 summary = "Plage d'activation minimale en blocs après mise à l'échelle."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Des valeurs plus basses désactivent plus tôt les objets, projectiles et entités ambiantes éloignés."
 summary = "Facteur d'échelle appliqué à la plage d'activation des entités diverses pendant l'intervention."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Des valeurs plus basses désactivent plus tôt les monstres éloignés ; les mobs se figent visiblement jusqu'à ce qu'on s'en approche."
 summary = "Facteur d'échelle appliqué à la plage d'activation du monstre pendant l'engagement."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Des valeurs plus basses réduisent le coût de l'IA des pillards mais peuvent ralentir les raids actifs ; prudent par défaut."
 summary = "Facteur d'échelle appliqué à la plage d'activation des pillards pendant l'intervention."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Les valeurs inférieures maintiennent la réduction plus longtemps pour assurer la stabilité; les valeurs supérieures rétablissent plus tôt toutes les plages."
 summary = "Millisecondes moyennes par tick sous lesquelles le serveur doit rester avant que le régulateur ne se désengage."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Activer pour arrêter le réapprovisionnement et le traitement du cerveau des villageois inactifs pendant les fenêtres de pression ; désactiver pour ne réduire que les plages."
 summary = "Suspend aussi le traitement des villageois inactifs pendant l'intervention."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Les valeurs plus élevées ignorent les pics courts; les valeurs plus faibles s'engagent plus rapidement."
 summary = "Durée de pression prolongée requise avant l'engagement (millisecondes)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Des valeurs plus élevées évitent les oscillations entre états ; des valeurs plus basses rétablissent les plages plus tôt."
 summary = "Durée de récupération prolongée requise avant la libération (millisecondes)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Des valeurs plus basses réagissent plus vite mais consomment plus de CPU ; des valeurs plus élevées réduisent la charge mais réagissent plus tard."
 summary = "Intervalle d'évaluation principal pour le régulateur de plage d'activation en millisecondes."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Des valeurs plus basses réduisent le coût du cerveau et des POI des villageois, la classe d'entités la plus coûteuse ; les villageois éloignés restent inactifs jusqu'à ce qu'on s'en approche."
 summary = "Facteur d'échelle appliqué à la plage d'activation des villageois pendant l'engagement."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Des valeurs plus basses désactivent plus tôt les mobs aquatiques éloignés pendant les fenêtres de pression."
 summary = "Facteur d'échelle appliqué à la plage d'activation des mobs aquatiques pendant l'intervention."
 
