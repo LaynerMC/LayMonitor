@@ -1720,7 +1720,7 @@ summary = "介入合并统计（而非被动检测）的触发阈值（事件分
 impact = "值越高，激活越晚；值越低，越容易越过此阈值。"
 summary = "介入合并统计的游戏刻耗时阈值（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "启用后，实际合并从链首源到链尾接收者的传输；禁用则保持仅测量模式。"
 summary = "当链符合快速路径条件时跳过中间漏斗的游戏刻处理（执行模式）。"
 

@@ -1720,7 +1720,7 @@ summary = "啟動合併計算（而非被動偵測）的觸發門檻（事件分
 impact = "數值越高，啟動越晚；數值越低，越容易達到此門檻。"
 summary = "啟動合併計算的遊戲刻時間門檻（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "啟用後會實際合併從頭部來源到尾部接收者的轉移；停用則維持僅測量模式。"
 summary = "當鏈符合快速路徑條件時，略過中間漏斗的遊戲刻處理（執行模式）。"
 
