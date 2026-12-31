@@ -23,7 +23,6 @@
 #
 # === Biến ===
 # Giữ nguyên tên biến và chỉ dùng những biến có sẵn trong từng thông báo.
-#   {access}  Vai trò hoặc quyền của một ghép nối LayMonitor Web
 #   {action}  Tên hành động hoặc hướng điều chỉnh màu
 #   {actionbar}  Người chơi dùng client LayMonitor có còn thấy bộ giám sát trên thanh hành động không: bật hoặc tắt
 #   {actions}  Số hành động trong hàng đợi hoặc danh sách tên hành động bị loại trừ
@@ -44,7 +43,6 @@
 #   {before}  Giá trị cấu hình, thông điệp ngôn ngữ hoặc mức dùng bộ nhớ heap trước thay đổi
 #   {checked}  Số bộ lấy mẫu đã kiểm tra
 #   {chunks}  Số vùng khối chịu tác động của một hành động
-#   {client}  Tên trình duyệt đã tạo một ghép nối LayMonitor Web
 #   {command}  Đường dẫn lệnh
 #   {count}  Số mục, mô-đun, thay đổi hoặc phát hiện trong kiểm thử
 #   {current}  Số trang hiện tại
@@ -60,7 +58,6 @@
 #   {entities}  Số thực thể chịu tác động của một hành động
 #   {entry}  Mục trong dòng thời gian tích hợp
 #   {exceptions}  Các ngoại lệ LayMonitor ghi nhận trong một lượt kiểm thử tải
-#   {expires}  Khi nào một ghép nối LayMonitor Web kết thúc nếu không dùng
 #   {fail}  Số phép kiểm tra thất bại
 #   {file}  Tên tệp cấu hình, ngôn ngữ hoặc API phần bổ trợ
 #   {fingerprint}  Dấu vân tay máy chủ hoặc mã truy cập web
@@ -89,12 +86,8 @@
 #   {kept}  Chỉnh sửa cục bộ được giữ lại sau bản cập nhật ngôn ngữ
 #   {key}  Khóa tham số lệnh, khóa cấu hình hoặc định danh thông điệp ngôn ngữ
 #   {label}  Nhãn kiểm thử hiệu năng, chỉ số, thiết lập, lệnh hoặc mã truy cập web
-#   {lifetime}  Thời gian một ghép nối LayMonitor Web kéo dài khi không dùng
 #   {line}  Số dòng đang sửa trong thông điệp nhiều dòng
 #   {lines}  Số dòng nhật ký máy chủ đã quét
-#   {link}  Liên kết ghép nối LayMonitor Web
-#   {links}  Số liên kết ghép nối LayMonitor Web chưa mở
-#   {listener}  Địa chỉ mà trình lắng nghe LayMonitor Web gắn vào
 #   {loaded}  Số vùng khối mới được tải trong giai đoạn tải trước
 #   {locale}  Mã ngôn ngữ đang hiển thị, chọn hoặc sửa
 #   {matched}  Các thế giới có trạng thái tự lưu khớp với trạng thái cơ sở của kiểm thử
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Số dòng lỗi LayMonitor tìm thấy trong nhật ký máy chủ
 #   {reason}  Giải thích lỗi, việc từ chối hoặc trạng thái không khả dụng
 #   {registered}  Số mô-đun đã đăng ký
-#   {relay}  Trạng thái chuyển tiếp của LayMonitor Web
 #   {remaining}  Thời gian còn lại đến lần kiểm tra ngôn ngữ tiếp theo
 #   {removed_first}  Lần vô hiệu hóa đầu tiên có xóa tính năng khỏi danh sách đăng ký đang hoạt động hay không
 #   {removed_second}  Lần vô hiệu hóa lặp lại có xóa tính năng khỏi danh sách đăng ký đang hoạt động hay không
@@ -149,7 +141,6 @@
 #   {sampler}  Tên hoặc định danh bộ lấy mẫu
 #   {samplers}  Danh sách bộ lấy mẫu tích hợp hoặc bộ lấy mẫu bị lỗi
 #   {scope}  Phạm vi bản đồ hoặc phạm vi thiết lập khoảng cách
-#   {scopes}  Quyền của một ghép nối LayMonitor Web
 #   {score}  Điểm kiểm thử hiệu năng
 #   {seconds}  Thời lượng đếm ngược hoặc kiểm thử tải, tính bằng giây
 #   {section}  Mục cấu hình hoặc mục trong trình chỉnh sửa ngôn ngữ
@@ -158,7 +149,6 @@
 #   {since_run}  Các lỗi được báo từ khi bắt đầu kiểm thử hiện tại
 #   {size}  Kích thước tối đa hoặc kích thước đang dùng của tường bản đồ
 #   {skip}  Số phép kiểm tra bị bỏ qua
-#   {sockets}  Số socket LayMonitor Web đang mở
 #   {spawn_y}  Độ cao khối kiểm thử trọng lực được tạo ra
 #   {state}  Trạng thái hành động hoặc gói API phần bổ trợ
 #   {status}  Nhãn trạng thái tích hợp hoặc cấu hình
@@ -173,7 +163,6 @@
 #   {tier}  Mức độ nghiêm trọng của kịch bản xử lý sự cố
 #   {timing}  Thời gian gọi lại kỹ năng mỗi phút, tính bằng mili giây
 #   {to}  Số thứ tự mục cuối cùng trên trang hiện tại
-#   {tokens}  Số trình duyệt đã ghép nối với LayMonitor Web
 #   {total}  Tổng số mục, mô-đun, thế giới, phép kiểm tra hoặc dung lượng bộ nhớ trong thông điệp
 #   {type}  Loại tham số lệnh, giá trị cấu hình, bản đồ hoặc khoảng cách
 #   {unavailable}  Số điểm truy cập cầu nối NMS không khả dụng
@@ -243,16 +232,7 @@ test = "Chạy kiểm tra hợp lệ và kiểm thử tải của LayMonitor"
 "test.load" = "Chạy kiểm thử tải tổng hợp hai lượt"
 "test.run" = "Chạy bộ kiểm tra hợp lệ của LayMonitor"
 distance = "Đặt khoảng cách nhìn, mô phỏng hoặc gửi chunk cho máy chủ, thế giới hoặc người chơi"
-web = "Quản lý mã truy cập WebUI của LayMonitor"
-"web.pair" = "Tạo liên kết ghép nối LayMonitor Web dùng một lần"
-"web.revoke" = "Thu hồi một token hoặc hủy một liên kết chưa mở"
-"web.status" = "Hiện trình lắng nghe, chuyển tiếp và dấu vân tay"
-"web.tokens" = "Liệt kê các trình duyệt đã ghép nối"
 language = "Chọn ngôn ngữ của bạn hoặc của máy chủ"
-network = "Hiện mạng proxy và vị trí của máy chủ này trong mạng"
-"network.join" = "Hiện những gì máy chủ backend cần đặt trong web.toml để tham gia proxy này"
-"network.list" = "Liệt kê mọi máy chủ phía sau proxy"
-"network.status" = "Hiện tóm tắt mạng hoặc kết nối của máy chủ này với proxy"
 feature = "Liệt kê, bật và tắt các tính năng của LayMonitor"
 "feature.list" = "Liệt kê mọi tính năng và cho biết chúng có đang chạy không"
 "feature.enable" = "Bật một tính năng và lưu vào cấu hình của nó"
@@ -374,23 +354,6 @@ schedule_failed = "&cKhông thể lên lịch thay đổi khoảng cách trên l
 set = "&aĐã đặt khoảng cách &b{type}&a của &f{scope} {target}&a thành &f{distance}&a.&r"
 unavailable = "&cMáy chủ này không hỗ trợ đặt khoảng cách &f{scope} {type}&c.&r"
 
-[command.runtime.network]
-join = "&bMạng&r Trên mỗi máy chủ backend, đặt trong web.toml: networkProxyUrl = \"{url}\" và networkSecret = \"{value}\""
-join_console_only = "&7Chạy &f/laymonitor network join&7 từ bảng điều khiển của proxy để xem khóa mạng.&r"
-link = "&bMạng&r proxy {url} | {state}"
-link_connecting = "đang kết nối"
-link_refused = "bị từ chối: {reason}"
-link_registered = "đã đăng ký là {name}"
-link_unreachable = "không kết nối được: {reason}"
-no_secret = "&cProxy chưa có networkSecret; hãy khởi động lại proxy hoặc đặt khóa trong web.toml.&r"
-no_servers = "&7Proxy không liệt kê máy chủ nào.&r"
-not_joined = "&7Máy chủ này không thuộc mạng nào. Đặt &fnetworkProxyUrl&7 và &fnetworkSecret&7 trong web.toml để tham gia một proxy.&r"
-proxy = "&bMạng&r {server} | {players} người chơi | {count}/{total} máy chủ trực tuyến | {registered} có LayMonitor"
-proxy_only = "&7Chỉ proxy Velocity hoặc BungeeCord mới liệt kê được mạng.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} người chơi | ping {duration} | {detail}"
-server_no_laymonitor = "&7không có LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, bộ nhớ {used}"
-
 [command.runtime.mod_api]
 header = "&bGói API mod ({count})&r"
 not_ready = "&cCác gói API mod chưa sẵn sàng.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bKiểm thử LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} 
 summary_pass = "&bKiểm thử LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia đa luồng theo vùng)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Sao chép dấu vân tay"
-invalid_expires = "&cexpires= nhận một số kèm d, h hoặc m, từ 1m đến 365d, ví dụ 7d.&r"
-invalid_label = "&cNhãn có tối đa 64 ký tự.&r"
-invalid_role = "&cVai trò không hợp lệ: &f{role}&c. Cần viewer, operator hoặc admin.&r"
-invalid_scope = "&cQuyền không xác định &f{scope}&c. Các quyền là {scopes}.&r"
-link_copy = "&b&n[Sao chép]&r"
-link_copy_hover = "Sao chép liên kết"
-link_details = "&7Quyền {scopes}; kết thúc sau {lifetime} không dùng; token {id}&r"
-link_open = "&b&n[Mở LayMonitor Web]&r"
-link_open_hover = "Mở trong trình duyệt"
-link_ready = "&aLiên kết đã sẵn sàng. Hãy mở trong vòng 10 phút&r"
-link_ready_console = "&aLiên kết đã sẵn sàng. Hãy mở trong vòng 10 phút:&r {link}"
-link_revoke = "&c&n[Thu hồi]&r"
-link_revoke_hover = "Hủy liên kết này, hoặc kết thúc ghép nối mà nó đã tạo"
-mutation_notice = "&eThay đổi web bởi &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "chưa bao giờ"
-no_tokens = "&bKhông có mã truy cập nào đang hoạt động.&r"
-off = "tắt"
-pair_refused = "&e{label} không ghép nối được: &f{reason}&r"
-pair_unavailable = "&cKhông thể ghép nối web: &f{reason}&r"
-refused_expired = "liên kết đã hết hạn; hãy tạo liên kết mới"
-refused_origin = "nguồn {origin} không có trong allowedOrigins của web.toml"
-relay_connecting = "{url} đang kết nối"
-relay_registered = "{url} đã đăng ký"
-relay_waiting = "chờ lần ghép nối đầu tiên"
-revoked = "&bĐã thu hồi mã truy cập:&r {id}"
-role_and_scopes = "&cDùng role= hoặc scopes=, không dùng cả hai.&r"
-scopes_need_read = "&cscopes= phải có read.&r"
-state_ready = "sẵn sàng"
-status = "&bLayMonitor Web&r {state} | trình lắng nghe {listener} | chuyển tiếp {relay} | {tokens} token, {links} liên kết đang mở | {sockets} socket"
-status_fingerprint = "&7Dấu vân tay&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | hết hạn {expires} | dùng lần cuối {used} | {client} | {sockets} socket&r"
-token_header = "&bMã truy cập đang hoạt động ({count}):&r"
-token_not_found = "&cKhông tìm thấy mã truy cập: &f{id}&r"
-update_failed = "&cKhông thể cập nhật kho mã truy cập: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Chưa lưu ảnh chụp nào.&r"
@@ -669,112 +595,6 @@ impact = "Giá trị cao cập nhật những bức tường bản đồ rất l
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Đặt thành false để ngăn tinh chỉnh này kích hoạt nhưng vẫn giữ tệp cấu hình của nó."
 summary = "Bật hoặc tắt tinh chỉnh này."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "Cấu hình API quản lý HTTP/WebSocket tích hợp của LayMonitor. Thay đổi được áp dụng tự động khi lưu web.toml."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Đặt URL HTTPS của proxy ngược nếu trình lắng nghe có thể được truy cập từ bên ngoài localhost. Trình lắng nghe tích hợp của LayMonitor vẫn chỉ hỗ trợ HTTP. Thay đổi được áp dụng tự động khi lưu web.toml."
-summary = "URL cơ sở công khai được thông báo cho các máy khách API kết nối trực tiếp."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Mỗi mục là một nguồn: lược đồ, máy chủ và cổng, không có đường dẫn; http thường chỉ trên loopback. Trang từ nguồn khác bị từ chối với origin_not_allowed. Yêu cầu không có Origin, như của bộ chuyển tiếp, không bị ảnh hưởng."
-summary = "Các nguồn trình duyệt được phép dùng trình lắng nghe trực tiếp."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Đổi thành LayMonitor Web bạn tự lưu trữ và thêm nguồn của nó vào allowedOrigins."
-summary = "Địa chỉ LayMonitor Web mà liên kết ghép nối mở ra."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Địa chỉ đại diện mặc định :: chấp nhận lưu lượng IPv6 và IPv4 ánh xạ từ LAN, container và chuyển tiếp cổng. Chỉ dùng địa chỉ loopback khi đặt sau proxy ngược hoặc máy chủ chuyển tiếp trên cùng máy."
-summary = "Địa chỉ IP mà trình lắng nghe web liên kết tới."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor mặc định mở API có xác thực. Đặt false để không mở trình lắng nghe HTTP hoặc WebSocket."
-summary = "Bật trình lắng nghe web tích hợp."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Khi đã đặt networkSecret, máy chủ này đăng ký với proxy mỗi 15 giây để LayMonitor Web của proxy hiển thị đầy đủ bảng điều khiển của máy chủ. Proxy phải truy cập được trình lắng nghe web của máy chủ này. Để trống thì máy chủ không tham gia mạng."
-summary = "Trên máy chủ backend: địa chỉ LayMonitor Web của proxy Velocity hoặc BungeeCord của bạn, chẳng hạn http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "Ở lần khởi động đầu tiên, LayMonitor trên proxy ghi một khóa mới vào đây; hãy sao chép khóa này vào networkSecret trên mọi máy chủ backend. Dữ liệu đăng ký được mã hóa và ký bằng khóa này. Đổi khóa trên proxy và mọi máy chủ backend để vô hiệu hóa các bản sao cũ."
-summary = "Khóa mạng mà proxy và các máy chủ backend của nó dùng chung."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Để trống thì proxy nhận ra máy chủ này theo cổng trò chơi. Như vậy là đủ, trừ khi hai máy chủ backend trên các host khác nhau dùng cùng một cổng."
-summary = "Trên máy chủ backend: tên của máy chủ trong danh sách máy chủ của proxy."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Nếu cổng này đang được sử dụng, LayMonitor lần lượt thử 99 cổng tiếp theo và dùng cổng thực sự đã liên kết cho kết nối cục bộ của relay cùng các URL trực tiếp được tạo khi advertisedUrl để trống. Lưu web.toml sẽ tự động khởi động lại trình lắng nghe."
-summary = "Cổng TCP ưu tiên cho máy chủ web."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor kết nối tới relayUrl ở lần /laymonitor web pair đầu tiên, và ở mỗi lần khởi động khi còn ghép nối. Khi đó liên kết ghép nối cũng mang địa chỉ chuyển tiếp."
-summary = "Bật trình khách chuyển tiếp đi ra để trình duyệt đến được máy chủ mà không cần mở cổng."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Chỉ được đọc khi relayEnabled là true. Để trống khi relay bị tắt."
-summary = "URL WSS gốc của máy chủ trung chuyển relay, ví dụ wss://relay.arcane.art; đường dẫn /agent được tự động nối thêm."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Khi bật (true), các yêu cầu GET chưa xác thực bị từ chối với mã 401. Chỉ đặt false trong môi trường mạng hoàn toàn đáng tin cậy."
-summary = "Yêu cầu mã xác thực hợp lệ cho các điểm cuối HTTP chỉ đọc."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Để trống thì dùng dòng đầu của MOTD, hoặc tên thư mục máy chủ khi MOTD là mặc định của vanilla."
-summary = "Tên mà LayMonitor Web hiển thị cho máy chủ này."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Mỗi lần dùng sẽ tính lại thời gian. /laymonitor web pair expires= thay giá trị này cho một liên kết. Từ 1 đến 365."
-summary = "Số ngày một ghép nối kéo dài khi không dùng."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "Từ 1 đến 1000. Chụp vượt giới hạn sẽ xóa các ảnh cũ nhất."
-summary = "Ảnh chụp hồ sơ và bản đồ nhiệt được giữ trong thư mục snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "Từ 1 đến 3600. Trình phân tích không bao giờ chạy quá một giờ."
-summary = "Số giây sau đó trình phân tích đang chạy tự dừng khi lệnh bắt đầu không chọn giới hạn."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "Từ 1 đến 1000. Giá trị nhỏ bắt được lệnh gọi ngắn hơn nhưng tốn luồng máy chủ hơn."
-summary = "Số mili giây giữa các mẫu của trình phân tích khi lệnh bắt đầu không chọn giá trị."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Người chơi không có mod vẫn thấy bộ giám sát trên thanh hành động như thường, bất kể giá trị này."
-summary = "Mod client LayMonitor: HUD và các bảng trong trò chơi cho người chơi có mod."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Người chơi đã cài mod client LayMonitor."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "Đặt false thì không nhận client nào, và mọi người chơi giữ bộ giám sát trên thanh hành động."
-summary = "Cho phép người chơi có mod client LayMonitor kết nối với máy chủ này."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "Đặt false thì client không có HUD; bộ giám sát trên thanh hành động của họ vẫn bật."
-summary = "Gửi giá trị giám sát đến HUD của client."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "Từ 4096 đến 4194304. Vượt quá thì các chế độ xem bản đồ đang mở cập nhật thưa hơn."
-summary = "Số byte xem bản đồ mỗi giây một người chơi được nhận."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "Từ 256 đến 1048576. Vượt quá thì cập nhật của người chơi chậm lại cho đến khi vừa trở lại."
-summary = "Số byte HUD mỗi giây một người chơi được nhận, tính trung bình trong 10 giây."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "Từ 50 đến 10000. Client yêu cầu cập nhật nhanh hơn sẽ nhận giá trị này."
-summary = "Thời gian ngắn nhất giữa hai lần cập nhật HUD cho một người chơi, tính bằng mili giây."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "Đặt false thì các bảng chỉ đọc với mọi người, kể cả người điều hành và quản trị viên."
-summary = "Cho phép các bảng của client thay đổi: công tắc, hành động, trình phân tích và ảnh chụp nhanh."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "Đặt false thì đóng các bảng. Người chơi cần laymonitor.use; laymonitor.client.operator và laymonitor.client.admin mở thêm quyền."
-summary = "Cho phép client mở các bảng của LayMonitor, vốn đọc cùng API với LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Cấu hình cho hành động Thu gom rác. Yêu cầu JVM thu gom rác và báo cáo ngay lượng heap được thu hồi."

@@ -23,7 +23,6 @@
 #
 # === Değişkenler ===
 # Değişken adlarını değiştirmeyin ve yalnızca ilgili iletinin değişkenlerini kullanın.
-#   {access}  Bir LayMonitor Web eşleştirmesinin rolü veya izinleri
 #   {action}  Eylem adı veya renk ayarlama yönü
 #   {actionbar}  LayMonitor istemcili bir oyuncunun eylem çubuğu monitörünü hâlâ görüp görmediği: açık veya kapalı
 #   {actions}  Kuyruktaki eylem sayısı veya hariç tutulan eylem adları listesi
@@ -44,7 +43,6 @@
 #   {before}  Değişiklikten önceki yapılandırma değeri, dil iletisi veya yığın bellek kullanımı
 #   {checked}  Kontrol edilen örnekleyici sayısı
 #   {chunks}  Bir eylemden etkilenen chunk sayısı
-#   {client}  Bir LayMonitor Web eşleştirmesinin yapıldığı tarayıcının adı
 #   {command}  Komut yolu
 #   {count}  Kayıt, modül, değişiklik veya test bulgusu sayısı
 #   {current}  Geçerli sayfa numarası
@@ -60,7 +58,6 @@
 #   {entities}  Bir eylemden etkilenen varlık sayısı
 #   {entry}  Entegrasyon zaman çizelgesi kaydı
 #   {exceptions}  Bir yük testi turunda kaydedilen LayMonitor istisnaları
-#   {expires}  Bir LayMonitor Web eşleştirmesinin kullanılmazsa bittiği zaman
 #   {fail}  Başarısız kontrol sayısı
 #   {file}  Yapılandırma, dil veya eklenti API dosyasının adı
 #   {fingerprint}  Sunucu veya web erişim belirtecinin parmak izi
@@ -89,12 +86,8 @@
 #   {kept}  Dil güncellemesinde korunan yerel düzenlemeler
 #   {key}  Komut parametresi anahtarı, yapılandırma anahtarı veya dil iletisi kimliği
 #   {label}  Performans testi, ölçüm, ayar, komut veya web erişim belirteci etiketi
-#   {lifetime}  Bir LayMonitor Web eşleştirmesinin kullanılmadan ne kadar sürdüğü
 #   {line}  Çok satırlı iletide düzenlenen satırın numarası
 #   {lines}  Taranan sunucu günlüğü satırlarının sayısı
-#   {link}  LayMonitor Web eşleştirme bağlantısı
-#   {links}  Henüz açılmamış LayMonitor Web eşleştirme bağlantısı sayısı
-#   {listener}  LayMonitor Web dinleyicisinin bağlı olduğu adres
 #   {loaded}  Ön yükleme sırasında yeni yüklenen chunk sayısı
 #   {locale}  Görüntülenen, seçilen veya düzenlenen dil kodu
 #   {matched}  Otomatik kaydetme durumu testin başlangıç durumuyla eşleşen dünyalar
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Sunucu günlüğünde bulunan LayMonitor hata satırlarının sayısı
 #   {reason}  Hata, ret veya kullanılamama durumunun açıklaması
 #   {registered}  Kayıtlı modül sayısı
-#   {relay}  LayMonitor Web aktarıcısının durumu
 #   {remaining}  Bir sonraki dil denetimine kalan süre
 #   {removed_first}  İlk devre dışı bırakmanın özelliği etkin kayıt listesinden çıkarıp çıkarmadığı
 #   {removed_second}  Tekrarlanan devre dışı bırakmanın özelliği etkin kayıt listesinden çıkarıp çıkarmadığı
@@ -149,7 +141,6 @@
 #   {sampler}  Örnekleyici adı veya kimliği
 #   {samplers}  Entegrasyon örnekleyicilerinin veya başarısız örnekleyicilerin listesi
 #   {scope}  Harita kapsamı veya mesafe ayarının kapsamı
-#   {scopes}  Bir LayMonitor Web eşleştirmesinin izinleri
 #   {score}  Performans testi puanı
 #   {seconds}  Geri sayım veya yük testi süresi, saniye cinsinden
 #   {section}  Yapılandırma veya dil düzenleyicisi bölümü
@@ -158,7 +149,6 @@
 #   {since_run}  Geçerli testin başlangıcından bu yana bildirilen hatalar
 #   {size}  Harita duvarının azami veya etkin boyutları
 #   {skip}  Atlanan kontrol sayısı
-#   {sockets}  Açık LayMonitor Web soketi sayısı
 #   {spawn_y}  Yerçekimi testi bloğunun oluşturulduğu yükseklik
 #   {state}  Eylemin veya eklenti API paketinin durumu
 #   {status}  Entegrasyon veya yapılandırma durum etiketi
@@ -173,7 +163,6 @@
 #   {tier}  Olay müdahale planının önem derecesi
 #   {timing}  Dakika başına yetenek geri çağrısı süresi, milisaniye cinsinden
 #   {to}  Geçerli sayfadaki son kayıt numarası
-#   {tokens}  Eşleştirilmiş LayMonitor Web tarayıcısı sayısı
 #   {total}  İletideki toplam kayıt, modül, dünya, kontrol veya bellek miktarı
 #   {type}  Komut parametresi, yapılandırma değeri, harita veya mesafe türü
 #   {unavailable}  Kullanılamayan NMS köprü erişimlerinin sayısı
@@ -243,16 +232,7 @@ test = "LayMonitor doğrulama ve yük testlerini çalıştır"
 "test.load" = "İki geçişli sentetik yük testi çalıştır"
 "test.run" = "LayMonitor doğrulama paketini çalıştır"
 distance = "Sunucu, dünya veya oyuncu için görüş, simülasyon ya da gönderim mesafesini ayarla"
-web = "LayMonitor WebUI erişim belirteçlerini yönet"
-"web.pair" = "Tek kullanımlık bir LayMonitor Web eşleştirme bağlantısı oluştur"
-"web.revoke" = "Bir jetonu iptal et veya henüz açılmamış bir bağlantıyı iptal et"
-"web.status" = "Dinleyiciyi, aktarıcıyı ve parmak izini göster"
-"web.tokens" = "Eşleştirilmiş tarayıcıları listele"
 language = "Kendi dilinizi veya sunucu dilini seçin"
-network = "Proxy ağını ve bu sunucunun içindeki yerini gösterir"
-"network.join" = "Bir backend'in bu proxy'ye katılmak için web.toml dosyasına ne yazması gerektiğini gösterir"
-"network.list" = "Proxy arkasındaki tüm sunucuları listeler"
-"network.status" = "Ağ özetini veya bu sunucunun proxy bağlantısını gösterir"
 feature = "LayMonitor özelliklerini listele, etkinleştir ve devre dışı bırak"
 "feature.list" = "Tüm özellikleri ve çalışıp çalışmadıklarını listele"
 "feature.enable" = "Bir özelliği etkinleştir ve yapılandırmasına kaydet"
@@ -374,23 +354,6 @@ schedule_failed = "&cMesafe değişikliği gerekli sunucu iş parçacığında z
 set = "&f{scope} {target}&a için &b{type}&a mesafesi &f{distance}&a olarak ayarlandı.&r"
 unavailable = "&cBu sunucu &f{scope} {type}&c mesafesinin ayarlanmasını desteklemiyor.&r"
 
-[command.runtime.network]
-join = "&bAğ&r Her backend'de web.toml içinde şunu ayarla: networkProxyUrl = \"{url}\" ve networkSecret = \"{value}\""
-join_console_only = "&7Ağ anahtarını görmek için proxy konsolunda &f/laymonitor network join&7 komutunu çalıştır.&r"
-link = "&bAğ&r proxy {url} | {state}"
-link_connecting = "bağlanıyor"
-link_refused = "reddedildi: {reason}"
-link_registered = "{name} olarak kayıtlı"
-link_unreachable = "ulaşılamıyor: {reason}"
-no_secret = "&cProxy'nin henüz networkSecret değeri yok; proxy'yi yeniden başlat veya web.toml içinde bir tane ayarla.&r"
-no_servers = "&7Proxy hiçbir sunucu listelemiyor.&r"
-not_joined = "&7Bu sunucu hiçbir ağda değil. Bir proxy'ye katılmak için web.toml içinde &fnetworkProxyUrl&7 ve &fnetworkSecret&7 değerlerini ayarla.&r"
-proxy = "&bAğ&r {server} | {players} oyuncu | çevrimiçi sunucu {count}/{total} | LayMonitor olan {registered}"
-proxy_only = "&7Yalnızca Velocity veya BungeeCord proxy bir ağ listeler.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} oyuncu | ping {duration} | {detail}"
-server_no_laymonitor = "&7LayMonitor yok&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, bellek {used}"
-
 [command.runtime.mod_api]
 header = "&bMod API Paketleri ({count})&r"
 not_ready = "&cMod API paketleri hazır değil.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bLayMonitor Test:&r &cFAIL&r &7pass={pass} fail={fail} warn={wa
 summary_pass = "&bLayMonitor testi:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia bölge iş parçacıklı)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Parmak izini kopyala"
-invalid_expires = "&cexpires= d, h veya m ile bir sayı alır, 1m ile 365d arası, örneğin 7d.&r"
-invalid_label = "&cEtiket en fazla 64 karakterdir.&r"
-invalid_role = "&cGeçersiz rol: &f{role}&c. viewer, operator veya admin bekleniyordu.&r"
-invalid_scope = "&cBilinmeyen izin &f{scope}&c. İzinler: {scopes}.&r"
-link_copy = "&b&n[Kopyala]&r"
-link_copy_hover = "Bağlantıyı kopyala"
-link_details = "&7İzinler {scopes}; kullanılmazsa {lifetime} sonra biter; jeton {id}&r"
-link_open = "&b&n[LayMonitor Web'i aç]&r"
-link_open_hover = "Tarayıcında aç"
-link_ready = "&aBağlantı hazır. 10 dakika içinde açın&r"
-link_ready_console = "&aBağlantı hazır. 10 dakika içinde açın:&r {link}"
-link_revoke = "&c&n[İptal et]&r"
-link_revoke_hover = "Bu bağlantıyı iptal et veya oluşturduğu eşleştirmeyi sonlandır"
-mutation_notice = "&eWeb değişikliğini yapan &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "hiç"
-no_tokens = "&bEtkin belirteç yok.&r"
-off = "kapalı"
-pair_refused = "&e{label} eşleşemedi: &f{reason}&r"
-pair_unavailable = "&cWeb eşleştirmesi kullanılamıyor: &f{reason}&r"
-refused_expired = "bağlantının süresi doldu; yenisini oluşturun"
-refused_origin = "{origin} kaynağı web.toml içindeki allowedOrigins listesinde değil"
-relay_connecting = "{url} bağlanıyor"
-relay_registered = "{url} kayıtlı"
-relay_waiting = "ilk eşleştirmeyi bekliyor"
-revoked = "&bİptal edilen belirteç:&r {id}"
-role_and_scopes = "&crole= veya scopes= kullanın, ikisini birden değil.&r"
-scopes_need_read = "&cscopes= read içermelidir.&r"
-state_ready = "hazır"
-status = "&bLayMonitor Web&r {state} | dinleyici {listener} | aktarıcı {relay} | {tokens} jeton, {links} açık bağlantı | {sockets} soket"
-status_fingerprint = "&7Parmak izi&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | bitiş {expires} | son kullanım {used} | {client} | {sockets} soket&r"
-token_header = "&bEtkin belirteçler ({count}):&r"
-token_not_found = "&cBelirteç bulunamadı: &f{id}&r"
-update_failed = "&cBelirteç deposu güncellenemedi: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Kayıtlı anlık görüntü yok.&r"
@@ -669,112 +595,6 @@ impact = "Yüksek değerler çok büyük harita duvarlarını daha erken yeniler
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Yapılandırma dosyasını koruyarak bu ince ayarın etkinleşmesini durdurmak için false yapın."
 summary = "Bu ince ayarı etkinleştirir veya devre dışı bırakır."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "LayMonitor’in yerleşik HTTP/WebSocket yönetim API’sinin yapılandırması. web.toml kaydedildiğinde değişiklikler otomatik olarak uygulanır."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Dinleyiciye localhost dışından erişilebiliyorsa ters vekil sunucunun HTTPS URL’sini ayarlayın. LayMonitor’in yerleşik dinleyicisi yalnızca HTTP desteklemeye devam eder. web.toml kaydedildiğinde değişiklikler otomatik olarak uygulanır."
-summary = "Doğrudan API istemcilerine bildirilen genel temel URL."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Her girdi bir kaynaktır: şema, ana makine ve bağlantı noktası, yol olmadan; düz http yalnızca geri döngüde. Başka bir kaynaktan gelen sayfa origin_not_allowed ile reddedilir. Aktarıcınınki gibi Origin içermeyen istekler etkilenmez."
-summary = "Doğrudan dinleyiciyi kullanabilecek tarayıcı kaynakları."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Kendi barındırdığınız bir LayMonitor Web ile değiştirin ve kaynağını allowedOrigins listesine ekleyin."
-summary = "Eşleştirme bağlantılarının açtığı LayMonitor Web adresi."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Varsayılan :: joker adresi; yerel ağ, kapsayıcı ve port yönlendirme erişimi için IPv6 ve IPv4 eşlemeli trafiği kabul eder. Geri döngü adresini yalnızca aynı makinedeki bir ters vekil veya aktarıcının arkasında kullanın."
-summary = "Web dinleyicisinin bağlandığı IP adresi."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor varsayılan olarak kimlik doğrulamalı API’yi açar. HTTP veya WebSocket dinleyicisi açmamak için false olarak ayarlayın."
-summary = "Yerleşik web dinleyicisini etkinleştirir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "networkSecret ayarlandığında bu sunucu, proxy'nin LayMonitor Web'i tam panosunu göstersin diye proxy'ye her 15 saniyede bir kaydolur. Proxy, bu sunucunun web dinleyicisine ulaşabilmelidir. Boş bırakmak sunucuyu ağın dışında tutar."
-summary = "Bir backend sunucuda: Velocity veya BungeeCord proxy'nin LayMonitor Web adresi, örneğin http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "Proxy üzerindeki LayMonitor ilk başlatmada buraya yeni bir anahtar yazar; bunu her backend'de networkSecret içine kopyala. Kayıtlar bununla şifrelenir ve imzalanır. Eski kopyaları dışarıda bırakmak için proxy'de ve her backend'de değiştir."
-summary = "Proxy ile backend'lerinin paylaştığı ağ anahtarı."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Boş bırakılırsa bu sunucu oyun portuyla eşleştirilir; farklı ana makinelerdeki iki backend aynı portu paylaşmadıkça bu yeterlidir."
-summary = "Bir backend sunucuda: proxy'nin sunucu listesindeki adı."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Bu port doluysa LayMonitor sonraki 99 portu sırayla dener ve advertisedUrl boş olduğunda aktarıcının yerel bağlantısı ve oluşturulan doğrudan URL’ler için gerçekten bağlanılan portu kullanır. web.toml dosyasını kaydetmek dinleyiciyi otomatik olarak yeniden başlatır."
-summary = "Web sunucusu için tercih edilen TCP bağlantı noktası."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor ilk /laymonitor web pair komutunda ve bir eşleştirme var olduğu sürece her başlangıçta relayUrl adresine bağlanır. Eşleştirme bağlantıları o zaman aktarıcı adresini de taşır."
-summary = "Tarayıcıların açık bir bağlantı noktası olmadan bu sunucuya ulaşması için giden aktarıcı istemcisini etkinleştirir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Yalnızca relayEnabled true olduğunda okunur. Aktarma devre dışıysa boş bırakın."
-summary = "Aktarma aracısının temel WSS URL'si, ör. wss://relay.arcane.art; /agent yolu otomatik olarak eklenir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "true olduğunda kimliği doğrulanmamış GET istekleri 401 ile reddedilir. Yalnızca tamamen güvenilir ağ ortamlarında false yapın."
-summary = "Salt okunur HTTP uç noktaları için geçerli bir kimlik doğrulama belirteci gerektirir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Boş bırakılırsa MOTD'nin ilk satırı, MOTD vanilla varsayılanıysa sunucu klasörünün adı kullanılır."
-summary = "LayMonitor Web'in bu sunucu için gösterdiği ad."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Her kullanım süreyi yeniden başlatır. /laymonitor web pair expires= bunu tek bir bağlantı için değiştirir. 1 ile 365 arası."
-summary = "Bir eşleştirmenin kullanılmadan sürdüğü gün sayısı."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "1 ile 1000 arası. Sınırı aşan bir anlık görüntü en eskileri siler."
-summary = "snapshots klasöründe tutulan profil ve ısı haritası anlık görüntüleri."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "1 ile 3600 arası. Profil oluşturucu asla bir saatten uzun çalışmaz."
-summary = "Başlatma bir sınır seçmediğinde çalışan profil oluşturucunun kendiliğinden durduğu saniye."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "1 ile 1000 arası. Düşük değerler daha kısa çağrıları yakalar ama sunucu iş parçacığına daha pahalıya gelir."
-summary = "Başlatma bir değer seçmediğinde profil oluşturucu örnekleri arasındaki milisaniye."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Modu olmayan oyuncular bu değerden bağımsız olarak olağan eylem çubuğu monitörünü görür."
-summary = "LayMonitor istemci modu: modu olan oyuncular için HUD'u ve oyun içi panelleri."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "LayMonitor istemci modu kurulu oyuncular."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "false hiçbir istemciyi kabul etmez ve her oyuncu eylem çubuğu monitörünü korur."
-summary = "LayMonitor istemci modu olan oyuncuların bu sunucuya bağlanmasına izin verir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "false istemcileri HUD'suz bırakır; eylem çubuğu monitörleri açık kalır."
-summary = "Monitör değerlerini istemcinin HUD'una gönderir."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096 ile 4194304 arası. Aşıldığında açık harita görünümleri daha seyrek güncellenir."
-summary = "Bir oyuncunun alabileceği saniye başına harita görünümü baytı."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256 ile 1048576 arası. Aşıldığında oyuncunun güncellemeleri tekrar sığana kadar yavaşlar."
-summary = "Bir oyuncunun alabileceği saniye başına HUD baytı, 10 saniyelik ortalama."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50 ile 10000 arası. Daha hızlı güncelleme isteyen istemci bu değeri alır."
-summary = "Bir oyuncuya giden iki HUD güncellemesi arasındaki en kısa süre, milisaniye cinsinden."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "false panelleri operatörler ve yöneticiler dahil herkes için salt okunur tutar."
-summary = "İstemcinin panellerinin değişiklik yapmasına izin verir: anahtarlar, eylemler, profil oluşturucu ve anlık görüntüler."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "false panelleri kapatır. Oyuncuların laymonitor.use iznine ihtiyacı vardır; laymonitor.client.operator ve laymonitor.client.admin daha fazlasını açar."
-summary = "İstemcinin, LayMonitor Web ile aynı API'yi okuyan LayMonitor panellerini açmasına izin verir."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Çöp Toplama eylemi için yapılandırma. JVM çöp toplamayı ister ve anında geri kazanılan yığın belleği bildirir."

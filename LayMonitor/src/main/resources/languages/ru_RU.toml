@@ -23,7 +23,6 @@
 #
 # === Переменные ===
 # Не меняйте имена переменных и используйте только переменные исходного сообщения.
-#   {access}  Роль или права сопряжения LayMonitor Web
 #   {action}  Название действия или направление изменения цвета
 #   {actionbar}  Видит ли игрок с клиентом LayMonitor монитор Action Bar: вкл. или выкл.
 #   {actions}  Число действий в очереди или список названий исключённых действий
@@ -44,7 +43,6 @@
 #   {before}  Значение настройки, языковое сообщение или использование кучи до изменения
 #   {checked}  Число проверенных измерителей
 #   {chunks}  Число чанков, затронутых действием
-#   {client}  Имя браузера, из которого создано сопряжение LayMonitor Web
 #   {command}  Путь команды
 #   {count}  Число записей, модулей, изменений или результатов теста
 #   {current}  Номер текущей страницы
@@ -60,7 +58,6 @@
 #   {entities}  Число сущностей, затронутых действием
 #   {entry}  Запись на временной шкале интеграции
 #   {exceptions}  Исключения LayMonitor, записанные за проход нагрузочного теста
-#   {expires}  Когда сопряжение LayMonitor Web завершится без использования
 #   {fail}  Число неудачных проверок
 #   {file}  Имя файла настроек, языка или API плагина
 #   {fingerprint}  Отпечаток сервера или токена веб-интерфейса
@@ -89,12 +86,8 @@
 #   {kept}  Локальные правки, сохранённые при обновлении языка
 #   {key}  Ключ параметра команды, ключ настройки или ID языкового сообщения
 #   {label}  Метка теста производительности, метрики, настройки, команды или токена веб-интерфейса
-#   {lifetime}  Сколько сопряжение LayMonitor Web действует без использования
 #   {line}  Номер редактируемой строки в многострочном сообщении
 #   {lines}  Число проверенных строк журнала сервера
-#   {link}  Ссылка сопряжения LayMonitor Web
-#   {links}  Число ещё не открытых ссылок сопряжения LayMonitor Web
-#   {listener}  Адрес, к которому привязан слушатель LayMonitor Web
 #   {loaded}  Число чанков, впервые загруженных при предварительной подготовке
 #   {locale}  Код отображаемого, выбираемого или редактируемого языка
 #   {matched}  Миры, состояние автосохранения которых совпадает с базовым состоянием теста
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Число строк с ошибками LayMonitor в журнале сервера
 #   {reason}  Объяснение сбоя, отказа или недоступности
 #   {registered}  Число зарегистрированных модулей
-#   {relay}  Состояние ретранслятора LayMonitor Web
 #   {remaining}  Время до следующей разрешённой проверки языков
 #   {removed_first}  Удалило ли первое отключение функцию из реестра активных функций
 #   {removed_second}  Удалило ли повторное отключение функцию из реестра активных функций
@@ -149,7 +141,6 @@
 #   {sampler}  Название или идентификатор измерителя
 #   {samplers}  Список измерителей интеграции или измерителей со сбоями
 #   {scope}  Область действия карты или настройки расстояния
-#   {scopes}  Права сопряжения LayMonitor Web
 #   {score}  Балл теста производительности
 #   {seconds}  Обратный отсчёт или длительность нагрузочного теста в секундах
 #   {section}  Раздел конфигурации или редактора языков
@@ -158,7 +149,6 @@
 #   {since_run}  Ошибки, зарегистрированные с начала текущего теста
 #   {size}  Максимальные или активные размеры стены карт
 #   {skip}  Число пропущенных проверок
-#   {sockets}  Число открытых сокетов LayMonitor Web
 #   {spawn_y}  Высота, на которой создан блок теста гравитации
 #   {state}  Состояние действия или пакета API плагина
 #   {status}  Состояние интеграции или метка состояния настройки
@@ -173,7 +163,6 @@
 #   {tier}  Уровень серьёзности плана реагирования на инцидент
 #   {timing}  Время обратных вызовов способностей в миллисекундах за минуту
 #   {to}  Номер последней записи на текущей странице
-#   {tokens}  Число сопряжённых браузеров LayMonitor Web
 #   {total}  Общее число записей, модулей, миров, проверок или объём памяти в сообщении
 #   {type}  Тип параметра команды, значения настройки, карты или расстояния
 #   {unavailable}  Число недоступных дескрипторов моста NMS
@@ -243,16 +232,7 @@ test = "Запустить проверки и нагрузочные тесты
 "test.load" = "Запустить двухпроходный тест синтетической нагрузки"
 "test.run" = "Запустить набор проверок LayMonitor"
 distance = "Задать дальность обзора, симуляции или отправки чанков для сервера, мира или игрока"
-web = "Управление токенами доступа к веб-интерфейсу LayMonitor (WebUI)"
-"web.pair" = "Создать одноразовую ссылку сопряжения LayMonitor Web"
-"web.revoke" = "Отозвать токен или отменить ещё не открытую ссылку"
-"web.status" = "Показать слушатель, ретранслятор и отпечаток"
-"web.tokens" = "Показать сопряжённые браузеры"
 language = "Выбрать свой язык или язык сервера"
-network = "Показывает сеть прокси и место этого сервера в ней"
-"network.join" = "Показывает, что бэкенд указывает в web.toml, чтобы присоединиться к этому прокси"
-"network.list" = "Перечисляет все серверы за прокси"
-"network.status" = "Показывает сводку сети или связь этого сервера с его прокси"
 feature = "Показать, включить и отключить функции LayMonitor"
 "feature.list" = "Показать все функции и работают ли они"
 "feature.enable" = "Включить функцию и сохранить её в конфигурации"
@@ -374,23 +354,6 @@ schedule_failed = "&cНе удалось запланировать измене
 set = "&aДля &f{scope} {target}&a задана дальность &b{type}&a: &f{distance}&a.&r"
 unavailable = "&cЭтот сервер не поддерживает изменение дальности &f{scope} {type}&c.&r"
 
-[command.runtime.network]
-join = "&bСеть&r На каждом бэкенде задайте в web.toml: networkProxyUrl = \"{url}\" и networkSecret = \"{value}\""
-join_console_only = "&7Выполните &f/laymonitor network join&7 в консоли прокси, чтобы увидеть ключ сети.&r"
-link = "&bСеть&r прокси {url} | {state}"
-link_connecting = "подключение"
-link_refused = "отклонено: {reason}"
-link_registered = "зарегистрирован как {name}"
-link_unreachable = "недоступен: {reason}"
-no_secret = "&cУ прокси ещё нет networkSecret; перезапустите прокси или задайте его в web.toml.&r"
-no_servers = "&7Прокси не перечисляет серверов.&r"
-not_joined = "&7Этот сервер не входит ни в одну сеть. Задайте &fnetworkProxyUrl&7 и &fnetworkSecret&7 в web.toml, чтобы присоединиться к прокси.&r"
-proxy = "&bСеть&r {server} | игроков: {players} | серверов онлайн: {count}/{total} | с LayMonitor: {registered}"
-proxy_only = "&7Сеть перечисляет только прокси Velocity или BungeeCord.&r"
-server = "&f{name}&7 {address}&r | {status} | игроков: {players} | пинг {duration} | {detail}"
-server_no_laymonitor = "&7без LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, память {used}"
-
 [command.runtime.mod_api]
 header = "&bПакеты API модов ({count})&r"
 not_ready = "&cПакеты API модов ещё не готовы.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bТест LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} warn
 summary_pass = "&bТест LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia, потоки по регионам)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Скопировать отпечаток"
-invalid_expires = "&cexpires= принимает число с d, h или m от 1m до 365d, например 7d.&r"
-invalid_label = "&cМетка содержит не больше 64 символов.&r"
-invalid_role = "&cНедопустимая роль: &f{role}&c. Ожидалось viewer, operator или admin.&r"
-invalid_scope = "&cНеизвестное право &f{scope}&c. Права: {scopes}.&r"
-link_copy = "&b&n[Копировать]&r"
-link_copy_hover = "Скопировать ссылку"
-link_details = "&7Права {scopes}; завершится через {lifetime} без использования; токен {id}&r"
-link_open = "&b&n[Открыть LayMonitor Web]&r"
-link_open_hover = "Открыть в браузере"
-link_ready = "&aСсылка готова. Откройте её в течение 10 минут&r"
-link_ready_console = "&aСсылка готова. Откройте её в течение 10 минут:&r {link}"
-link_revoke = "&c&n[Отозвать]&r"
-link_revoke_hover = "Отменить эту ссылку или завершить созданное ею сопряжение"
-mutation_notice = "&eИзменение через веб-интерфейс от &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "никогда"
-no_tokens = "&bАктивных токенов нет.&r"
-off = "выключен"
-pair_refused = "&e{label} не удалось выполнить сопряжение: &f{reason}&r"
-pair_unavailable = "&cСопряжение с веб-интерфейсом недоступно: &f{reason}&r"
-refused_expired = "срок ссылки истёк; создайте новую"
-refused_origin = "источника {origin} нет в allowedOrigins в web.toml"
-relay_connecting = "{url} подключается"
-relay_registered = "{url} зарегистрирован"
-relay_waiting = "ждёт первого сопряжения"
-revoked = "&bТокен отозван:&r {id}"
-role_and_scopes = "&cУкажите role= или scopes=, но не оба.&r"
-scopes_need_read = "&cscopes= должен включать read.&r"
-state_ready = "готов"
-status = "&bLayMonitor Web&r {state} | слушатель {listener} | ретранслятор {relay} | токенов: {tokens}, открытых ссылок: {links} | сокетов: {sockets}"
-status_fingerprint = "&7Отпечаток&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | истекает {expires} | последнее использование {used} | {client} | сокетов: {sockets}&r"
-token_header = "&bАктивные токены ({count}):&r"
-token_not_found = "&cТокен не найден: &f{id}&r"
-update_failed = "&cНе удалось обновить хранилище токенов: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Сохранённых снимков нет.&r"
@@ -669,112 +595,6 @@ impact = "Большие значения быстрее обновляют оч
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Значение false останавливает активацию этой оптимизации, сохраняя её файл настроек."
 summary = "Включает или отключает эту оптимизацию."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "Конфигурация встроенного API управления LayMonitor по HTTP/WebSocket. Изменения применяются автоматически при сохранении web.toml."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Укажите HTTPS URL обратного прокси, если слушатель доступен за пределами localhost. Встроенный слушатель LayMonitor по-прежнему поддерживает только HTTP. Изменения применяются автоматически при сохранении web.toml."
-summary = "Публичный базовый URL, сообщаемый напрямую подключающимся клиентам API."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Каждая запись это источник: схема, хост и порт без пути; обычный http только на loopback. Страница из другого источника отклоняется с origin_not_allowed. Запросы без Origin, например от ретранслятора, не затрагиваются."
-summary = "Источники браузера, которым разрешён прямой слушатель."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Укажите свой размещённый LayMonitor Web и добавьте его источник в allowedOrigins."
-summary = "Адрес LayMonitor Web, который открывают ссылки сопряжения."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Адрес :: по умолчанию принимает IPv6 и IPv4-mapped трафик из локальной сети, контейнеров и через перенаправление портов. Используйте loopback-адрес только за обратным прокси или ретранслятором на том же хосте."
-summary = "IP-адрес, к которому привязывается веб-слушатель."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor по умолчанию открывает API с аутентификацией. Значение false отключает привязку HTTP- и WebSocket-слушателей."
-summary = "Включает встроенный веб-слушатель."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Если задан networkSecret, этот сервер регистрируется на прокси каждые 15 секунд, чтобы LayMonitor Web прокси показывал его полную панель. Прокси должен иметь доступ к веб-слушателю этого сервера. Пустое значение оставляет сервер вне сети."
-summary = "На бэкенд-сервере: адрес LayMonitor Web вашего прокси Velocity или BungeeCord, например http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "LayMonitor на прокси записывает сюда новый ключ при первом запуске; скопируйте его в networkSecret на каждом бэкенде. Регистрации шифруются и подписываются им. Измените его на прокси и на каждом бэкенде, чтобы закрыть доступ старым копиям."
-summary = "Ключ сети, общий для прокси и его бэкендов."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Пустое значение определяет сервер по игровому порту, этого достаточно, если два бэкенда на разных хостах не используют один порт."
-summary = "На бэкенд-сервере: его имя в списке серверов прокси."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Если этот порт занят, LayMonitor по порядку проверяет следующие 99 портов и использует фактически привязанный порт для локального подключения ретранслятора и создаваемых прямых URL, когда advertisedUrl пуст. Сохранение web.toml автоматически перезапускает слушатель."
-summary = "Предпочтительный TCP-порт веб-сервера."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor подключается к relayUrl при первом /laymonitor web pair и при каждом запуске, пока есть сопряжение. Тогда ссылки сопряжения содержат и адрес ретранслятора."
-summary = "Включает исходящий клиент ретранслятора, чтобы браузеры достигали сервера без открытого порта."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Читается только при relayEnabled = true. Оставьте пустым, если реле отключено."
-summary = "Базовый WSS URL релейного брокера, например wss://relay.arcane.art; путь /agent добавляется автоматически."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Если true, неаутентифицированные запросы GET отклоняются с кодом 401. Устанавливайте false только в полностью доверенных сетях."
-summary = "Требует действительный токен аутентификации для HTTP-конечных точек только для чтения."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Пустое значение берёт первую строку MOTD или имя папки сервера, если MOTD стандартный для vanilla."
-summary = "Имя, которое LayMonitor Web показывает для этого сервера."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Каждое использование начинает отсчёт заново. /laymonitor web pair expires= заменяет значение для одной ссылки. От 1 до 365."
-summary = "Дни, которые сопряжение действует без использования."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "От 1 до 1000. Снимок сверх предела удаляет самые старые."
-summary = "Снимки профиля и тепловой карты, хранящиеся в папке snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "От 1 до 3600. Профилировщик никогда не работает дольше часа."
-summary = "Секунды, после которых работающий профилировщик сам останавливается, если запуск не задаёт предел."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "От 1 до 1000. Меньшие значения ловят более короткие вызовы, но сильнее нагружают поток сервера."
-summary = "Миллисекунды между выборками профилировщика, если запуск их не задаёт."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Игроки без мода видят обычный монитор Action Bar независимо от этого значения."
-summary = "Клиентский мод LayMonitor: его HUD и игровые панели для игроков, у которых он установлен."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Игроки с установленным клиентским модом LayMonitor."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "Значение false не принимает клиентов, и у всех игроков остаётся монитор Action Bar."
-summary = "Позволяет игрокам с клиентским модом LayMonitor подключаться к этому серверу."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "Значение false оставляет клиентов без HUD; их монитор Action Bar остаётся включённым."
-summary = "Передаёт значения монитора в HUD клиента."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "От 4096 до 4194304. Сверх этого открытые виды карты обновляются реже."
-summary = "Байты видов карты в секунду, которые может получать один игрок."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "От 256 до 1048576. Сверх этого обновления игрока замедляются, пока снова не уложатся."
-summary = "Байты HUD в секунду, которые может получать один игрок, в среднем за 10 секунд."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "От 50 до 10000. Клиент, запрашивающий более частые обновления, получает это значение."
-summary = "Минимальное время между двумя обновлениями HUD для одного игрока, в миллисекундах."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "Значение false оставляет панели только для чтения для всех, включая операторов и администраторов."
-summary = "Позволяет панелям клиента вносить изменения: переключатели, действия, профилировщик и снимки."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "Значение false закрывает панели. Игрокам нужно laymonitor.use; laymonitor.client.operator и laymonitor.client.admin открывают больше."
-summary = "Позволяет клиенту открывать панели LayMonitor, которые читают тот же API, что и LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Конфигурация действия «Сбор мусора». Запрашивает сборку мусора JVM и сообщает о сразу освобождённой памяти кучи."
