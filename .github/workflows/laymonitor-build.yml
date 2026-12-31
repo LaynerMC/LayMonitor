@@ -1,10 +1,6 @@
 name: LayMonitor Build
 
 on:
-  push:
-    branches:
-      - laymonitor-26.3
-      - master
   workflow_dispatch:
 
 permissions:
