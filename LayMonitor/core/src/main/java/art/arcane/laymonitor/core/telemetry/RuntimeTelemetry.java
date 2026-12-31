@@ -177,15 +177,6 @@ public final class RuntimeTelemetry {
                     return history;
                 }
 
-                @Override
-                public boolean webAvailable() {
-                    return sources.webAvailable();
-                }
-
-                @Override
-                public int activeWebSocketSessions() {
-                    return sources.activeWebSocketSessions();
-                }
 
                 @Override
                 public PublishedMetricStore publishedStore() {

@@ -191,7 +191,7 @@ public final class LayMonitorDirector implements DirectorInvocationHook {
     }
 
     DirectorMiniMenu.DirectorHelpPage listed = page.get().withEntries(CommandAvailability.listed(page.get().entries()));
-    deliverHelp(sender, listed, DirectorMiniMenu.Theme.laymonitorBlue());
+    deliverHelp(sender, listed, new DirectorMiniMenu.Theme("#1b64a8", "#14B8A6", "#123f6b", "#1b64a8", "#b8e9e3", "#ff6666", "#a7c9d8", "#818a89"));
     return true;
   }
 

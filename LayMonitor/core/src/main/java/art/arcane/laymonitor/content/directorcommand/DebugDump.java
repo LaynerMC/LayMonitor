@@ -41,7 +41,7 @@ public final class DebugDump {
   private static final int MAXIMUM_FILE_ATTEMPTS = 10_000;
   private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
   private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("uuuu-MM-dd-HH-mm-ss").withZone(ZoneOffset.UTC);
-  private static final DirectorMiniMenu.Theme THEME = DirectorMiniMenu.Theme.laymonitorBlue();
+  private static final DirectorMiniMenu.Theme THEME = new DirectorMiniMenu.Theme("#1b64a8", "#14B8A6", "#123f6b", "#1b64a8", "#b8e9e3", "#ff6666", "#a7c9d8", "#818a89");
 
   /**
    * The platform side of a dump. {@link #capture} runs on the server thread; {@link #details} too.
