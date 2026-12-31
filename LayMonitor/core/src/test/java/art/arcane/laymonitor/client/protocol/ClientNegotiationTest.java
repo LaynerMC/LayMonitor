@@ -25,9 +25,10 @@ class ClientNegotiationTest {
   }
 
   @Test
-  void rolesCarryTheirScopes() {
-    assertEquals(java.util.Set.of("read"), ClientRole.VIEWER.scopes());
-    assertEquals(java.util.Set.of("read", "op:execute", "admin"), ClientRole.ADMIN.scopes());
+  void rolesCarryTheirExpectedCapabilities() {
+    assertTrue(ClientCapabilities.has(ClientRole.VIEWER.mask(), ClientCapabilities.HUD));
+    assertFalse(ClientCapabilities.has(ClientRole.VIEWER.mask(), ClientCapabilities.OPERATE));
+    assertTrue(ClientCapabilities.has(ClientRole.ADMIN.mask(), ClientCapabilities.ADMIN));
     assertTrue(ClientRole.ADMIN.atLeast(ClientRole.OPERATOR));
     assertFalse(ClientRole.VIEWER.atLeast(ClientRole.OPERATOR));
     assertEquals(ClientRole.OPERATOR, ClientRole.byCode(1));

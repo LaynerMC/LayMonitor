@@ -65,7 +65,7 @@ public final class ModDashboardMaps {
         return maps;
     }
 
-    /** A pie per kind of mod cost, chunks held, network traffic and, while it runs, the profiler's owner samples. */
+    /** A pie per kind of mod cost, chunks held, and network traffic. */
     static List<LayMonitorRenderer> sharePies(ModLayMonitorPlatform platform) {
         ModOwnerCost cost = platform.ownerCost();
         ModOwnerGauges gauges = platform.ownerGauges();

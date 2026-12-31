@@ -3,7 +3,7 @@ package art.arcane.laymonitor.client.protocol;
 /** Capability bits carried by {@code Hello}, {@code Offer} and {@code Accept}. */
 public final class ClientCapabilities {
   public static final int HUD = 1;
-  public static final int EVENTS = 2;
+  public static final int EVENTS = 4;
   public static final int OPERATE = 8;
   public static final int ADMIN = 16;
   public static final int MAPS = 32;
