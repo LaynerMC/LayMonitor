@@ -15,13 +15,13 @@ def load_reports(pdir, kind):
 
 
 def main():
-    results_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/reacttest-results"
+    results_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/laymonitortest-results"
     platforms = sorted(
         d for d in os.listdir(results_dir)
         if os.path.isdir(os.path.join(results_dir, d))
     )
 
-    lines = ["# React Test Suite - Cross-Platform Summary", ""]
+    lines = ["# LayMonitor Test Suite - Cross-Platform Summary", ""]
     overall = []
 
     for p in platforms:
@@ -52,7 +52,7 @@ def main():
             lt = lts[-1]
             checks = {(ch.get("subsystem"), ch.get("name")): ch for ch in lt.get("checks", [])}
             slo = checks.get(("loadtest", "slo-gate"))
-            delta = checks.get(("loadtest", "react-overhead-delta"))
+            delta = checks.get(("loadtest", "laymonitor-overhead-delta"))
             if slo:
                 slo_ok = slo.get("status") == "PASS"
                 lines.append("- loadtest SLO: %s - %s" % (slo.get("status"), slo.get("detail")))
@@ -60,11 +60,11 @@ def main():
                 lines.append(
                     "    metrics: avgMSPT=%.2f p95=%.2f maxTickGap=%.0fms avgTPS=%.2f heap=%.0f->%.0fMB exc=%s" % (
                         m.get("avgMspt", 0), m.get("p95Mspt", 0), m.get("maxTickMs", 0), m.get("avgTps", 0),
-                        m.get("heapStartMb", 0), m.get("heapEndMb", 0), m.get("reactPathExceptions", 0)))
+                        m.get("heapStartMb", 0), m.get("heapEndMb", 0), m.get("laymonitorPathExceptions", 0)))
             if delta:
                 d = delta.get("data", {})
                 lines.append(
-                    "    React overhead vs baseline: dMSPT=%+.2f dTPS=%+.2f dHeapEnd=%+.0fMB" % (
+                    "    LayMonitor overhead vs baseline: dMSPT=%+.2f dTPS=%+.2f dHeapEnd=%+.0fMB" % (
                         d.get("deltaAvgMspt", 0), d.get("deltaAvgTps", 0), d.get("deltaHeapEndMb", 0)))
         else:
             lines.append("- loadtest: (no report)")

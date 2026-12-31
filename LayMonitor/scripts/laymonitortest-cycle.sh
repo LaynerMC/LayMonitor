@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# reacttest-cycle.sh [platforms...]   (default: purpur spigot paper)
-# Cycles a single 'reacttest' multiplexor instance across platforms at MC 26.1.2,
-# runs /react test run + /react test loadtest, collects the JSON reports, then
+# laymonitortest-cycle.sh [platforms...]   (default: purpur spigot paper)
+# Cycles a single 'laymonitortest' multiplexor instance across platforms at MC 26.1.2,
+# runs /laymonitor test run + /laymonitor test loadtest, collects the JSON reports, then
 # deletes and rebuilds the instance for the next platform. File-based verification
 # only (never scrapes the console). Env overrides: PLAYERS, DURATION, RESULTS_DIR, BOT_SMOKE.
 set -uo pipefail
 
 MPX="/Users/creepshow/Developer/RemoteGit/VolmitSoftware/ServerMultiplexor"
-REACT_JAR="/Users/creepshow/Developer/RemoteGit/VolmitSoftware/React/React/build/libs/React v2.2.5 [CraftBukkit] 26.1.2-26.3.jar"
-SMOKE="/Users/creepshow/Developer/react-sim/smoke-react.sh"
-INSTANCE="reacttest"
+REACT_JAR="/Users/creepshow/Developer/RemoteGit/VolmitSoftware/LayMonitor/LayMonitor/build/libs/LayMonitor v2.2.5 [CraftBukkit] 26.1.2-26.3.jar"
+SMOKE="/Users/creepshow/Developer/laymonitor-sim/smoke-laymonitor.sh"
+INSTANCE="laymonitortest"
 MC="26.2"
 PORT="25599"
 PLAYERS="${PLAYERS:-1000}"
 DURATION="${DURATION:-120}"
-RESULTS_DIR="${RESULTS_DIR:-/tmp/reacttest-results}"
+RESULTS_DIR="${RESULTS_DIR:-/tmp/laymonitortest-results}"
 BOT_SMOKE="${BOT_SMOKE:-1}"
 RUNTIME_LOG_DIR="$MPX/consumers/plugin-consumers/state/runtime"
 
@@ -22,6 +22,10 @@ PLATFORMS=("$@")
 [ ${#PLATFORMS[@]} -eq 0 ] && PLATFORMS=(purpur spigot paper)
 
 mkdir -p "$RESULTS_DIR"
+if [ ! -f "$LAYMONITOR_JAR" ]; then
+  echo "LayMonitor JAR not found: $LAYMONITOR_JAR" >&2
+  exit 1
+fi
 LOG="$RESULTS_DIR/cycle.log"
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
 mpx() { ( cd "$MPX" && ./start.sh "$@" ); }
@@ -42,11 +46,11 @@ poll_glob() { # <dir> <glob> <timeout_s>
   done
   return 1
 }
-wait_ready() { # <rlog> <react_dir> <timeout_s>  echoes signal on stdout
+wait_ready() { # <rlog> <laymonitor_dir> <timeout_s>  echoes signal on stdout
   local rlog="$1" rdir="$2" t="$3" i=0
   while [ "$i" -lt "$t" ]; do
     if [ -e "$rlog" ] && grep -Eq 'For help, type|Done \(' "$rlog" 2>/dev/null; then echo log; return 0; fi
-    if [ "$i" -ge 90 ] && [ -d "$rdir" ]; then echo react-folder; return 0; fi
+    if [ "$i" -ge 90 ] && [ -d "$rdir" ]; then echo laymonitor-folder; return 0; fi
     sleep 2; i=$((i + 2))
   done
   return 1
@@ -67,7 +71,7 @@ for PLATFORM in "${PLATFORMS[@]}"; do
   log "instance path: $IPATH"
 
   mkdir -p "$IPATH/plugins"
-  cp "$REACT_JAR" "$IPATH/plugins/React.jar"
+  cp "$REACT_JAR" "$IPATH/plugins/LayMonitor.jar"
   printf 'eula=true\n' >"$IPATH/eula.txt"
   SP="$IPATH/server.properties"
   touch "$SP"
@@ -82,15 +86,15 @@ for PLATFORM in "${PLATFORMS[@]}"; do
   mpx runtime start "$INSTANCE" --no-console >>"$LOG" 2>&1
 
   log "waiting for server ready..."
-  READY_SIG="$(wait_ready "$RLOG" "$IPATH/plugins/React" 300)"
+  READY_SIG="$(wait_ready "$RLOG" "$IPATH/plugins/LayMonitor" 300)"
   if [ -z "$READY_SIG" ]; then
     log "server $PLATFORM did not become ready in 300s; tail:"; tail -25 "$RLOG" >>"$LOG" 2>&1
     mpx runtime stop "$INSTANCE" >>"$LOG" 2>&1 || true
     mpx instance delete "$INSTANCE" >>"$LOG" 2>&1 || true
     continue
   fi
-  if [ "$READY_SIG" = "react-folder" ]; then
-    log "ready via React data folder (console log frozen - likely Spigot); settling 30s"
+  if [ "$READY_SIG" = "laymonitor-folder" ]; then
+    log "ready via LayMonitor data folder (console log frozen - likely Spigot); settling 30s"
     sleep 30
   fi
 
@@ -107,21 +111,21 @@ for PLATFORM in "${PLATFORMS[@]}"; do
   [ -z "$ACTUAL_PORT" ] && ACTUAL_PORT="$PORT"
   log "server port: $ACTUAL_PORT"
 
-  REPDIR="$IPATH/plugins/React/test-reports"
+  REPDIR="$IPATH/plugins/LayMonitor/test-reports"
   mkdir -p "$REPDIR"
 
-  log "/react test run ..."
+  log "/laymonitor test run ..."
   rm -f "$REPDIR"/*selftest.json 2>/dev/null || true
-  tmux send-keys -t "$SESS" 'react test run full=true json=true' Enter
+  tmux send-keys -t "$SESS" 'laymonitor test run full=true json=true' Enter
   poll_glob "$REPDIR" '*selftest.json' 200 && log "selftest report OK" || log "selftest report TIMEOUT"
 
-  log "/react test loadtest players=$PLAYERS duration=$DURATION ..."
+  log "/laymonitor test loadtest players=$PLAYERS duration=$DURATION ..."
   rm -f "$REPDIR"/*loadtest.json 2>/dev/null || true
-  tmux send-keys -t "$SESS" "react test loadtest true players=$PLAYERS duration=$DURATION" Enter
+  tmux send-keys -t "$SESS" "laymonitor test loadtest true players=$PLAYERS duration=$DURATION" Enter
   LT_TIMEOUT=$((DURATION * 2 + 300))
   poll_glob "$REPDIR" '*loadtest.json' "$LT_TIMEOUT" && log "loadtest report OK" || log "loadtest report TIMEOUT"
 
-  if [ "$BOT_SMOKE" = "1" ]; then
+  if [ "$BOT_SMOKE" = "1" ] && [ -n "$SMOKE" ] && [ -x "$SMOKE" ]; then
     log "bot smoke ..."
     "$SMOKE" 127.0.0.1 "$ACTUAL_PORT" 20 30 1.21.11 >"$RESULTS_DIR/$PLATFORM-botsmoke.json" 2>>"$LOG" || true
     log "bot smoke: $(cat "$RESULTS_DIR/$PLATFORM-botsmoke.json" 2>/dev/null)"
