@@ -32,6 +32,7 @@ dependencies {
         changing = true
         transitive = false
     }
+    for (String library : ['com.google.code.gson:gson:2.10', 'com.google.guava:guava:33.3.1-jre',
                            'net.kyori:adventure-api:4.26.1', 'net.kyori:adventure-text-minimessage:4.26.1',
                            'net.kyori:adventure-text-serializer-gson:4.26.1']) {
         compileOnly(library)
