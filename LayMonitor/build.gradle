@@ -206,6 +206,7 @@ tasks.named('test', Test).configure {
     jvmArgumentProviders.add({ ["-Dlaymonitor.spigotApiClasspath=${spigotClasspath.asPath}".toString()] } as CommandLineArgumentProvider)
     testLogging {
         events('skipped', 'failed')
+        exceptionFormat = 'full'
     }
 }
 

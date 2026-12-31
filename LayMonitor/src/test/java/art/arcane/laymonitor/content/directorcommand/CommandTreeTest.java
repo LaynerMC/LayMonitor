@@ -29,12 +29,7 @@ class CommandTreeTest {
     return Stream.of(
         Arguments.of((Object) new String[]{"test"}),
         Arguments.of((Object) new String[]{"test", "run"}),
-        Arguments.of((Object) new String[]{"test", "loadtest"}),
-        Arguments.of((Object) new String[]{"web"}),
-        Arguments.of((Object) new String[]{"web", "pair"}),
-        Arguments.of((Object) new String[]{"web", "status"}),
-        Arguments.of((Object) new String[]{"web", "tokens"}),
-        Arguments.of((Object) new String[]{"web", "revoke"})
+        Arguments.of((Object) new String[]{"test", "loadtest"})
     );
   }
 

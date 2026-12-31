@@ -207,7 +207,7 @@ class DashboardMapsGoldenTest {
       resetImpactSeries();
     }
 
-    Assertions.assertEquals(GOLDEN, actual);
+    Assertions.assertEquals(GOLDEN, actual, "Actual hashes: " + actual);
   }
 
   private static ObserverController observer(UUID worldId) {
