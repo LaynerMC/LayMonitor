@@ -23,7 +23,6 @@
 #
 # === Kintamieji ===
 # Nekeiskite kintamųjų pavadinimų ir naudokite tik konkrečiame pranešime esančius kintamuosius.
-#   {access}  LayMonitor Web susiejimo vaidmuo arba teisės
 #   {action}  Veiksmo pavadinimas arba spalvos keitimo kryptis
 #   {actionbar}  Ar žaidėjas su LayMonitor klientu vis dar mato veiksmų juostos monitorių: įjungtas arba išjungtas
 #   {actions}  Eilėje esančių veiksmų skaičius arba praleistų veiksmų pavadinimai
@@ -44,7 +43,6 @@
 #   {before}  Nustatymo reikšmė, kalbos pranešimas arba kaupo atmintis prieš pakeitimą
 #   {checked}  Patikrintų matuoklių skaičius
 #   {chunks}  Veiksmo paveiktų pasaulio segmentų skaičius
-#   {client}  Naršyklės, iš kurios sukurtas LayMonitor Web susiejimas, pavadinimas
 #   {command}  Komandos kelias
 #   {count}  Įrašų, modulių, pakeitimų arba testo rezultatų skaičius
 #   {current}  Dabartinio puslapio numeris
@@ -60,7 +58,6 @@
 #   {entities}  Veiksmo paveiktų objektų skaičius
 #   {entry}  Integracijos laiko juostos įrašas
 #   {exceptions}  Apkrovos testo etape užregistruotos LayMonitor išimtys
-#   {expires}  Kada LayMonitor Web susiejimas baigiasi nenaudojant
 #   {fail}  Nepavykusių patikrų skaičius
 #   {file}  Nustatymų, kalbos arba įskiepio API failo pavadinimas
 #   {fingerprint}  Serverio arba žiniatinklio žetono kontrolinis atspaudas
@@ -89,12 +86,8 @@
 #   {kept}  Kalbos atnaujinimo išsaugoti vietiniai pakeitimai
 #   {key}  Komandos parametro raktas, nustatymo raktas arba kalbos pranešimo ID
 #   {label}  Našumo testo, rodiklio, nustatymo, komandos arba žiniatinklio žetono žyma
-#   {lifetime}  Kiek LayMonitor Web susiejimas galioja nenaudojamas
 #   {line}  Redaguojamos eilutės numeris kelių eilučių pranešime
 #   {lines}  Patikrintų serverio žurnalo eilučių skaičius
-#   {link}  LayMonitor Web susiejimo nuoroda
-#   {links}  Dar neatidarytų LayMonitor Web susiejimo nuorodų skaičius
-#   {listener}  Adresas, prie kurio prijungtas LayMonitor Web klausytojas
 #   {loaded}  Išankstinio paruošimo metu naujai įkeltų pasaulio segmentų skaičius
 #   {locale}  Rodomas, pasirenkamas arba redaguojamas kalbos kodas
 #   {matched}  Pasauliai, kurių automatinis išsaugojimas atitinka bazinę testo būseną
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Serverio žurnale rastų LayMonitor klaidų eilučių skaičius
 #   {reason}  Klaidos, atmetimo arba nepasiekiamumo paaiškinimas
 #   {registered}  Registruotų modulių skaičius
-#   {relay}  LayMonitor Web retransliatoriaus būsena
 #   {remaining}  Laikas iki kito leidžiamo kalbų tikrinimo
 #   {removed_first}  Ar pirmas išjungimas pašalino funkciją iš aktyvaus registro
 #   {removed_second}  Ar pakartotinis išjungimas pašalino funkciją iš aktyvaus registro
@@ -149,7 +141,6 @@
 #   {sampler}  Matuoklio pavadinimas arba ID
 #   {samplers}  Integracijos arba netinkamai veikiančių matuoklių sąrašas
 #   {scope}  Žemėlapio arba atstumo nustatymo taikymo sritis
-#   {scopes}  LayMonitor Web susiejimo teisės
 #   {score}  Našumo testo balas
 #   {seconds}  Atgalinio skaičiavimo arba apkrovos testo trukmė sekundėmis
 #   {section}  Konfigūracijos arba kalbų redaktoriaus skiltis
@@ -158,7 +149,6 @@
 #   {since_run}  Nuo dabartinio testo pradžios praneštos klaidos
 #   {size}  Didžiausi arba aktyvūs žemėlapių sienos matmenys
 #   {skip}  Praleistų patikrų skaičius
-#   {sockets}  Atvirų LayMonitor Web lizdų skaičius
 #   {spawn_y}  Aukštis, kuriame sukurtas gravitacijos testo blokas
 #   {state}  Veiksmo arba įskiepio API paketo būsena
 #   {status}  Integracijos būsena arba nustatymo būsenos žyma
@@ -173,7 +163,6 @@
 #   {tier}  Incidento veiksmų plano rimtumo lygis
 #   {timing}  Gebėjimų atgalinių iškvietimų laikas milisekundėmis per minutę
 #   {to}  Paskutinio dabartinio puslapio įrašo numeris
-#   {tokens}  Susietų LayMonitor Web naršyklių skaičius
 #   {total}  Bendras pranešime minimų įrašų, modulių, pasaulių, patikrų arba atminties kiekis
 #   {type}  Komandos parametro, nustatymo reikšmės, žemėlapio arba atstumo tipas
 #   {unavailable}  Nepasiekiamų NMS jungties nuorodų skaičius
@@ -243,16 +232,7 @@ test = "Vykdyti LayMonitor patikros ir apkrovos bandymus"
 "test.load" = "Atlikti dviejų etapų sintetinės apkrovos bandymą"
 "test.run" = "Paleisti LayMonitor patikros rinkinį"
 distance = "Nustatyti serverio, pasaulio arba žaidėjo matymo, simuliavimo arba siuntimo atstumą"
-web = "Tvarkyti LayMonitor WebUI prieigos žetonus"
-"web.pair" = "Sukurti vienkartinę LayMonitor Web susiejimo nuorodą"
-"web.revoke" = "Atšaukti žetoną arba dar neatidarytą nuorodą"
-"web.status" = "Rodyti klausytoją, retransliatorių ir piršto atspaudą"
-"web.tokens" = "Išvardyti susietas naršykles"
 language = "Pasirinkite savo arba serverio kalbą"
-network = "Rodyti tarpinio serverio tinklą ir šio serverio vietą jame"
-"network.join" = "Rodyti, ką backend serveris turi įrašyti į web.toml, kad prisijungtų prie šio tarpinio serverio"
-"network.list" = "Išvardyti visus už tarpinio serverio esančius serverius"
-"network.status" = "Rodyti tinklo santrauką arba šio serverio ryšį su tarpiniu serveriu"
 feature = "Rodyti, įjungti ir išjungti LayMonitor funkcijas"
 "feature.list" = "Rodyti visas funkcijas ir ar jos veikia"
 "feature.enable" = "Įjungti funkciją ir išsaugoti ją jos konfigūracijoje"
@@ -374,23 +354,6 @@ schedule_failed = "&cNepavyko suplanuoti atstumo pakeitimo reikiamoje serverio g
 set = "&f{scope} {target}&a atstumas &b{type}&a nustatytas į &f{distance}&a.&r"
 unavailable = "&cŠis serveris nepalaiko atstumo &f{scope} {type}&c nustatymo.&r"
 
-[command.runtime.network]
-join = "&bTinklas&r Kiekvieno backend serverio faile web.toml nustatykite: networkProxyUrl = \"{url}\" ir networkSecret = \"{value}\""
-join_console_only = "&7Paleiskite &f/laymonitor network join&7 tarpinio serverio konsolėje, kad pamatytumėte tinklo raktą.&r"
-link = "&bTinklas&r tarpinis serveris {url} | {state}"
-link_connecting = "jungiamasi"
-link_refused = "atmesta: {reason}"
-link_registered = "užregistruotas kaip {name}"
-link_unreachable = "nepasiekiamas: {reason}"
-no_secret = "&cTarpinis serveris dar neturi networkSecret; paleiskite tarpinį serverį iš naujo arba nustatykite raktą faile web.toml.&r"
-no_servers = "&7Tarpinio serverio sąraše serverių nėra.&r"
-not_joined = "&7Šis serveris nepriklauso jokiam tinklui. Nustatykite &fnetworkProxyUrl&7 ir &fnetworkSecret&7 faile web.toml, kad prisijungtumėte prie tarpinio serverio.&r"
-proxy = "&bTinklas&r {server} | žaidėjų: {players} | prisijungusių serverių: {count}/{total} | su LayMonitor: {registered}"
-proxy_only = "&7Tinklą išvardija tik Velocity arba BungeeCord tarpinis serveris.&r"
-server = "&f{name}&7 {address}&r | {status} | žaidėjų: {players} | ping {duration} | {detail}"
-server_no_laymonitor = "&7be LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, atmintis {used}"
-
 [command.runtime.mod_api]
 header = "&bModų API paketai ({count})&r"
 not_ready = "&cModų API paketai dar neparuošti.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bLayMonitor bandymas:&r &cFAIL&r &7pass={pass} fail={fail} warn
 summary_pass = "&bLayMonitor bandymas:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia, regionų gijos)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Kopijuoti piršto atspaudą"
-invalid_expires = "&cexpires= priima skaičių su d, h arba m nuo 1m iki 365d, pvz., 7d.&r"
-invalid_label = "&cŽymoje gali būti ne daugiau kaip 64 simboliai.&r"
-invalid_role = "&cNetinkamas vaidmuo: &f{role}&c. Tikėtasi viewer, operator arba admin.&r"
-invalid_scope = "&cNežinoma teisė &f{scope}&c. Teisės yra {scopes}.&r"
-link_copy = "&b&n[Kopijuoti]&r"
-link_copy_hover = "Kopijuoti nuorodą"
-link_details = "&7Teisės {scopes}; baigiasi po {lifetime} nenaudojant; žetonas {id}&r"
-link_open = "&b&n[Atidaryti LayMonitor Web]&r"
-link_open_hover = "Atidaryti naršyklėje"
-link_ready = "&aNuoroda paruošta. Atidarykite ją per 10 minučių&r"
-link_ready_console = "&aNuoroda paruošta. Atidarykite ją per 10 minučių:&r {link}"
-link_revoke = "&c&n[Atšaukti]&r"
-link_revoke_hover = "Atšaukti šią nuorodą arba baigti jos sukurtą susiejimą"
-mutation_notice = "&eŽiniatinklio pakeitimą atliko &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "niekada"
-no_tokens = "&bAktyvių žetonų nėra.&r"
-off = "išjungta"
-pair_refused = "&e{label} nepavyko susieti: &f{reason}&r"
-pair_unavailable = "&cSusiejimas žiniatinklyje nepasiekiamas: &f{reason}&r"
-refused_expired = "nuorodos galiojimas baigėsi; sukurkite naują"
-refused_origin = "kilmės {origin} nėra web.toml sąraše allowedOrigins"
-relay_connecting = "{url} jungiamasi"
-relay_registered = "{url} užregistruota"
-relay_waiting = "laukia pirmojo susiejimo"
-revoked = "&bAtšauktas žetonas:&r {id}"
-role_and_scopes = "&cNaudokite role= arba scopes=, ne abu.&r"
-scopes_need_read = "&cscopes= turi apimti read.&r"
-state_ready = "paruošta"
-status = "&bLayMonitor Web&r {state} | klausytojas {listener} | retransliatorius {relay} | žetonų: {tokens}, atvirų nuorodų: {links} | lizdų: {sockets}"
-status_fingerprint = "&7Piršto atspaudas&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | baigiasi {expires} | paskutinį kartą naudota {used} | {client} | lizdų: {sockets}&r"
-token_header = "&bAktyvūs žetonai ({count}):&r"
-token_not_found = "&cŽetonas nerastas: &f{id}&r"
-update_failed = "&cNepavyko atnaujinti žetonų saugyklos: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Išsaugotų momentinių kopijų nėra.&r"
@@ -669,112 +595,6 @@ impact = "Didesnės reikšmės greičiau atnaujina labai dideles žemėlapių si
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Nustatykite false, kad šis koregavimas nebūtų aktyvuojamas, o jo konfigūracijos failas liktų."
 summary = "Įjungia arba išjungia šį koregavimą."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "Įterptosios LayMonitor HTTP/WebSocket valdymo API konfigūracija. Pakeitimai pritaikomi automatiškai išsaugojus web.toml."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Nurodykite atvirkštinio tarpinio serverio HTTPS URL, jei klausytuvas pasiekiamas ne vien per localhost. Įterptasis LayMonitor klausytuvas ir toliau palaiko tik HTTP. Pakeitimai pritaikomi automatiškai išsaugojus web.toml."
-summary = "Viešas bazinis URL, pateikiamas tiesioginiams API klientams."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Kiekvienas įrašas yra kilmė: schema, mazgas ir prievadas be kelio; paprastas http tik per grįžtamąjį ryšį. Kitos kilmės puslapis atmetamas su origin_not_allowed. Užklausos be Origin, pvz., retransliatoriaus, nepaveikiamos."
-summary = "Naršyklės kilmės, kurioms leidžiama naudoti tiesioginį klausytoją."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Pakeiskite jį savo talpinamu LayMonitor Web ir įtraukite jo kilmę į allowedOrigins."
-summary = "LayMonitor Web adresas, kurį atidaro susiejimo nuorodos."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Numatytasis adresas :: priima IPv6 ir susietą IPv4 srautą iš vietinio tinklo, konteinerių ir peradresuotų prievadų. Atgalinės kilpos adresą naudokite tik už tame pačiame kompiuteryje veikiančio atvirkštinio tarpinio serverio arba perdavimo tarnybos."
-summary = "IP adresas, su kuriuo susiejama žiniatinklio klausyklė."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor pagal numatytuosius nustatymus atveria API su autentifikavimu. Nustatykite false, kad nebūtų atverta HTTP ar WebSocket klausyklė."
-summary = "Įjungia integruotą žiniatinklio klausyklę."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Kai nustatytas networkSecret, šis serveris kas 15 sekundžių registruojasi tarpiniame serveryje, kad tarpinio serverio LayMonitor Web rodytų visą jo skydelį. Tarpinis serveris turi pasiekti šio serverio žiniatinklio klausyklę. Tuščia reikšmė palieka serverį už tinklo ribų."
-summary = "Backend serveryje: jūsų Velocity arba BungeeCord tarpinio serverio LayMonitor Web adresas, pvz., http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "Pirmą kartą paleistas tarpiniame serveryje, LayMonitor čia įrašo naują raktą; nukopijuokite jį į networkSecret kiekviename backend serveryje. Registracijos juo šifruojamos ir pasirašomos. Pakeiskite jį tarpiniame serveryje ir visuose backend serveriuose, kad senos kopijos nebegaliotų."
-summary = "Tinklo raktas, bendras tarpiniam serveriui ir jo backend serveriams."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Kai reikšmė tuščia, šis serveris atpažįstamas pagal jo žaidimo prievadą. To pakanka, nebent du backend serveriai skirtinguose mazguose naudoja tą patį prievadą."
-summary = "Backend serveryje: jo pavadinimas tarpinio serverio serverių sąraše."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Jei šis prievadas užimtas, LayMonitor iš eilės bando kitus 99 prievadus ir naudoja faktiškai susietą prievadą perdavimo tarnybos vietiniam ryšiui bei generuojamiems tiesioginiams URL, kai advertisedUrl tuščias. Išsaugojus web.toml, klausytuvas automatiškai paleidžiamas iš naujo."
-summary = "Pageidaujamas žiniatinklio serverio TCP prievadas."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor prisijungia prie relayUrl per pirmą /laymonitor web pair ir per kiekvieną paleidimą, kol yra susiejimas. Tada susiejimo nuorodose yra ir retransliatoriaus adresas."
-summary = "Įjungia išeinantį retransliatoriaus klientą, kad naršyklės pasiektų serverį be atviro prievado."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Skaitoma tik kai relayEnabled yra true. Palikite tuščią, kai perdavimo tarnyba išjungta."
-summary = "Perdavimo tarnybos tarpininko bazinis WSS URL, pvz., wss://relay.arcane.art; kelias /agent pridedamas automatiškai."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Kai true, neautentifikuotos GET užklausos atmetamos su 401. false nustatykite tik visiškai patikimose tinklo aplinkose."
-summary = "Reikalauja galiojančio autentifikavimo žetono tik skaitymo HTTP galiniams taškams."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Tuščias naudoja pirmą MOTD eilutę arba serverio aplanko pavadinimą, kai MOTD yra vanilla numatytasis."
-summary = "Pavadinimas, kurį LayMonitor Web rodo šiam serveriui."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Kiekvienas naudojimas laiką skaičiuoja iš naujo. /laymonitor web pair expires= jį pakeičia vienai nuorodai. Nuo 1 iki 365."
-summary = "Dienos, kurias susiejimas galioja nenaudojamas."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "Nuo 1 iki 1000. Kopija virš ribos ištrina seniausias."
-summary = "Profilio ir šilumos žemėlapio momentinės kopijos, laikomos aplanke snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "Nuo 1 iki 3600. Profiliuoklis niekada neveikia ilgiau nei valandą."
-summary = "Sekundės, po kurių veikiantis profiliuoklis pats sustoja, kai paleidimas nenurodo ribos."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "Nuo 1 iki 1000. Mažesnės reikšmės pagauna trumpesnius iškvietimus, bet labiau apkrauna serverio giją."
-summary = "Milisekundės tarp profiliuoklio mėginių, kai paleidimas jų nenurodo."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Žaidėjai be modifikacijos mato įprastą veiksmų juostos monitorių, kad ir kas čia nurodyta."
-summary = "LayMonitor kliento modifikacija: jos HUD ir žaidimo skydeliai žaidėjams, kurie ją turi."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Žaidėjai, įsidiegę LayMonitor kliento modifikaciją."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "false nepriima jokio kliento, ir visi žaidėjai lieka su veiksmų juostos monitoriumi."
-summary = "Leidžia žaidėjams su LayMonitor kliento modifikacija prisijungti prie šio serverio."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "false palieka klientus be HUD; jų veiksmų juostos monitorius lieka įjungtas."
-summary = "Siunčia monitoriaus reikšmes į kliento HUD."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "Nuo 4096 iki 4194304. Viršijus ribą atverti žemėlapio vaizdai atnaujinami rečiau."
-summary = "Žemėlapio vaizdo baitai per sekundę, kuriuos gali gauti vienas žaidėjas."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "Nuo 256 iki 1048576. Viršijus ribą žaidėjo atnaujinimai lėtėja, kol vėl telpa."
-summary = "HUD baitai per sekundę, kuriuos gali gauti vienas žaidėjas, 10 sekundžių vidurkis."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "Nuo 50 iki 10000. Klientas, prašantis dažnesnių atnaujinimų, gauna šią reikšmę."
-summary = "Trumpiausias laikas tarp dviejų HUD atnaujinimų vienam žaidėjui, milisekundėmis."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "false palieka skydelius tik skaitymui visiems, įskaitant operatorius ir administratorius."
-summary = "Leidžia kliento skydeliams keisti dalykus: jungiklius, veiksmus, profiliuoklį ir momentines kopijas."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "false uždaro skydelius. Žaidėjams reikia laymonitor.use; laymonitor.client.operator ir laymonitor.client.admin atrakina daugiau."
-summary = "Leidžia klientui atidaryti LayMonitor skydelius, kurie skaito tą pačią API kaip LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Šiukšlių surinkimo veiksmo konfigūracija. Paprašo JVM surinkti šiukšles ir praneša, kiek kaupo atminties iškart atlaisvinta."
