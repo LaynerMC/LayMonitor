@@ -23,7 +23,7 @@ for path in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=True)
     web_path = (
         "/api/web/" in "/" + rel.lower()
         or "/web/" in "/" + rel.lower()
-        or "/client/server/" in "/" + rel.lower()
+        or ("/client/server/" in "/" + rel.lower() and "/client/server/screens/" not in "/" + rel.lower())
         or "/telemetry/ws/" in "/" + rel.lower()
         or name in {"web.toml", "web.json", "web.yml", "web.yaml"}
         or "web" in name
@@ -47,6 +47,10 @@ for directory in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=
 proxy_module = PROJECT / "proxy"
 if proxy_module.exists():
     shutil.rmtree(proxy_module)
+
+client_module = PROJECT / "client"
+if client_module.exists():
+    shutil.rmtree(client_module)
 
 # Remove Javalin dependencies without deleting surrounding multiline dependency declarations.
 def remove_javalin_dependencies(source):
@@ -207,7 +211,7 @@ for path in PROJECT.rglob("*"):
     original = content
 
     if path.name == "settings.gradle":
-        content = content.replace("include('core', 'proxy', 'client')", "include('core', 'client')")
+        content = content.replace("include('core', 'proxy', 'client')", "include('core')")
 
     if path.name == "build.gradle":
         for fragment in (
@@ -254,6 +258,30 @@ pluginPackaging {""")
             "\n",
             content
         )
+
+    if path.name == "PluginCostController.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\\n", "")
+        content = content.replace("    WebRevisions.bump(WebRevisions.Kind.OWNERS);\\n", "")
+
+    if path.name == "HotloadController.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\\n", "")
+        content = content.replace('    webToml = LayMonitor.instance.getDataFile("web.toml");\\n', "")
+        content = content.replace("      bumpWebRevisions(change.file());\\n", "")
+        content = re.sub(r"\\n  private void bumpWebRevisions\\(File file\\) \\{.*?\\n  \\}\\n\\n  static void bumpWebRevisionsForAppliedFile\\(File root, File file\\) \\{.*?\\n  \\}\\n",
+                         "\\n", content, flags=re.S)
+
+    if path.name == "SelfTelemetryTest.java":
+        content = re.sub(r"\\n      @Override\\n      public boolean webAvailable\\(\\) \\{\\n        return true;\\n      \\}\\n\\n      @Override\\n      public int activeWebSocketSessions\\(\\) \\{\\n        return 3;\\n      \\}\\n",
+                         "\\n", content)
+        content = content.replace("    assertEquals(22, registered.size());", "    assertEquals(20, registered.size());")
+        content = content.replace('    assertEquals(3D, sampler(registered, "laymonitor-websocket-sessions").sample());\\n', "")
+        content = content.replace('    assertTrue(sampler(registered, "laymonitor-websocket-sessions").isSampleAvailable());\\n', "")
+        content = content.replace("    Mockito.verify(samples, Mockito.times(22)).unregisterSampler(Mockito.anyString());",
+                                  "    Mockito.verify(samples, Mockito.times(20)).unregisterSampler(Mockito.anyString());")
+        content = content.replace("import static org.junit.jupiter.api.Assertions.assertTrue;\\n", "")
+
+    if path.name == "ClientRolesTest.java":
+        content = content.replace('    assertEquals(503, ClientLinks.tunnel().request(Set.of(), "client:x", "GET", "/api/v1/summary", new byte[0]).status());\\n', "")
 
     if path.name == "PluginApiPacks.java":
         content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
