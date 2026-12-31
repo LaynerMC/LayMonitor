@@ -3827,7 +3827,7 @@ hiddenore = "HIDDENORE"
 iris = "IRIS"
 plugin = "ПЛАГИН"
 mod = "МОД"
-laymonitor = "REACT"
+laymonitor = "LAYMONITOR"
 wormholes = "WORMHOLES"
 
 [gui.map.summary.renderer]

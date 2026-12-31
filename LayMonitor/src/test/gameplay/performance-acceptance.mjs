@@ -1,8 +1,8 @@
 export default {
-  name: 'react-performance-acceptance',
+  name: 'laymonitor-performance-acceptance',
   description: 'Verify bounded entity rotation and real map pixels, plus staged playbook completion and recovery with controlled evidence and a held child.',
   async run(context) {
-    const evidence = context.report.reactPerformance = {
+    const evidence = context.report.laymonitorPerformance = {
       coverage: 'Paper/Folia entity ownership and map packet acceptance; controlled playbook lifecycle, not mitigation efficacy or capacity',
       snapshots: [], mapPackets: {}, status: 'running',
     }

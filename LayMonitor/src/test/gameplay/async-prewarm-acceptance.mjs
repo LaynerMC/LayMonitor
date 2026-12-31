@@ -1,8 +1,8 @@
 export default {
-  name: 'react-async-prewarm-acceptance',
+  name: 'laymonitor-async-prewarm-acceptance',
   description: 'Verify real asynchronous prewarming, generation permission, already-loaded chunks, and cancellation of warmup continuations.',
   async run(context) {
-    const evidence = context.report.reactAsyncPrewarm = { coverage: 'Real chunk loading with controlled hotspot selection; precise cancellation races are covered by unit tests; native generation already requested cannot be recalled', snapshots: [], status: 'running' }
+    const evidence = context.report.laymonitorAsyncPrewarm = { coverage: 'Real chunk loading with controlled hotspot selection; precise cancellation races are covered by unit tests; native generation already requested cannot be recalled', snapshots: [], status: 'running' }
     async function qa(operation) {
       const message = await context.command(`/laymonitorqa prewarm ${operation}`, /^LAYMONITOR_PREWARM /, 10_000)
       const prefix = `LAYMONITOR_PREWARM ${operation} `

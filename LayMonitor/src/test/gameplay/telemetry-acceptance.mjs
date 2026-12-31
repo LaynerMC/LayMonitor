@@ -1,5 +1,5 @@
 export default {
-  name: 'react-telemetry-acceptance',
+  name: 'laymonitor-telemetry-acceptance',
   description: 'Verify sampled telemetry, source metadata, neighborhood acquisition counters and active history on Paper and Folia.',
   async run(context) {
     const evidence = context.report.telemetry = { snapshots: [], status: 'running' }
@@ -30,7 +30,7 @@ export default {
           context.expect(state.active && state.samples > previous, 'Entity sampling progresses', { current: state.samples, previous })
           context.expect(state.history.sequence > previousSequence && state.history.capturedAtMs > previousCapture && state.history.count > 100, 'History publishes live metric snapshots')
           const values = Object.fromEntries(state.history.values.map(value => [value.id, value]))
-          for (const id of ['memory-pressure', 'jvm-heap-utilization', 'react-nearby-queries', 'react-nearby-candidates', 'react-nearby-samples']) {
+          for (const id of ['memory-pressure', 'jvm-heap-utilization', 'laymonitor-nearby-queries', 'laymonitor-nearby-candidates', 'laymonitor-nearby-samples']) {
             const value = values[id]
             context.expect(value && value.available && Number.isFinite(value.value) && value.value >= 0, `Metric ${id} is available`, value)
             context.expect(value.sampledAtMs > 0 && value.metadata.intervalMs === 1000, `Metric ${id} retains source time and interval`, value)
@@ -39,7 +39,7 @@ export default {
           }
           previousSequence = state.history.sequence
           previousCapture = state.history.capturedAtMs
-          for (const id of ['react-nearby-queries', 'react-nearby-candidates', 'react-nearby-samples']) {
+          for (const id of ['laymonitor-nearby-queries', 'laymonitor-nearby-candidates', 'laymonitor-nearby-samples']) {
             if (values[id]?.value > 0) positive.add(id)
           }
           previous = state.samples

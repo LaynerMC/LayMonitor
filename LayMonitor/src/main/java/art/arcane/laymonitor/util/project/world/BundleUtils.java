@@ -31,7 +31,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class BundleUtils {
-  private static final String SUPER_STACK_LORE = "REACT SUPER STACK";
+  private static final String SUPER_STACK_LORE = "LAYMONITOR SUPER STACK";
   private static final Set<String> REPORTED_BUNDLE_FAILURES = ConcurrentHashMap.newKeySet();
 
   public static boolean isBundle(ItemStack i) {

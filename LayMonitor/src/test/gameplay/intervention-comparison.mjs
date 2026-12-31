@@ -9,12 +9,12 @@ export function assertConservation(snapshot) {
 }
 
 export default {
-  name: 'react-intervention-comparison',
+  name: 'laymonitor-intervention-comparison',
   description: 'Pair identical seeded player-drop workloads with monitoring-only mode on and off; verify item/mob conservation and protected cow identity.',
   async run(context) {
     const suffix = randomBytes(3).toString('hex')
     const actors = [await context.connectActor(`RQAc0${suffix}`), await context.connectActor(`RQAc1${suffix}`)]
-    const evidence = context.report.reactComparison = { status: 'running', seed: 424242, roundIntervalMs: 250, rounds: 4, phases: [], scope: 'Item bundling and mob stacking conservation/protection; no throughput or capacity claim' }
+    const evidence = context.report.laymonitorComparison = { status: 'running', seed: 424242, roundIntervalMs: 250, rounds: 4, phases: [], scope: 'Item bundling and mob stacking conservation/protection; no throughput or capacity claim' }
     async function qa(command) {
       const prefix = `LAYMONITOR_COMPARISON ${command.split(' ')[0]} `
       const message = await context.command(`/laymonitorqa comparison ${command}`, /^LAYMONITOR_COMPARISON /, 5000)
@@ -23,7 +23,7 @@ export default {
     }
     const original = await qa('snapshot')
     async function mode(monitoringOnly) {
-      if ((await qa('snapshot')).monitoringOnly !== monitoringOnly) await context.command('/react monitoring-only', /monitoring.only/i, 5000)
+      if ((await qa('snapshot')).monitoringOnly !== monitoringOnly) await context.command('/laymonitor monitoring-only', /monitoring.only/i, 5000)
       await context.waitUntil(async () => (await qa('snapshot')).monitoringOnly === monitoringOnly, { label: 'requested intervention mode' })
     }
     try {

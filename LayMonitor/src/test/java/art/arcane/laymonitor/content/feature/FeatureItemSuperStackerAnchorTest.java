@@ -145,7 +145,7 @@ class FeatureItemSuperStackerAnchorTest {
   private static BundleMeta bundleMeta(int contents) {
     BundleMeta meta = Mockito.mock(BundleMeta.class);
     ItemStack inside = cobble(new AtomicInteger(contents));
-    Mockito.when(meta.getLore()).thenReturn(List.of("REACT SUPER STACK"));
+    Mockito.when(meta.getLore()).thenReturn(List.of("LAYMONITOR SUPER STACK"));
     Mockito.when(meta.getItems()).thenReturn(List.of(inside));
     return meta;
   }

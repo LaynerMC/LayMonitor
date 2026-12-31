@@ -1,5 +1,5 @@
 export default {
-  name: 'react-profile-capture-acceptance',
+  name: 'laymonitor-profile-capture-acceptance',
   description: 'Verify local JFR events, bounded output, concurrent capture rejection, and recorder cancellation.',
   async run(context) {
     const evidence = context.report.profileCapture = { snapshots: [] }
@@ -43,7 +43,7 @@ export default {
         evidence.snapshots.push(snapshot)
       })
       await context.step('public capture command completes with a local output path', async () => {
-        const message = await context.command('/react action capture-profile seconds=1', /Saved 1 local profile to .*\.jfr/, 30_000)
+        const message = await context.command('/laymonitor action capture-profile seconds=1', /Saved 1 local profile to .*\.jfr/, 30_000)
         context.expect(message.includes('diagnostics') && message.includes('profiles'), 'Public command reports the canonical capture directory', message)
         evidence.commandCompletion = message
       })

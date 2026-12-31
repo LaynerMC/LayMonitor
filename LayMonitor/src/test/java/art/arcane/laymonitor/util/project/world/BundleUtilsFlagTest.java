@@ -16,7 +16,7 @@ class BundleUtilsFlagTest {
     BundleMeta meta = Mockito.mock(BundleMeta.class);
     Mockito.when(bundle.getType()).thenReturn(Material.BUNDLE);
     Mockito.when(bundle.getItemMeta()).thenReturn(meta);
-    Mockito.when(meta.getLore()).thenReturn(List.of("REACT SUPER STACK"));
+    Mockito.when(meta.getLore()).thenReturn(List.of("LAYMONITOR SUPER STACK"));
 
     Assertions.assertTrue(BundleUtils.isFlagged(bundle));
 

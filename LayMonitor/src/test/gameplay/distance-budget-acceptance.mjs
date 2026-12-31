@@ -1,5 +1,5 @@
 export default {
-  name: 'react-distance-budget-acceptance',
+  name: 'laymonitor-distance-budget-acceptance',
   description: 'Verify real-player chunk budgets, cooldown-spaced recovery, missing-telemetry passivity, and exact distance restoration.',
   async run(context) {
     const evidence = context.report.distanceBudget = { snapshots: [], status: 'running' }

@@ -83,7 +83,7 @@ public enum C {
    */
   GREEN('a', 0xA),
 
-  REACT("<#2118d9>", 'b', 0xB),
+  LAYMONITOR("<#2118d9>", 'b', 0xB),
 
   /**
    * Represents aqua
@@ -155,7 +155,7 @@ public enum C {
   static {
     chatHexMap.put(C.BLACK, "#000000");
     chatHexMap.put(C.DARK_BLUE, "#0000AA");
-    chatHexMap.put(C.REACT, "#2118d9");
+    chatHexMap.put(C.LAYMONITOR, "#2118d9");
     chatHexMap.put(C.DARK_GREEN, "#00AA00");
     chatHexMap.put(C.DARK_AQUA, "#00AAAA");
     chatHexMap.put(C.DARK_RED, "#AA0000");
