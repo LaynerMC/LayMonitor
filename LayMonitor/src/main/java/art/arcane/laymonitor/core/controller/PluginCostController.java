@@ -20,7 +20,6 @@
 package art.arcane.laymonitor.core.controller;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.integration.IntegrationCapabilitySupport;
 import art.arcane.laymonitor.core.plugincost.SamplerPluginCost;
 import art.arcane.laymonitor.platform.cost.OwnerGauge;
@@ -108,7 +107,6 @@ public class PluginCostController implements IController, Listener {
   @EventHandler
   public void on(PluginEnableEvent event) {
     registerFor(event.getPlugin());
-    WebRevisions.bump(WebRevisions.Kind.OWNERS);
   }
 
   @EventHandler

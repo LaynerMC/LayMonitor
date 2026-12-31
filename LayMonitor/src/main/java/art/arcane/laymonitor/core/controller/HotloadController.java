@@ -26,7 +26,6 @@ import art.arcane.laymonitor.api.tweak.Tweak;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.localization.catalog.RuntimeMessages;
 import art.arcane.laymonitor.model.LayMonitorConfiguration;
-import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.util.common.scheduling.TickedObject;
 import art.arcane.laymonitor.util.plugin.IController;
 import art.arcane.laymonitor.util.project.config.ConfigDescription;
@@ -518,34 +517,10 @@ public class HotloadController extends TickedObject implements IController {
       outcome = ApplyOutcome.STALE;
     }
     if (outcome == ApplyOutcome.APPLIED) {
-      bumpWebRevisions(change.file());
     }
     return new AppliedChange(change, outcome);
   }
 
-  private void bumpWebRevisions(File file) {
-    File root = dataFolder;
-    if (root == null && LayMonitor.instance != null) {
-      root = LayMonitor.instance.getDataFolder();
-    }
-    bumpWebRevisionsForAppliedFile(root, file);
-  }
-
-  /** Moves the web revision counter that covers a config file applied from disk. */
-  static void bumpWebRevisionsForAppliedFile(File root, File file) {
-    String[] parts = relativizeNormalized(root, file).replace('\\', '/').split("/");
-    if (parts.length == 1 && parts[0].equals("laymonitor.toml")) {
-      WebRevisions.bumpForConfigFile("main", null);
-      return;
-    }
-    if (parts.length != 2) {
-      return;
-    }
-    String id = ConfigFileSupport.configNameFromFileName(parts[1]);
-    if (id != null && !id.isBlank()) {
-      WebRevisions.bumpForConfigFile(parts[0].toLowerCase(Locale.ROOT), id);
-    }
-  }
 
   private void finishPreparedBatch(
       HotloadRuntime runtime,

@@ -22,7 +22,6 @@ class ClientRolesTest {
   @Test
   void inertDefaultsAnswerSafely() {
     ClientLinks.reset();
-    assertEquals(503, ClientLinks.tunnel().request(Set.of(), "client:x", "GET", "/api/v1/summary", new byte[0]).status());
     assertEquals(false, ClientLinks.link().open(java.util.UUID.randomUUID()));
   }
 }

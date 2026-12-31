@@ -13,7 +13,6 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SelfTelemetryTest {
   @Test
@@ -33,16 +32,6 @@ class SelfTelemetryTest {
       }
 
       @Override
-      public boolean webAvailable() {
-        return true;
-      }
-
-      @Override
-      public int activeWebSocketSessions() {
-        return 3;
-      }
-
-      @Override
       public PublishedMetricStore publishedStore() {
         return null;
       }
@@ -56,8 +45,6 @@ class SelfTelemetryTest {
     telemetry.playerJoined(UUID.randomUUID(), now);
     assertEquals(2D, sampler(registered, "player-joins-rate").sample());
     assertEquals(2D, sampler(registered, "players-unique-24h").sample());
-    assertEquals(3D, sampler(registered, "laymonitor-websocket-sessions").sample());
-    assertTrue(sampler(registered, "laymonitor-websocket-sessions").isSampleAvailable());
     assertFalse(sampler(registered, "laymonitor-history-writer-queue").isSampleAvailable());
     assertFalse(sampler(registered, "laymonitor-published-metrics-accepted").isSampleAvailable());
     telemetry.stop(samples);
