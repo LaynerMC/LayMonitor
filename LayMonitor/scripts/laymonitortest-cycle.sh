@@ -1,23 +1,24 @@
 #!/usr/bin/env bash
 # laymonitortest-cycle.sh [platforms...]   (default: purpur spigot paper)
-# Cycles a single 'laymonitortest' multiplexor instance across platforms at MC 26.1.2,
+# Cycles a single 'laymonitortest' multiplexor instance across platforms at MC 26.3,
 # runs /laymonitor test run + /laymonitor test loadtest, collects the JSON reports, then
 # deletes and rebuilds the instance for the next platform. File-based verification
 # only (never scrapes the console). Env overrides: PLAYERS, DURATION, RESULTS_DIR, BOT_SMOKE.
 set -uo pipefail
 
-MPX="/Users/creepshow/Developer/RemoteGit/VolmitSoftware/ServerMultiplexor"
-REACT_JAR="/Users/creepshow/Developer/RemoteGit/VolmitSoftware/LayMonitor/LayMonitor/build/libs/LayMonitor v2.2.5 [CraftBukkit] 26.1.2-26.3.jar"
-SMOKE="/Users/creepshow/Developer/laymonitor-sim/smoke-laymonitor.sh"
-INSTANCE="laymonitortest"
-MC="26.2"
-PORT="25599"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+MPX="${MULTIPLEXOR_DIR:?Set MULTIPLEXOR_DIR to your ServerMultiplexor checkout}"
+LAYMONITOR_JAR="${LAYMONITOR_JAR:-$(find "$PROJECT_ROOT/build/libs" -maxdepth 1 -type f -name '*CraftBukkit*' -print -quit)}"
+SMOKE="${BOT_SMOKE_SCRIPT:-}"
+INSTANCE="${INSTANCE:-laymonitortest}"
+MC="${MC:-26.3}"
+PORT="${PORT:-25599}"
 PLAYERS="${PLAYERS:-1000}"
 DURATION="${DURATION:-120}"
 RESULTS_DIR="${RESULTS_DIR:-/tmp/laymonitortest-results}"
-BOT_SMOKE="${BOT_SMOKE:-1}"
-RUNTIME_LOG_DIR="$MPX/consumers/plugin-consumers/state/runtime"
-
+BOT_SMOKE="${BOT_SMOKE:-0}"
+RUNTIME_LOG_DIR="${RUNTIME_LOG_DIR:-$MPX/consumers/plugin-consumers/state/runtime}"
 PLATFORMS=("$@")
 [ ${#PLATFORMS[@]} -eq 0 ] && PLATFORMS=(purpur spigot paper)
 
@@ -71,12 +72,12 @@ for PLATFORM in "${PLATFORMS[@]}"; do
   log "instance path: $IPATH"
 
   mkdir -p "$IPATH/plugins"
-  cp "$REACT_JAR" "$IPATH/plugins/LayMonitor.jar"
+  cp "$LAYMONITOR_JAR" "$IPATH/plugins/LayMonitor.jar"
   printf 'eula=true\n' >"$IPATH/eula.txt"
   SP="$IPATH/server.properties"
   touch "$SP"
   if grep -q '^online-mode=' "$SP" 2>/dev/null; then
-    sed -i '' -E "s/^online-mode=.*/online-mode=false/" "$SP" 2>/dev/null || true
+    sed -i -E "s/^online-mode=.*/online-mode=false/" "$SP" 2>/dev/null || true
   else
     printf 'online-mode=false\n' >>"$SP"
   fi
