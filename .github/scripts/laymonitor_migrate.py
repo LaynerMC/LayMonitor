@@ -224,7 +224,7 @@ for path in PROJECT.rglob("*"):
 
     if path.name == "RuntimeTelemetry.java":
         content = re.sub(
-            r"\\n                @Override\\n                public boolean webAvailable\\(\\) \\{\\n                    return sources.webAvailable\\(\\);\\n                \\}\\n\\n                @Override\\n                public int activeWebSocketSessions\\(\\) \\{\\n                    return sources.activeWebSocketSessions\\(\\);\\n                \\}\\n",
+            r"\n                @Override\n                public boolean webAvailable\(\) \{\n                    return sources.webAvailable\(\);\n                \}\n\n                @Override\n                public int activeWebSocketSessions\(\) \{\n                    return sources.activeWebSocketSessions\(\);\n                \}\n",
             "\\n",
             content
         )
@@ -232,7 +232,7 @@ for path in PROJECT.rglob("*"):
     if path.name == "PluginApiPacks.java":
         content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
         content = content.replace("    WebRevisions.bump(WebRevisions.Kind.PACKS);\n", "")
-        content = content.replace("      WebRevisions.bump(WebRevisions.Kind.PACKS);\\n", "")
+        content = content.replace("      WebRevisions.bump(WebRevisions.Kind.PACKS);\n", "")
 
     if path.name == "LayMonitorSettingsMenu.java":
         content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
