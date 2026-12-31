@@ -24,7 +24,6 @@ class FrameCodecTest {
         new ClientFrame.Hello(ClientProtocol.WITHDRAW, 0, false),
         new ClientFrame.Subscribe(250, List.of("tps", ClientFrame.Subscribe.MONITOR, "ünicode")),
         new ClientFrame.Subscribe(1000, List.of()),
-        new ClientFrame.Cancel(Integer.MAX_VALUE),
         new ClientFrame.HudMode(true, false),
         new ClientFrame.MapList(),
         new ClientFrame.MapOpen(3, "laymonitor:hub", 1, 8),
@@ -47,16 +46,6 @@ class FrameCodecTest {
   }
 
   @Test
-  void requestRoundTripsWithBody() throws ClientProtocolException {
-    ClientFrame.Request request = new ClientFrame.Request(7, RequestMethod.POST, "/api/v1/profiler?x=1", JSON);
-    ClientFrame.Request decoded = assertInstanceOf(ClientFrame.Request.class, FrameCodec.decodeClient(FrameCodec.encode(request)));
-    assertEquals(7, decoded.id());
-    assertEquals(RequestMethod.POST, decoded.method());
-    assertEquals("/api/v1/profiler?x=1", decoded.path());
-    assertArrayEquals(JSON, decoded.body());
-  }
-
-  @Test
   void serverFramesRoundTrip() throws ClientProtocolException {
     List<ServerFrame> frames = List.of(
         new ServerFrame.Offer(1, ClientCapabilities.ALL),
@@ -75,10 +64,6 @@ class FrameCodecTest {
 
   @Test
   void serverBodyFramesRoundTrip() throws ClientProtocolException {
-    ServerFrame.Response response = assertInstanceOf(ServerFrame.Response.class, roundTrip(new ServerFrame.Response(5, 403, BodyEncoding.RAW, JSON)));
-    assertEquals(403, response.status());
-    assertArrayEquals(JSON, response.body());
-    assertArrayEquals(JSON, assertInstanceOf(ServerFrame.Revisions.class, roundTrip(new ServerFrame.Revisions(JSON))).json());
     ServerFrame.Event event = assertInstanceOf(ServerFrame.Event.class, roundTrip(new ServerFrame.Event(EventKind.NOTICE, JSON)));
     assertEquals(EventKind.NOTICE, event.kind());
     assertArrayEquals(JSON, assertInstanceOf(ServerFrame.MapListing.class, roundTrip(new ServerFrame.MapListing(JSON))).json());
@@ -125,14 +110,12 @@ class FrameCodecTest {
 
   @Test
   void encodeRejectsOutOfBoundsValues() {
-    assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.Request(1, RequestMethod.GET, "/pair", new byte[0])));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.Subscribe(250, Collections.nCopies(65, "x"))));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.Subscribe(250, List.of("x".repeat(257)))));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.MapOpen(1, "hub", 9, 1)));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.MapOpen(1, "hub", 0, 1)));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.MapInput(1, MapInputKind.CLICK, 1.5F, 0.0F, 0)));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.MapInput(1, MapInputKind.CLICK, Float.NaN, 0.0F, 0)));
-    assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.Cancel(-1)));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ServerFrame.Reset("x".repeat(8193))));
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ServerFrame.Hud(1, 0L, 0,
         List.of(new ServerFrame.HudEntry(0, Float.POSITIVE_INFINITY, "", "", true)))));
@@ -143,8 +126,6 @@ class FrameCodecTest {
       groups.add(new ServerFrame.MonitorGroup("g", "#FFFFFF", List.of()));
     }
     assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ServerFrame.Monitor(groups)));
-    assertThrows(ClientProtocolException.class, () -> FrameCodec.encode(new ClientFrame.Request(1, RequestMethod.POST, "/api/v1/x",
-        new byte[FrameLimits.MAX_C2S_FRAME_BYTES])));
   }
 
   @Test
@@ -165,12 +146,6 @@ class FrameCodecTest {
     byte[] accept = FrameCodec.encode(new ServerFrame.Accept(1, 1, "s", "p", "Mod", "v", ClientRole.ADMIN));
     accept[accept.length - 1] = 3;
     assertThrows(ClientProtocolException.class, () -> FrameCodec.decodeServer(accept));
-    byte[] request = FrameCodec.encode(new ClientFrame.Request(1, RequestMethod.GET, "/api/v1/summary", new byte[0]));
-    request[request.length - 2] = (byte) 0xFF;
-    assertThrows(ClientProtocolException.class, () -> FrameCodec.decodeClient(request));
-    byte[] badPath = FrameCodec.encode(new ClientFrame.Request(1, RequestMethod.GET, "/api/v1/summary", new byte[0]));
-    badPath[4] = 'x';
-    assertThrows(ClientProtocolException.class, () -> FrameCodec.decodeClient(badPath));
   }
 
   @Test

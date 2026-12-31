@@ -5,7 +5,7 @@ import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.Inflater;
 
-/** Deflate for {@code Response} bodies and {@code MapFrame} indices. */
+/** Deflate for {@code MapFrame} indices. */
 public final class BodyCodec {
   private BodyCodec() {
   }
