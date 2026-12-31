@@ -40,11 +40,11 @@ public final class EntityLifecycleFixture implements Listener {
                 case "snapshot" -> { }
                 default -> throw new IllegalArgumentException("Unknown entity lifecycle command");
             }
-            player.sendMessage("REACT_LIFECYCLE " + args[1] + " " + new Gson().toJson(
+            player.sendMessage("LAYMONITOR_LIFECYCLE " + args[1] + " " + new Gson().toJson(
                     Map.of("loaded", loaded, "unloaded", unloaded)));
         } catch (RuntimeException failure) {
             plugin.getLogger().log(Level.SEVERE, "Entity lifecycle fixture command failed", failure);
-            player.sendMessage("REACT_LIFECYCLE ERROR " + failure.getMessage());
+            player.sendMessage("LAYMONITOR_LIFECYCLE ERROR " + failure.getMessage());
         }
         return true;
     }

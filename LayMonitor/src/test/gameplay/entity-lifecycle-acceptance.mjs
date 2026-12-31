@@ -5,7 +5,7 @@ export default {
     const evidence = context.report.laymonitorEntityLifecycle = { snapshots: [], status: 'running' }
     async function qa(operation) {
       const message = await context.command(`/laymonitorqa lifecycle ${operation}`, /^LAYMONITOR_LIFECYCLE /, 10_000)
-      const prefix = `REACT_LIFECYCLE ${operation} `
+      const prefix = `LAYMONITOR_LIFECYCLE ${operation} `
       context.expect(message.startsWith(prefix), 'Lifecycle fixture accepted command', message)
       return JSON.parse(message.slice(prefix.length))
     }

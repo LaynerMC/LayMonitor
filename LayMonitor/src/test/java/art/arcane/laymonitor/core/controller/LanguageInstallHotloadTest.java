@@ -156,7 +156,7 @@ class LanguageInstallHotloadTest {
     LayMonitorLanguage.PreparedReload prepared = LayMonitorLanguage.prepareHotload(null, null, "en_US");
 
     Path english = languageFile("en_US");
-    assertEquals(EnvironmentMessages.REACT_VERSION.englishValue(), prepared.snapshot().value(EnvironmentMessages.REACT_VERSION));
+    assertEquals(EnvironmentMessages.LAYMONITOR_VERSION.englishValue(), prepared.snapshot().value(EnvironmentMessages.LAYMONITOR_VERSION));
     assertTrue(Files.isRegularFile(english));
     assertTrue(prepareChanges(english).isEmpty(),
         "Creating the startup English reference must not look like a manual catalog edit");
@@ -231,7 +231,7 @@ class LanguageInstallHotloadTest {
 
     LocalizationSnapshot loaded = LayMonitorLanguage.editorOptions().loader().load("de_DE");
 
-    assertEquals(new TextValue("Meine LayMonitor-Version {version}"), loaded.value(EnvironmentMessages.REACT_VERSION));
+    assertEquals(new TextValue("Meine LayMonitor-Version {version}"), loaded.value(EnvironmentMessages.LAYMONITOR_VERSION));
     assertManualVersionChange(prepareChanges(german), german, edited);
   }
 
@@ -243,10 +243,10 @@ class LanguageInstallHotloadTest {
     PluginLanguageEditor.Document original = editor.load("de_DE").get(30, TimeUnit.SECONDS);
     TextValue updated = new TextValue("Bearbeitete LayMonitor-Version {version}");
 
-    editor.save(new PluginLanguageEditor.Edit("de_DE", EnvironmentMessages.REACT_VERSION.id(),
-        original.snapshot().value(EnvironmentMessages.REACT_VERSION), updated)).get(30, TimeUnit.SECONDS);
+    editor.save(new PluginLanguageEditor.Edit("de_DE", EnvironmentMessages.LAYMONITOR_VERSION.id(),
+        original.snapshot().value(EnvironmentMessages.LAYMONITOR_VERSION), updated)).get(30, TimeUnit.SECONDS);
 
-    assertEquals(updated, editor.load("de_DE").get(30, TimeUnit.SECONDS).snapshot().value(EnvironmentMessages.REACT_VERSION));
+    assertEquals(updated, editor.load("de_DE").get(30, TimeUnit.SECONDS).snapshot().value(EnvironmentMessages.LAYMONITOR_VERSION));
     assertTrue(prepareChanges(german).isEmpty(),
         "The editor already confirms its own save; watcher events must not repeat the template diff");
   }
@@ -297,8 +297,8 @@ class LanguageInstallHotloadTest {
       Files.delete(german);
       assertTrue(prepareChanges(german).isEmpty());
 
-      assertEquals(EnvironmentMessages.REACT_VERSION.englishValue(),
-          languages.snapshot(player).value(EnvironmentMessages.REACT_VERSION));
+      assertEquals(EnvironmentMessages.LAYMONITOR_VERSION.englishValue(),
+          languages.snapshot(player).value(EnvironmentMessages.LAYMONITOR_VERSION));
       assertEquals("de_DE", languages.playerLocale(player).orElseThrow());
       assertEquals("en_US", languages.defaultLocale());
       assertFalse(Files.exists(german));
@@ -309,8 +309,8 @@ class LanguageInstallHotloadTest {
       assertEquals(1, restored.size());
       Object result = invoke(controller, "applyPreparedChange", runtime, restored.getFirst());
       assertEquals("APPLIED", invoke(result, "outcome").toString());
-      assertEquals(translated.value(EnvironmentMessages.REACT_VERSION),
-          languages.snapshot(player).value(EnvironmentMessages.REACT_VERSION));
+      assertEquals(translated.value(EnvironmentMessages.LAYMONITOR_VERSION),
+          languages.snapshot(player).value(EnvironmentMessages.LAYMONITOR_VERSION));
       assertEquals("de_DE", languages.playerLocale(player).orElseThrow());
     } finally {
       serviceField.set(null, previousService);
@@ -418,7 +418,7 @@ class LanguageInstallHotloadTest {
   }
 
   private String editVersion(Path file, String value) throws Exception {
-    String edited = TomlLanguageEditor.upsert(Files.readString(file), EnvironmentMessages.REACT_VERSION.id(),
+    String edited = TomlLanguageEditor.upsert(Files.readString(file), EnvironmentMessages.LAYMONITOR_VERSION.id(),
         new TextValue(value)).content();
     Files.writeString(file, edited);
     return edited;
@@ -457,7 +457,7 @@ class LanguageInstallHotloadTest {
     assertEquals(1, notifications.size());
     String notification = PLAIN.serialize((Component) invoke(notifications.getFirst(), "render"));
     assertTrue(notification.replace('\\', '/').contains("languages/de_DE.toml"));
-    assertTrue(notification.contains(EnvironmentMessages.REACT_VERSION.id()));
+    assertTrue(notification.contains(EnvironmentMessages.LAYMONITOR_VERSION.id()));
     assertFalse(notification.contains("<missing>"));
   }
 

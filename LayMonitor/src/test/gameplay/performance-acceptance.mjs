@@ -13,8 +13,8 @@ export default {
     }
     context.bot._client.on('map', onMap)
     async function qa(operation) {
-      const prefix = `REACT_PERFORMANCE ${operation} `
-      const message = await context.command(`/reactqa performance ${operation}`, /^REACT_PERFORMANCE /, 10_000)
+      const prefix = `LAYMONITOR_PERFORMANCE ${operation} `
+      const message = await context.command(`/laymonitorqa performance ${operation}`, /^LAYMONITOR_PERFORMANCE /, 10_000)
       context.expect(message.startsWith(prefix), 'Performance fixture accepted command', message)
       return JSON.parse(message.slice(prefix.length))
     }

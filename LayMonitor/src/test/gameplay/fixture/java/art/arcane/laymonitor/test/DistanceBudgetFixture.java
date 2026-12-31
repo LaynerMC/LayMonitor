@@ -48,16 +48,16 @@ public final class DistanceBudgetFixture {
         }
         Map<String, Object> state = snapshot();
         state.put("playerWorld", playerWorld);
-        response = "REACT_DISTANCE " + operation + " " + new Gson().toJson(state);
+        response = "LAYMONITOR_DISTANCE " + operation + " " + new Gson().toJson(state);
       } catch (Exception failure) {
         plugin.getLogger().log(Level.SEVERE, "Distance budget fixture failed", failure);
-        response = "REACT_DISTANCE ERROR " + failure.getMessage();
+        response = "LAYMONITOR_DISTANCE ERROR " + failure.getMessage();
       }
       String message = response;
       J.runEntity(player, () -> player.sendMessage(message));
     });
     if (!scheduled) {
-      player.sendMessage("REACT_DISTANCE ERROR scheduling rejected");
+      player.sendMessage("LAYMONITOR_DISTANCE ERROR scheduling rejected");
     }
     return true;
   }

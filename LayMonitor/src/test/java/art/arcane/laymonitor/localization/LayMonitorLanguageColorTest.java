@@ -72,7 +72,7 @@ class LayMonitorLanguageColorTest {
     install(code + "LayMonitor {version}");
 
     assertEquals(TextColor.color(0x12abef), renderVersion("2.0").color());
-    assertEquals("LayMonitor 2.0", LayMonitorLanguage.plain(EnvironmentMessages.REACT_VERSION,
+    assertEquals("LayMonitor 2.0", LayMonitorLanguage.plain(EnvironmentMessages.LAYMONITOR_VERSION,
         MessageArgument.untrusted("version", "2.0")));
   }
 
@@ -185,11 +185,11 @@ class LayMonitorLanguageColorTest {
 
   private static LocaleOverlay parse(String template) throws Exception {
     JsonObject messages = new JsonObject();
-    messages.addProperty(EnvironmentMessages.REACT_VERSION.id(), template);
+    messages.addProperty(EnvironmentMessages.LAYMONITOR_VERSION.id(), template);
     return LayMonitorLanguage.parseOverlay("color-test", "de_DE", TomlCodec.toToml(messages));
   }
 
   private static Component renderVersion(String version) {
-    return LayMonitorLanguage.component(EnvironmentMessages.REACT_VERSION, MessageArgument.untrusted("version", version));
+    return LayMonitorLanguage.component(EnvironmentMessages.LAYMONITOR_VERSION, MessageArgument.untrusted("version", version));
   }
 }

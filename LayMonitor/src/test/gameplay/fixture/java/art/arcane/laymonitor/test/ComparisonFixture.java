@@ -48,9 +48,9 @@ public final class ComparisonFixture {
                 case "cleanup" -> cleanup();
                 default -> throw new IllegalArgumentException("Unknown comparison command");
             }
-            admin.sendMessage("REACT_COMPARISON " + args[1] + " " + new Gson().toJson(snapshot()));
+            admin.sendMessage("LAYMONITOR_COMPARISON " + args[1] + " " + new Gson().toJson(snapshot()));
         } catch (Exception failure) {
-            admin.sendMessage("REACT_COMPARISON ERROR " + failure.getMessage());
+            admin.sendMessage("LAYMONITOR_COMPARISON ERROR " + failure.getMessage());
         }
         return true;
     }

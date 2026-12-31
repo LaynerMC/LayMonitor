@@ -70,7 +70,7 @@ public class RendererLayMonitorMetrics implements LayMonitorRenderer {
   public void render() {
     int s = uiScale();
     RendererLayout.backdrop(this, MapTheme.SURFACE_0, MapTheme.SURFACE_1);
-    dashHeader(LayMonitorLanguage.raw(RendererMessages.TITLE_REACT_METRICS), null, MapTheme.INFO);
+    dashHeader(LayMonitorLanguage.raw(RendererMessages.TITLE_LAYMONITOR_METRICS), null, MapTheme.INFO);
 
     Region body = RendererLayout.body(this);
     Region statusRow = body.topBand(MapTheme.lineHeight(s) + (2 * s));

@@ -4,8 +4,8 @@ import art.arcane.volmlib.util.localization.MessageCatalog;
 import art.arcane.volmlib.util.localization.TextKey;
 
 public final class EnvironmentMessages {
-  public static final TextKey REACT_HEADER = TextKey.of("environment.header.laymonitor", "&3&l -- == LayMonitor Info == -- &r");
-  public static final TextKey REACT_VERSION = TextKey.of("environment.laymonitor_version", "&bLayMonitor version: {version}&r");
+  public static final TextKey LAYMONITOR_HEADER = TextKey.of("environment.header.laymonitor", "&3&l -- == LayMonitor Info == -- &r");
+  public static final TextKey LAYMONITOR_VERSION = TextKey.of("environment.laymonitor_version", "&bLayMonitor version: {version}&r");
   public static final TextKey SERVER_TYPE = TextKey.of("environment.server_type", "&bServer type: {server}&r");
   public static final TextKey SERVER_UPTIME = TextKey.of("environment.server_uptime", "&bServer uptime: {uptime}&r");
   public static final TextKey PLATFORM_HEADER = TextKey.of("environment.header.platform", "&3&l -- == Platform Overview == -- &r");
@@ -37,8 +37,8 @@ public final class EnvironmentMessages {
   }
 
   public static void addTo(MessageCatalog.Builder builder) {
-    builder.add(REACT_HEADER);
-    builder.add(REACT_VERSION);
+    builder.add(LAYMONITOR_HEADER);
+    builder.add(LAYMONITOR_VERSION);
     builder.add(SERVER_TYPE);
     builder.add(SERVER_UPTIME);
     builder.add(PLATFORM_HEADER);

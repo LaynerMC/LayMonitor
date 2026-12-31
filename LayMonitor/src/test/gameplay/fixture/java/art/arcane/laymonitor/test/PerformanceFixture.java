@@ -75,10 +75,10 @@ public final class PerformanceFixture {
                 case "cleanup" -> close();
                 default -> throw new IllegalArgumentException("Unknown performance command");
             }
-            player.sendMessage("REACT_PERFORMANCE " + args[1] + " " + new Gson().toJson(snapshot()));
+            player.sendMessage("LAYMONITOR_PERFORMANCE " + args[1] + " " + new Gson().toJson(snapshot()));
         } catch (Exception failure) {
             plugin.getLogger().log(Level.SEVERE, "Performance fixture command failed", failure);
-            player.sendMessage("REACT_PERFORMANCE ERROR " + failure.getMessage());
+            player.sendMessage("LAYMONITOR_PERFORMANCE ERROR " + failure.getMessage());
         }
         return true;
     }

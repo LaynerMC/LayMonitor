@@ -105,10 +105,10 @@ class LayMonitorLanguageUpstreamTest {
     assertTrue(Files.isRegularFile(french));
     assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/fr_FR.toml")));
     assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/upstream.properties")));
-    assertEquals(new TextValue("Version LayMonitor {version}"), languages.snapshot(player).value(EnvironmentMessages.REACT_VERSION));
+    assertEquals(new TextValue("Version LayMonitor {version}"), languages.snapshot(player).value(EnvironmentMessages.LAYMONITOR_VERSION));
 
     Files.writeString(french, TomlLanguageEditor.upsertText(Files.readString(french),
-        EnvironmentMessages.REACT_VERSION.id(), "Ma version LayMonitor {version}").content());
+        EnvironmentMessages.LAYMONITOR_VERSION.id(), "Ma version LayMonitor {version}").content());
     Path pirate = directory.resolve("languages/pirate.toml");
     String pirateSource = "[meta]\nname = \"Pirate Speak\"\nbase = \"fr_FR\"\n";
     Files.writeString(pirate, pirateSource);
@@ -120,7 +120,7 @@ class LayMonitorLanguageUpstreamTest {
 
     assertTrue(report.failure().isEmpty());
     assertEquals(List.of("fr_FR"), report.changedLocales());
-    assertTrue(report.merged().get("fr_FR").kept().contains(EnvironmentMessages.REACT_VERSION.id()));
+    assertTrue(report.merged().get("fr_FR").kept().contains(EnvironmentMessages.LAYMONITOR_VERSION.id()));
     assertTrue(report.merged().get("fr_FR").added().contains(CommandMessages.MONITOR_DESCRIPTION.id()));
     String merged = Files.readString(french);
     assertTrue(merged.startsWith("# fr v2\n"));
@@ -149,7 +149,7 @@ class LayMonitorLanguageUpstreamTest {
 
     LocalizationSnapshot pirate = LayMonitorLanguage.editorOptions().loader().load("pirate");
 
-    assertEquals(new TextValue("Arr, LayMonitor {version}"), pirate.value(EnvironmentMessages.REACT_VERSION));
+    assertEquals(new TextValue("Arr, LayMonitor {version}"), pirate.value(EnvironmentMessages.LAYMONITOR_VERSION));
     assertEquals(new TextValue("Surveiller"), pirate.value(CommandMessages.MONITOR_DESCRIPTION));
     assertEquals(EnvironmentMessages.SERVER_TYPE.englishValue(), pirate.value(EnvironmentMessages.SERVER_TYPE));
     assertTrue(LayMonitorLanguage.availableLocales().contains("pirate"));
@@ -174,7 +174,7 @@ class LayMonitorLanguageUpstreamTest {
     Path sidecar = directory.resolve("languages/.upstream/en_US.toml");
     String older = TomlLanguageEditor.remove(Files.readString(sidecar), CommandMessages.MONITOR_DESCRIPTION.id()).content();
     Files.writeString(sidecar, older);
-    Files.writeString(english, TomlLanguageEditor.upsertText(older, EnvironmentMessages.REACT_VERSION.id(),
+    Files.writeString(english, TomlLanguageEditor.upsertText(older, EnvironmentMessages.LAYMONITOR_VERSION.id(),
         "&bServer LayMonitor {version}&r").content());
 
     LayMonitorLanguage.PreparedReload prepared = LayMonitorLanguage.prepareHotload(null, null, "en_US");
@@ -182,8 +182,8 @@ class LayMonitorLanguageUpstreamTest {
     Map<String, String> values = TomlLanguageParser.parseText(Files.readString(english));
     assertEquals(CommandMessages.MONITOR_DESCRIPTION.englishValue(),
         new TextValue(values.get(CommandMessages.MONITOR_DESCRIPTION.id())));
-    assertEquals("&bServer LayMonitor {version}&r", values.get(EnvironmentMessages.REACT_VERSION.id()));
-    assertEquals(new TextValue("&bServer LayMonitor {version}&r"), prepared.snapshot().value(EnvironmentMessages.REACT_VERSION));
+    assertEquals("&bServer LayMonitor {version}&r", values.get(EnvironmentMessages.LAYMONITOR_VERSION.id()));
+    assertEquals(new TextValue("&bServer LayMonitor {version}&r"), prepared.snapshot().value(EnvironmentMessages.LAYMONITOR_VERSION));
     assertEquals(LayMonitorLanguageReference.englishCatalog(), Files.readString(sidecar));
   }
 

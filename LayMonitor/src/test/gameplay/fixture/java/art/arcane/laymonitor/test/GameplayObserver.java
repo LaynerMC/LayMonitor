@@ -118,7 +118,7 @@ public final class GameplayObserver extends JavaPlugin implements Listener {
             metrics.put(id, metric);
         }
         snapshot.put("metrics", metrics);
-        sender.sendMessage("REACT_QA " + args[0] + " " + new Gson().toJson(snapshot));
+        sender.sendMessage("LAYMONITOR_QA " + args[0] + " " + new Gson().toJson(snapshot));
         return true;
     }
 }

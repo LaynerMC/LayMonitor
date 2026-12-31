@@ -40,7 +40,7 @@ public class RendererUnknown implements LayMonitorRenderer {
   public void render() {
     int s = uiScale();
     RendererLayout.backdrop(this, MapTheme.SURFACE_0, MapTheme.SURFACE_1);
-    dashHeader(LayMonitorLanguage.raw(RendererMessages.TITLE_REACT_MAP), null, MapTheme.WARN);
+    dashHeader(LayMonitorLanguage.raw(RendererMessages.TITLE_LAYMONITOR_MAP), null, MapTheme.WARN);
 
     Region body = RendererLayout.body(this);
     Region[] split = body.splitColumns(MapTheme.gutter(s), 34, 66);

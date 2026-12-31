@@ -4,8 +4,8 @@ export default {
   async run(context) {
     const evidence = context.report.profileCapture = { snapshots: [] }
     async function qa(operation) {
-      const prefix = `REACT_PROFILE ${operation} `
-      const message = await context.command(`/reactqa profile ${operation}`, /^REACT_PROFILE /, 10_000)
+      const prefix = `LAYMONITOR_PROFILE ${operation} `
+      const message = await context.command(`/laymonitorqa profile ${operation}`, /^LAYMONITOR_PROFILE /, 10_000)
       context.expect(message.startsWith(prefix), 'Profile fixture accepted command', message)
       return JSON.parse(message.slice(prefix.length))
     }

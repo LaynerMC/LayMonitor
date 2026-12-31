@@ -44,10 +44,10 @@ public final class TelemetryFixture {
         case "cleanup" -> close();
         default -> throw new IllegalArgumentException("Unknown telemetry operation");
       }
-      player.sendMessage("REACT_TELEMETRY " + args[1] + " " + GSON.toJson(snapshot(args)));
+      player.sendMessage("LAYMONITOR_TELEMETRY " + args[1] + " " + GSON.toJson(snapshot(args)));
     } catch (Exception failure) {
       plugin.getLogger().log(Level.SEVERE, "Telemetry fixture failed", failure);
-      player.sendMessage("REACT_TELEMETRY ERROR " + failure.getMessage());
+      player.sendMessage("LAYMONITOR_TELEMETRY ERROR " + failure.getMessage());
     }
     return true;
   }

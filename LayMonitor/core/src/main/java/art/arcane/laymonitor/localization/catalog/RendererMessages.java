@@ -31,8 +31,8 @@ public final class RendererMessages {
   public static final TextKey STATUS_FRAME = key("status.frame", "FRAME");
   public static final TextKey STATUS_WAITING = key("status.waiting", "WAITING");
 
-  public static final TextKey TITLE_REACT_MAP = title("laymonitor_map", "LayMonitor Map");
-  public static final TextKey TITLE_REACT_METRICS = title("laymonitor_metrics", "LayMonitor Metrics");
+  public static final TextKey TITLE_LAYMONITOR_MAP = title("laymonitor_map", "LayMonitor Map");
+  public static final TextKey TITLE_LAYMONITOR_METRICS = title("laymonitor_metrics", "LayMonitor Metrics");
   public static final TextKey TITLE_ADAPT_METRICS = title("adapt_metrics", "Adapt Metrics");
   public static final TextKey TITLE_WORMHOLES_METRICS = title("wormholes_metrics", "Wormholes Metrics");
   public static final TextKey TITLE_GLOSS_METRICS = title("gloss_metrics", "Gloss Metrics");
@@ -237,7 +237,7 @@ public final class RendererMessages {
       STATUS_LINE, MESSAGE_LINE, AGE_LINE, METRIC_LINE, BRIDGE_UNAVAILABLE, VALUE_NOT_AVAILABLE,
       STATUS_LOCAL, STATUS_OFFLINE, STATUS_MISSING, STATUS_HEALTHY, STATUS_ONLINE, STATUS_OK,
       STATUS_DEGRADED, STATUS_WARN, STATUS_UNAVAILABLE, STATUS_ERROR, STATUS_NO_WORLD, STATUS_FRAME,
-      STATUS_WAITING, TITLE_REACT_MAP, TITLE_REACT_METRICS, TITLE_ADAPT_METRICS, TITLE_WORMHOLES_METRICS,
+      STATUS_WAITING, TITLE_LAYMONITOR_MAP, TITLE_LAYMONITOR_METRICS, TITLE_ADAPT_METRICS, TITLE_WORMHOLES_METRICS,
       TITLE_GLOSS_METRICS, TITLE_HIDDENORE_METRICS, TITLE_BILETOOLS_METRICS,
       TITLE_IRIS_OVERVIEW, TITLE_IRIS_ENGINE_ACTIVITY, TITLE_IRIS_LIFECYCLE, TITLE_IRIS_MANTLE_HEALTH,
       TITLE_IRIS_CACHE_OVERVIEW, TITLE_IRIS_STREAM_CACHES, TITLE_IRIS_OTHER_CACHES,
@@ -296,8 +296,8 @@ public final class RendererMessages {
       Map.entry("ERROR", STATUS_ERROR)
   );
   private static final Map<String, TextKey> TITLE_KEYS = Map.ofEntries(
-      Map.entry("unknown", TITLE_REACT_MAP),
-      Map.entry("laymonitor-metrics", TITLE_REACT_METRICS),
+      Map.entry("unknown", TITLE_LAYMONITOR_MAP),
+      Map.entry("laymonitor-metrics", TITLE_LAYMONITOR_METRICS),
       Map.entry("adapt-metrics", TITLE_ADAPT_METRICS),
       Map.entry("wormholes-metrics", TITLE_WORMHOLES_METRICS),
       Map.entry("gloss-metrics", TITLE_GLOSS_METRICS),

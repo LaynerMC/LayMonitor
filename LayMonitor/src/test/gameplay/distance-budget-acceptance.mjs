@@ -4,8 +4,8 @@ export default {
   async run(context) {
     const evidence = context.report.distanceBudget = { snapshots: [], status: 'running' }
     async function qa(operation) {
-      const prefix = `REACT_DISTANCE ${operation} `
-      const message = await context.command(`/reactqa distance ${operation}`, /^REACT_DISTANCE /, 10_000)
+      const prefix = `LAYMONITOR_DISTANCE ${operation} `
+      const message = await context.command(`/laymonitorqa distance ${operation}`, /^LAYMONITOR_DISTANCE /, 10_000)
       context.expect(message.startsWith(prefix), 'Distance fixture accepted command', message)
       const snapshot = JSON.parse(message.slice(prefix.length))
       evidence.snapshots.push({ operation, ...snapshot })

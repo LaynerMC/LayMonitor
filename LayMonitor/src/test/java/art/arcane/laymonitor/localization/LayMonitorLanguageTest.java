@@ -96,7 +96,7 @@ public class LayMonitorLanguageTest {
   @Test
   public void codeOwnedEnglishRendersWithoutExternalFiles() {
     String rendered = LayMonitorLanguage.plain(
-        EnvironmentMessages.REACT_VERSION,
+        EnvironmentMessages.LAYMONITOR_VERSION,
         MessageArgument.untrusted("version", "1.2.3")
     );
 
@@ -192,12 +192,12 @@ public class LayMonitorLanguageTest {
 
   @Test
   public void runtimeLocaleRetainsValidEntriesAndFallsBackIndividually() {
-    String raw = "\"" + EnvironmentMessages.REACT_VERSION.id() + "\" = \"Wersja {version}\"\n"
+    String raw = "\"" + EnvironmentMessages.LAYMONITOR_VERSION.id() + "\" = \"Wersja {version}\"\n"
         + "\"runtime.prefix\" = \"<broken>{invalid}\"\n";
     LocaleOverlay overlay = LayMonitorLanguage.parseRuntimeOverlay("partial.toml", "pl_PL", raw);
     LocalizationSnapshot snapshot = LocalizationSnapshot.create(new LocalizationCandidate(
         LayMonitorMessages.catalog(), List.of(overlay), PluralSelector.oneOther()));
-    Assertions.assertEquals(new TextValue("Wersja {version}"), snapshot.value(EnvironmentMessages.REACT_VERSION));
+    Assertions.assertEquals(new TextValue("Wersja {version}"), snapshot.value(EnvironmentMessages.LAYMONITOR_VERSION));
     Assertions.assertEquals(RuntimeMessages.PREFIX.englishValue(), snapshot.value(RuntimeMessages.PREFIX));
     Assertions.assertEquals(CommandMessages.DEBUG_DUMP_DESCRIPTION.englishValue(), snapshot.value(CommandMessages.DEBUG_DUMP_DESCRIPTION));
   }
@@ -205,7 +205,7 @@ public class LayMonitorLanguageTest {
   @Test
   public void validOverlayReplacesEnglishTemplate() {
     LocaleOverlay overlay = LocaleOverlay.builder("test", "de_DE")
-        .text(EnvironmentMessages.REACT_VERSION.id(), "<aqua>LayMonitor-Version {version}</aqua>")
+        .text(EnvironmentMessages.LAYMONITOR_VERSION.id(), "<aqua>LayMonitor-Version {version}</aqua>")
         .build();
     LocalizationCandidate candidate = new LocalizationCandidate(
         LayMonitorMessages.catalog(),
@@ -218,7 +218,7 @@ public class LayMonitorLanguageTest {
     Assertions.assertTrue(result.applied());
     Assertions.assertEquals(
         "LayMonitor-Version 2.0",
-        LayMonitorLanguage.plain(EnvironmentMessages.REACT_VERSION, MessageArgument.untrusted("version", "2.0"))
+        LayMonitorLanguage.plain(EnvironmentMessages.LAYMONITOR_VERSION, MessageArgument.untrusted("version", "2.0"))
     );
   }
 
@@ -254,7 +254,7 @@ public class LayMonitorLanguageTest {
   @Test
   public void untrustedArgumentsCannotInjectMiniMessageFormatting() {
     String rendered = LayMonitorLanguage.plain(
-        EnvironmentMessages.REACT_VERSION,
+        EnvironmentMessages.LAYMONITOR_VERSION,
         MessageArgument.untrusted("version", "<red>unsafe</red>")
     );
 
@@ -264,7 +264,7 @@ public class LayMonitorLanguageTest {
   @Test
   public void rejectedOverlayRetainsLastGoodSnapshot() {
     LocaleOverlay goodOverlay = LocaleOverlay.builder("good", "fr_FR")
-        .text(EnvironmentMessages.REACT_VERSION.id(), "<aqua>Version LayMonitor {version}</aqua>")
+        .text(EnvironmentMessages.LAYMONITOR_VERSION.id(), "<aqua>Version LayMonitor {version}</aqua>")
         .build();
     LocalizationCandidate goodCandidate = new LocalizationCandidate(
         LayMonitorMessages.catalog(),
@@ -274,7 +274,7 @@ public class LayMonitorLanguageTest {
     Assertions.assertTrue(LayMonitorLanguage.reloadCandidate(goodCandidate).applied());
 
     LocaleOverlay invalidOverlay = LocaleOverlay.builder("invalid", "fr_FR")
-        .text(EnvironmentMessages.REACT_VERSION.id(), "<aqua>Version LayMonitor</aqua>")
+        .text(EnvironmentMessages.LAYMONITOR_VERSION.id(), "<aqua>Version LayMonitor</aqua>")
         .build();
     LocalizationCandidate invalidCandidate = new LocalizationCandidate(
         LayMonitorMessages.catalog(),
@@ -287,14 +287,14 @@ public class LayMonitorLanguageTest {
     Assertions.assertFalse(rejected.applied());
     Assertions.assertEquals(
         "Version LayMonitor 3.0",
-        LayMonitorLanguage.plain(EnvironmentMessages.REACT_VERSION, MessageArgument.untrusted("version", "3.0"))
+        LayMonitorLanguage.plain(EnvironmentMessages.LAYMONITOR_VERSION, MessageArgument.untrusted("version", "3.0"))
     );
   }
 
   @Test
   public void preparedReloadInstallsTheExactValidatedSnapshot() {
     LocaleOverlay overlay = LocaleOverlay.builder("prepared", "fr_FR")
-        .text(EnvironmentMessages.REACT_VERSION.id(), "<aqua>Version préparée {version}</aqua>")
+        .text(EnvironmentMessages.LAYMONITOR_VERSION.id(), "<aqua>Version préparée {version}</aqua>")
         .build();
     LocalizationSnapshot prepared = LocalizationSnapshot.create(new LocalizationCandidate(
         LayMonitorMessages.catalog(),

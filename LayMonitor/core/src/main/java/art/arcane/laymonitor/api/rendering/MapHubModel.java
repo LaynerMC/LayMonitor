@@ -405,7 +405,7 @@ public final class MapHubModel {
       return LayMonitorLanguage.plain(GuiMessages.MAP_SCOPE_TAG_ANIMUS);
     }
     if (normalizedId.startsWith("laymonitor-")) {
-      return LayMonitorLanguage.plain(GuiMessages.MAP_SCOPE_TAG_REACT);
+      return LayMonitorLanguage.plain(GuiMessages.MAP_SCOPE_TAG_LAYMONITOR);
     }
     if (OwnerCostModel.isOwnerScopedId(normalizedId) || OWNER_VIEW_IDS.contains(normalizedId)) {
       return LayMonitorLanguage.plain(OwnerNoun.pick(GuiMessages.MAP_SCOPE_TAG_PLUGIN, GuiMessages.MAP_SCOPE_TAG_MOD));

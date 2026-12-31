@@ -16,8 +16,8 @@ export default {
     const actors = [await context.connectActor(`RQAc0${suffix}`), await context.connectActor(`RQAc1${suffix}`)]
     const evidence = context.report.reactComparison = { status: 'running', seed: 424242, roundIntervalMs: 250, rounds: 4, phases: [], scope: 'Item bundling and mob stacking conservation/protection; no throughput or capacity claim' }
     async function qa(command) {
-      const prefix = `REACT_COMPARISON ${command.split(' ')[0]} `
-      const message = await context.command(`/reactqa comparison ${command}`, /^REACT_COMPARISON /, 5000)
+      const prefix = `LAYMONITOR_COMPARISON ${command.split(' ')[0]} `
+      const message = await context.command(`/laymonitorqa comparison ${command}`, /^LAYMONITOR_COMPARISON /, 5000)
       context.expect(message.startsWith(prefix), 'Comparison fixture command accepted', message)
       return JSON.parse(message.slice(prefix.length))
     }

@@ -4,8 +4,8 @@ export default {
   async run(context) {
     const evidence = context.report.telemetry = { snapshots: [], status: 'running' }
     async function qa(operation) {
-      const response = await context.command(`/reactqa telemetry ${operation}`, /^REACT_TELEMETRY /, 15_000)
-      const prefix = `REACT_TELEMETRY ${operation.split(' ')[0]} `
+      const response = await context.command(`/laymonitorqa telemetry ${operation}`, /^LAYMONITOR_TELEMETRY /, 15_000)
+      const prefix = `LAYMONITOR_TELEMETRY ${operation.split(' ')[0]} `
       context.expect(response.startsWith(prefix), 'Telemetry fixture accepted operation', response.slice(0, 500))
       return JSON.parse(response.slice(prefix.length))
     }

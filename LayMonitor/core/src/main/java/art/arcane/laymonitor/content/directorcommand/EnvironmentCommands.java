@@ -27,8 +27,8 @@ public final class EnvironmentCommands {
     List<String> gpus = new ArrayList<>(getHardware.getGraphicsCards());
     List<String> powersources = new ArrayList<>(getHardware.getPowerSources());
 
-    LayMonitorLanguage.send(sender, EnvironmentMessages.REACT_HEADER);
-    LayMonitorLanguage.send(sender, EnvironmentMessages.REACT_VERSION, MessageArgument.untrusted("version", laymonitorVersion));
+    LayMonitorLanguage.send(sender, EnvironmentMessages.LAYMONITOR_HEADER);
+    LayMonitorLanguage.send(sender, EnvironmentMessages.LAYMONITOR_VERSION, MessageArgument.untrusted("version", laymonitorVersion));
     LayMonitorLanguage.send(sender, EnvironmentMessages.SERVER_TYPE, MessageArgument.untrusted("server", serverVersion));
     LayMonitorLanguage.send(sender, EnvironmentMessages.SERVER_UPTIME, MessageArgument.untrusted("uptime", Form.stampTime(systemInfo.getOperatingSystem().getSystemUptime())));
     LayMonitorLanguage.send(sender, EnvironmentMessages.PLATFORM_HEADER);

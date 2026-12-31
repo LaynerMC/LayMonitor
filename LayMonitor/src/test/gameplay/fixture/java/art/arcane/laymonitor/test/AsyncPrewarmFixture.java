@@ -51,10 +51,10 @@ public final class AsyncPrewarmFixture {
                 case "cleanup" -> close();
                 default -> throw new IllegalArgumentException("Unknown prewarm command");
             }
-            player.sendMessage("REACT_PREWARM " + args[1] + " " + new Gson().toJson(snapshot()));
+            player.sendMessage("LAYMONITOR_PREWARM " + args[1] + " " + new Gson().toJson(snapshot()));
         } catch (Exception failure) {
             plugin.getLogger().log(Level.SEVERE, "Prewarm fixture command failed", failure);
-            player.sendMessage("REACT_PREWARM ERROR " + failure.getMessage());
+            player.sendMessage("LAYMONITOR_PREWARM ERROR " + failure.getMessage());
         }
         return true;
     }

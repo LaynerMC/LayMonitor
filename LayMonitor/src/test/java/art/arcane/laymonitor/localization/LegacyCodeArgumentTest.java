@@ -28,7 +28,7 @@ public class LegacyCodeArgumentTest {
   })
   public void legacyCodesAreStrippedFromEveryUntrustedArgument(String version, String expected) {
     String rendered = LayMonitorLanguage.plain(
-        EnvironmentMessages.REACT_VERSION,
+        EnvironmentMessages.LAYMONITOR_VERSION,
         MessageArgument.untrusted("version", version)
     );
 

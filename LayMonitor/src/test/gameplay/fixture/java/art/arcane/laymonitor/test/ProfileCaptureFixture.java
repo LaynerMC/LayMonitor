@@ -43,10 +43,10 @@ public final class ProfileCaptureFixture {
                 case "snapshot" -> { }
                 default -> throw new IllegalArgumentException("Unknown profile command");
             }
-            player.sendMessage("REACT_PROFILE " + args[1] + " " + new Gson().toJson(snapshot()));
+            player.sendMessage("LAYMONITOR_PROFILE " + args[1] + " " + new Gson().toJson(snapshot()));
         } catch (Exception failure) {
             plugin.getLogger().log(Level.SEVERE, "Profile fixture command failed", failure);
-            player.sendMessage("REACT_PROFILE ERROR " + failure.getMessage());
+            player.sendMessage("LAYMONITOR_PROFILE ERROR " + failure.getMessage());
         }
         return true;
     }
