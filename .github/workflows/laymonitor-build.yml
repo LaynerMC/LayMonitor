@@ -66,7 +66,7 @@ jobs:
               updated = updated.replace("reactqa", "laymonitorqa").replace("ReactQA", "LayMonitorQA").replace("REACTQA", "LAYMONITORQA")
               updated = updated.replace("REACT_", "LAYMONITOR_")
               updated = updated.replace("MAP_SCOPE_TAG_REACT", "MAP_SCOPE_TAG_LAYMONITOR")
-              updated = updated.replace("art.arcane.react.platform.bukkit.BukkitReactPlatform", "art.arcane.laymonitor.platform.bukkit.BukkitLayMonitorPlatform")
+              updated = updated.replace("BukkitReactPlatform", "BukkitLayMonitorPlatform")
               if updated != original:
                   path.write_text(updated, encoding="utf-8")
                   changed.append(name)
@@ -94,6 +94,7 @@ jobs:
           test ! -d LayMonitor/adapters
           test -f LayMonitor/src/main/java/art/arcane/laymonitor/LayMonitor.java
           test -f LayMonitor/src/main/resources/plugin.yml
+          grep -qx "art.arcane.laymonitor.platform.bukkit.BukkitLayMonitorPlatform" LayMonitor/src/main/resources/META-INF/services/art.arcane.laymonitor.platform.LayMonitorPlatform
           if grep -R -n -E 'io\.javalin|api/web|api/v1/|ReactWebServer|WebController|WebConfiguration|LayMonitorWebServer|WebRevisions|react-web|firebase|Firebase|web\.toml|ClientUiService|PlatformClientHost|ModWebHost|WebConfigWatcher|HistoryWebMetricsSource|WebSocket|networkProxyUrl|networkSecret|allowedOrigins|advertisedUrl' LayMonitor --exclude-dir=.gradle --exclude-dir=build; then
             echo "Residual web/Firebase integration found."
             exit 1
