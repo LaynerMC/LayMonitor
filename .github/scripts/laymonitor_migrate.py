@@ -217,8 +217,8 @@ for path in PROJECT.rglob("*"):
         content = re.sub(r"\n  public static Optional<LayMonitorWebServer> webServer\(\) \{.*?\n  \}\n", "\n", content, flags=re.S)
 
     if path.name == "PluginApiPacks.java":
-        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\\n", "")
-        content = content.replace("    WebRevisions.bump(WebRevisions.Kind.PACKS);\\n", "")
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
+        content = content.replace("    WebRevisions.bump(WebRevisions.Kind.PACKS);\n", "")
         content = content.replace("      WebRevisions.bump(WebRevisions.Kind.PACKS);\\n", "")
 
     if path.name == "LayMonitorSettingsMenu.java":
