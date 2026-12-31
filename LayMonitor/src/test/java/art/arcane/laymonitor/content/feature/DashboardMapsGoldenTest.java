@@ -58,8 +58,8 @@ import java.util.UUID;
 class DashboardMapsGoldenTest {
   private static final String WORLD_KEY = "minecraft:overworld";
   private static final Map<String, String> GOLDEN = ordered(
-      "laymonitor-metrics", "ec31c42062c791ee",
-      "laymonitor-metrics-wall", "aeb3e5421c55396a",
+      "laymonitor-metrics", "9a5832f89f7fd6a5",
+      "laymonitor-metrics-wall", "3fc887e8901d7aff",
       "chunk-sampler-map", "30b0af5f0c870077",
       "chunk-load-gen-cost-map", "e3e2f481cddb3e45",
       "entity-pressure-heatmap", "745d6d4d957d6fa9",
