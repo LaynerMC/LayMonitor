@@ -1720,7 +1720,7 @@ summary = "Seuil de déclenchement pour activer la comptabilité de fusion plut�
 impact = "Des valeurs plus élevées retardent l'activation; des valeurs plus faibles facilitent la traversée de ce seuil."
 summary = "Seuil de durée de tick pour activer la comptabilité de fusion (millisecondes)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Activé, fusionne réellement les transferts de la source de tête vers le destinataire de queue ; désactivé, reste en mode mesure seule."
 summary = "Ignore le traitement des ticks intermédiaires d'entonnoir lorsque les chaînes sont éligibles à la voie rapide (mode action)."
 

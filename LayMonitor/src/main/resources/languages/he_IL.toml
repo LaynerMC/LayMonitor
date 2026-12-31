@@ -1720,7 +1720,7 @@ summary = "סף ההפעלה למעבר לחשבונאות איחוד במקום
 impact = "ערכים גבוהים יותר מעכבים הפעלה; ערכים נמוכים הופכים את סף זה לקל יותר לחצות."
 summary = "סף זמן הטיק למעבר לחשבונאות איחוד (אלפיות שנייה)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "הפעלה מאחדת בפועל העברות ממשפך הראש למשפך הזנב; השבתה משאירה את התכונה במצב מדידה בלבד."
 summary = "מדלג על עיבוד טיקים ביניים של משפכים כששרשראות כשירות למסלול מהיר (מצב פעולה)."
 

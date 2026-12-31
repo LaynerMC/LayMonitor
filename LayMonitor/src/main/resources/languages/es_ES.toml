@@ -1720,7 +1720,7 @@ summary = "Umbral de activación para pasar al cómputo de unificación en lugar
 impact = "Los valores altos retrasan la activación; los valores bajos hacen más fácil superar este umbral."
 summary = "Umbral de tiempo de tick para activar el cómputo de unificación (milisegundos)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Al activarlo se unifican de verdad las transferencias de la fuente de cabeza al destinatario de cola; al desactivarlo se queda en modo de solo medición."
 summary = "Omite el procesamiento de ticks intermedios de tolvas cuando las cadenas son aptas para la vía rápida (modo de actuación)."
 

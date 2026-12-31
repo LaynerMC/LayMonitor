@@ -1720,7 +1720,7 @@ summary = "Laukaisukynnys yhdistämisen kirjanpidon käynnistämiselle passiivis
 impact = "Suuremmat arvot viivästyttävät aktivointia; pienemmät arvot helpottavat kynnyksen ylittämistä."
 summary = "Tick-ajan kynnys yhdistämisen kirjanpidon käynnistämiselle (millisekuntia)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Käyttöön otettuna pää-lähde -> häntä-vastaanottaja -siirrot todella yhdistetään; käytöstä poistettuna pysytään vain mittaavassa tilassa."
 summary = "Ohittaa välisuppilojen tickkäsittelyn, kun ketjut kelpaavat pikapolulle (act-tila)."
 
