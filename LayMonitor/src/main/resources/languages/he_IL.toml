@@ -23,7 +23,6 @@
 #
 # === משתנים ===
 # יש לשמור על שמות המשתנים ולהשתמש רק במשתנים הקיימים בכל הודעה.
-#   {access}  התפקיד או ההרשאות של צימוד LayMonitor Web
 #   {action}  שם הפעולה או כיוון התאמת הצבע
 #   {actionbar}  האם שחקן עם לקוח LayMonitor עדיין רואה את מוניטור סרגל הפעולות: פועל או כבוי
 #   {actions}  מספר הפעולות בתור או רשימת שמות הפעולות שהוחרגו
@@ -44,7 +43,6 @@
 #   {before}  ערך תצורה, הודעת שפה או שימוש בערימה לפני שינוי
 #   {checked}  מספר הדוגמים שנבדקו
 #   {chunks}  מספר הצ'אנקים שהושפעו מפעולה
-#   {client}  שם הדפדפן שממנו נוצר צימוד LayMonitor Web
 #   {command}  נתיב הפקודה
 #   {count}  מספר הרשומות, המודולים, השינויים או ממצאי הבדיקה
 #   {current}  מספר העמוד הנוכחי
@@ -60,7 +58,6 @@
 #   {entities}  מספר הישויות שהושפעו מפעולה
 #   {entry}  רשומה בציר הזמן של האינטגרציה
 #   {exceptions}  חריגות LayMonitor שתועדו במהלך סבב בדיקת עומס
-#   {expires}  מתי צימוד LayMonitor Web מסתיים ללא שימוש
 #   {fail}  מספר הבדיקות שנכשלו
 #   {file}  שם קובץ תצורה, שפה או API של תוסף
 #   {fingerprint}  טביעת אצבע של השרת או של אסימון אינטרנט
@@ -89,12 +86,8 @@
 #   {kept}  עריכות מקומיות שנשמרו בעדכון שפה
 #   {key}  מפתח פרמטר פקודה, מפתח תצורה או מזהה הודעת שפה
 #   {label}  תווית של בדיקת ביצועים, מדד, הגדרה, פקודה או אסימון אינטרנט
-#   {lifetime}  משך צימוד LayMonitor Web ללא שימוש
 #   {line}  מספר השורה הנערכת בהודעה מרובת שורות
 #   {lines}  מספר שורות יומן השרת שנסרקו
-#   {link}  קישור צימוד LayMonitor Web
-#   {links}  מספר קישורי צימוד LayMonitor Web שעוד לא נפתחו
-#   {listener}  הכתובת שאליה מאזין LayMonitor Web קשור
 #   {loaded}  מספר הצ'אנקים שנטענו לראשונה במהלך טעינה מקדימה
 #   {locale}  קוד השפה המוצגת, הנבחרת או הנערכת
 #   {matched}  עולמות שמצב השמירה האוטומטית שלהם תואם לקו הבסיס של הבדיקה
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  מספר שורות השגיאה של LayMonitor שנמצאו ביומן השרת
 #   {reason}  הסבר לכשל, לדחייה או למצב לא זמין
 #   {registered}  מספר המודולים הרשומים
-#   {relay}  מצב הממסר של LayMonitor Web
 #   {remaining}  הזמן שנותר עד בדיקת השפות הבאה
 #   {removed_first}  האם הכיבוי הראשון הסיר תכונה מהמרשם הפעיל
 #   {removed_second}  האם כיבוי חוזר הסיר תכונה מהמרשם הפעיל
@@ -149,7 +141,6 @@
 #   {sampler}  שם או מזהה הדוגם
 #   {samplers}  רשימת דוגמי האינטגרציה או הדוגמים שנכשלו
 #   {scope}  תחום המפה או תחום הגדרת המרחק
-#   {scopes}  ההרשאות של צימוד LayMonitor Web
 #   {score}  ציון בדיקת הביצועים
 #   {seconds}  ספירה לאחור או משך בדיקת עומס בשניות
 #   {section}  מקטע בהגדרות או בעורך השפות
@@ -158,7 +149,6 @@
 #   {since_run}  שגיאות שדווחו מאז תחילת הבדיקה הנוכחית
 #   {size}  מידות מרביות או פעילות של קיר המפות
 #   {skip}  מספר הבדיקות שדולגו
-#   {sockets}  מספר שקעי LayMonitor Web הפתוחים
 #   {spawn_y}  הגובה שבו נוצר בלוק בדיקת הכבידה
 #   {state}  מצב פעולה או חבילת API של תוסף
 #   {status}  מצב האינטגרציה או תווית מצב התצורה
@@ -173,7 +163,6 @@
 #   {tier}  דרגת החומרה בנוהל תגובה לאירוע
 #   {timing}  זמן קריאות חוזרות של יכולת, באלפיות שנייה לדקה
 #   {to}  מספר הרשומה האחרונה בעמוד הנוכחי
-#   {tokens}  מספר הדפדפנים המצומדים ל־LayMonitor Web
 #   {total}  סך הרשומות, המודולים, העולמות, הבדיקות או הזיכרון בהודעה
 #   {type}  סוג פרמטר פקודה, ערך תצורה, מפה או מרחק
 #   {unavailable}  מספר ידיות גשר NMS שאינן זמינות
@@ -243,16 +232,7 @@ test = "הרצת בדיקות אימות ובדיקות עומס של LayMonitor
 "test.load" = "הרצת בדיקת עומס סינתטית בשני סבבים"
 "test.run" = "הרצת חבילת האימות של LayMonitor"
 distance = "הגדרת מרחק צפייה, סימולציה או שליחת צ'אנקים לשרת, לעולם או לשחקן"
-web = "ניהול אסימוני גישה ל-WebUI של LayMonitor"
-"web.pair" = "יצירת קישור צימוד חד־פעמי ל־LayMonitor Web"
-"web.revoke" = "ביטול אסימון או קישור שעוד לא נפתח"
-"web.status" = "הצגת המאזין, הממסר וטביעת האצבע"
-"web.tokens" = "רשימת הדפדפנים המצומדים"
 language = "בחירת השפה שלך או שפת השרת"
-network = "הצגת רשת הפרוקסי ומקומו של השרת הזה בה"
-"network.join" = "הצגת ההגדרות ששרת backend מוסיף ל־web.toml כדי להצטרף לפרוקסי הזה"
-"network.list" = "רשימת כל השרתים שמאחורי הפרוקסי"
-"network.status" = "הצגת סיכום הרשת או החיבור של השרת הזה לפרוקסי שלו"
 feature = "הצגה, הפעלה והשבתה של תכונות LayMonitor"
 "feature.list" = "הצגת כל התכונות והאם הן פועלות"
 "feature.enable" = "הפעלת תכונה ושמירתה בתצורה שלה"
@@ -374,23 +354,6 @@ schedule_failed = "&cלא ניתן לתזמן את שינוי המרחק בתה�
 set = "&aמרחק &b{type}&a של &f{scope} {target}&a הוגדר ל־&f{distance}&a.&r"
 unavailable = "&cשרת זה אינו תומך בהגדרת מרחק &f{scope} {type}&c.&r"
 
-[command.runtime.network]
-join = "&bרשת&r בכל שרת backend יש להגדיר ב־web.toml: networkProxyUrl = \"{url}\" ו-networkSecret = \"{value}\""
-join_console_only = "&7יש להריץ את &f/laymonitor network join&7 בקונסולת הפרוקסי כדי לראות את מפתח הרשת.&r"
-link = "&bרשת&r פרוקסי {url} | {state}"
-link_connecting = "מתחבר"
-link_refused = "נדחה: {reason}"
-link_registered = "רשום בשם {name}"
-link_unreachable = "לא נגיש: {reason}"
-no_secret = "&cלפרוקסי עדיין אין networkSecret; יש להפעיל מחדש את הפרוקסי או להגדיר מפתח ב־web.toml.&r"
-no_servers = "&7ברשימת השרתים של הפרוקסי אין שרתים.&r"
-not_joined = "&7השרת הזה אינו חלק מרשת. כדי להצטרף לפרוקסי יש להגדיר את &fnetworkProxyUrl&7 ואת &fnetworkSecret&7 ב־web.toml.&r"
-proxy = "&bרשת&r {server} | {players} שחקנים | {count}/{total} שרתים מחוברים | {registered} עם LayMonitor"
-proxy_only = "&7רק פרוקסי Velocity או BungeeCord מציג רשת.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} שחקנים | פינג {duration} | {detail}"
-server_no_laymonitor = "&7ללא LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, זיכרון {used}"
-
 [command.runtime.mod_api]
 header = "&bחבילות API למודים ({count})&r"
 not_ready = "&cחבילות ה-API למודים עדיין אינן מוכנות.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bבדיקת LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} wa
 summary_pass = "&bבדיקת LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia עם תהליכונים לפי אזור)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "העתקת טביעת האצבע"
-invalid_expires = "&cexpires= מקבל מספר עם d, h או m, מ־1m עד 365d, למשל 7d.&r"
-invalid_label = "&cתווית מכילה עד 64 תווים.&r"
-invalid_role = "&cתפקיד לא חוקי: &f{role}&c. הערכים הצפויים: viewer, operator או admin.&r"
-invalid_scope = "&cהרשאה לא מוכרת &f{scope}&c. ההרשאות הן {scopes}.&r"
-link_copy = "&b&n[העתקה]&r"
-link_copy_hover = "העתקת הקישור"
-link_details = "&7הרשאות {scopes}; מסתיים אחרי {lifetime} ללא שימוש; אסימון {id}&r"
-link_open = "&b&n[פתיחת LayMonitor Web]&r"
-link_open_hover = "פתיחה בדפדפן"
-link_ready = "&aהקישור מוכן. יש לפתוח אותו תוך 10 דקות&r"
-link_ready_console = "&aהקישור מוכן. יש לפתוח אותו תוך 10 דקות:&r {link}"
-link_revoke = "&c&n[ביטול]&r"
-link_revoke_hover = "ביטול הקישור הזה, או סיום הצימוד שנוצר בו"
-mutation_notice = "&eשינוי אינטרנט מאת &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "אף פעם"
-no_tokens = "&bאין אסימונים פעילים.&r"
-off = "כבוי"
-pair_refused = "&e{label} לא הצליח להצטמד: &f{reason}&r"
-pair_unavailable = "&cצימוד האינטרנט אינו זמין: &f{reason}&r"
-refused_expired = "תוקף הקישור פג; יש ליצור חדש"
-refused_origin = "המקור {origin} אינו ב־allowedOrigins בקובץ web.toml"
-relay_connecting = "{url} מתחבר"
-relay_registered = "{url} רשום"
-relay_waiting = "ממתין לצימוד הראשון"
-revoked = "&bהאסימון בוטל:&r {id}"
-role_and_scopes = "&cיש להשתמש ב־role= או ב־scopes=, לא בשניהם.&r"
-scopes_need_read = "&cscopes= חייב לכלול read.&r"
-state_ready = "מוכן"
-status = "&bLayMonitor Web&r {state} | מאזין {listener} | ממסר {relay} | {tokens} אסימונים, {links} קישורים פתוחים | {sockets} שקעים"
-status_fingerprint = "&7טביעת אצבע&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | פג {expires} | שימוש אחרון {used} | {client} | {sockets} שקעים&r"
-token_header = "&bאסימונים פעילים ({count}):&r"
-token_not_found = "&cהאסימון לא נמצא: &f{id}&r"
-update_failed = "&cעדכון מאגר האסימונים נכשל: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7אין תמונות מצב שמורות.&r"
@@ -669,112 +595,6 @@ impact = "ערכים גבוהים מרעננים מהר יותר קירות מפ
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "הגדר ל-false כדי למנוע את הפעלת הכוונון הזה תוך שמירה על קובץ התצורה שלו."
 summary = "מפעיל או משבית את הכוונון הזה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "תצורת ממשק הניהול HTTP/WebSocket המובנה של LayMonitor. השינויים חלים אוטומטית בשמירת web.toml."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "יש להגדיר את כתובת ה-HTTPS של שרת מתווך הפוך אם המאזין נגיש מחוץ ל-localhost. המאזין המובנה של LayMonitor ממשיך לתמוך ב-HTTP בלבד. השינויים חלים אוטומטית בשמירת web.toml."
-summary = "כתובת הבסיס הציבורית הנמסרת ללקוחות API המתחברים ישירות."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "כל רשומה היא מקור: סכימה, מארח ופורט, בלי נתיב; http פשוט רק בלולאה מקומית. דף ממקור אחר נדחה עם origin_not_allowed. בקשות בלי Origin, כמו של הממסר, אינן מושפעות."
-summary = "מקורות דפדפן שמורשים להשתמש במאזין הישיר."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "יש לשנות אותה ל־LayMonitor Web שמתארח אצלך ולהוסיף את המקור שלו ל־allowedOrigins."
-summary = "כתובת LayMonitor Web שקישורי הצימוד פותחים."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "כתובת ברירת המחדל :: מקבלת תעבורת IPv6 ו־IPv4 ממופה מרשת מקומית, ממכולות ומניתוב פורטים. השתמשו בכתובת לולאה חוזרת רק מאחורי שרת מתווך הפוך או ממסר באותו מחשב."
-summary = "כתובת ה־IP שאליה מאזין האינטרנט נקשר."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor פותח כברירת מחדל API הדורש אימות. הערך false מונע פתיחת מאזין HTTP או WebSocket."
-summary = "הפעלת מאזין האינטרנט המובנה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "כאשר networkSecret מוגדר, השרת הזה נרשם אצל הפרוקסי כל 15 שניות, כך ש־LayMonitor Web של הפרוקסי מציג את לוח הבקרה המלא שלו. הפרוקסי צריך להגיע למאזין האינטרנט של השרת הזה. ערך ריק משאיר את השרת מחוץ לרשת."
-summary = "בשרת backend: כתובת LayMonitor Web של פרוקסי ה־Velocity או ה־BungeeCord שלך, למשל http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "בהפעלה הראשונה, LayMonitor בפרוקסי כותב כאן מפתח חדש; יש להעתיק אותו אל networkSecret בכל שרת backend. הרישומים מוצפנים ונחתמים בו. שינוי המפתח בפרוקסי ובכל שרתי ה־backend חוסם עותקים ישנים שלו."
-summary = "מפתח הרשת המשותף לפרוקסי ולשרתי ה־backend שלו."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "כשהערך ריק, הפרוקסי מזהה את השרת לפי פורט המשחק שלו. זה מספיק, אלא אם לשני שרתי backend במארחים שונים יש אותו פורט."
-summary = "בשרת backend: שמו ברשימת השרתים של הפרוקסי."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "אם היציאה תפוסה, LayMonitor מנסה את 99 היציאות הבאות לפי הסדר ומשתמש ביציאה שנקשרה בפועל לחיבור המקומי של הממסר ולכתובות הישירות שנוצרות כאשר advertisedUrl ריק. שמירת web.toml מפעילה מחדש את המאזין אוטומטית."
-summary = "יציאת ה־TCP המועדפת לשרת האינטרנט."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor מתחבר ל־relayUrl ב־/laymonitor web pair הראשון, ובכל הפעלה כל עוד קיים צימוד. קישורי הצימוד כוללים אז גם את כתובת הממסר."
-summary = "מפעיל את לקוח הממסר היוצא כדי שדפדפנים יגיעו לשרת בלי פורט פתוח."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "נקרא רק כשהערך של relayEnabled הוא true. השאר ריק כשהממסר מושבת."
-summary = "כתובת ה-WSS הבסיסית של מתווך הממסר, לדוגמה wss://relay.arcane.art; הנתיב /agent נוסף אוטומטית."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "כשהערך true, בקשות GET ללא אימות נדחות עם 401. הגדר ל-false רק בסביבות רשת מהימנות לחלוטין."
-summary = "דורש אסימון אימות תקף עבור נקודות קצה HTTP לקריאה בלבד."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "ריק משתמש בשורה הראשונה של ה־MOTD, או בשם תיקיית השרת כשה־MOTD הוא ברירת המחדל של vanilla."
-summary = "השם ש־LayMonitor Web מציג לשרת הזה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "כל שימוש מתחיל את הזמן מחדש. /laymonitor web pair expires= גובר עליו עבור קישור אחד. מ־1 עד 365."
-summary = "מספר הימים שצימוד נמשך ללא שימוש."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "1 עד 1000. תמונת מצב מעבר למגבלה מוחקת את הישנות ביותר."
-summary = "תמונות מצב של פרופיל ומפת חום שנשמרות בתיקייה snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "1 עד 3600. הפרופיילר לעולם לא פועל יותר משעה."
-summary = "שניות שאחריהן פרופיילר פעיל נעצר מעצמו כשהפעלה לא קובעת מגבלה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "1 עד 1000. ערכים נמוכים תופסים קריאות קצרות יותר אך מעמיסים יותר על תהליכון השרת."
-summary = "אלפיות שנייה בין דגימות הפרופיילר כשהפעלה לא קובעת ערך."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "שחקנים ללא המוד רואים את מוניטור סרגל הפעולות הרגיל, בלי קשר לערך זה."
-summary = "מוד הלקוח של LayMonitor: ה-HUD והפאנלים שלו במשחק עבור שחקנים שמותקן אצלם."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "שחקנים שמותקן אצלם מוד הלקוח של LayMonitor."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "הערך false לא מקבל אף לקוח, וכל השחקנים שומרים על מוניטור סרגל הפעולות."
-summary = "מאפשר לשחקנים עם מוד הלקוח של LayMonitor להתחבר לשרת זה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "הערך false משאיר לקוחות בלי HUD; מוניטור סרגל הפעולות שלהם נשאר פעיל."
-summary = "שולח ערכי מוניטור ל-HUD של הלקוח."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096 עד 4194304. מעבר לכך תצוגות מפה פתוחות מתעדכנות בתדירות נמוכה יותר."
-summary = "בייטים של תצוגת מפה לשנייה ששחקן אחד יכול לקבל."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256 עד 1048576. מעבר לכך העדכונים לשחקן מואטים עד שהם נכנסים שוב במגבלה."
-summary = "בייטים של HUD לשנייה ששחקן אחד יכול לקבל, בממוצע על פני 10 שניות."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50 עד 10000. לקוח שמבקש עדכונים מהירים יותר מקבל ערך זה."
-summary = "הזמן הקצר ביותר בין שני עדכוני HUD לשחקן אחד, באלפיות שנייה."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "הערך false משאיר את הפאנלים לקריאה בלבד לכולם, כולל מפעילים ומנהלים."
-summary = "מאפשר לפאנלים של הלקוח לשנות דברים: מתגים, פעולות, הפרופיילר ותמונות מצב."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "הערך false סוגר את הפאנלים. שחקנים צריכים laymonitor.use; laymonitor.client.operator ו-laymonitor.client.admin פותחים יותר."
-summary = "מאפשר ללקוח לפתוח את הפאנלים של LayMonitor, שקוראים מאותו API כמו LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "תצורה של פעולת איסוף האשפה. מבקשת איסוף אשפה ב-JVM ומדווחת על הערימה שפונתה מיד."
