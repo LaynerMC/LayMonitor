@@ -23,7 +23,6 @@
 #
 # === 变量 ===
 # 请勿更改变量名，仅使用各消息中原有的变量。
-#   {access}  LayMonitor Web 配对的角色或权限
 #   {action}  操作名称或颜色调整方向
 #   {actionbar}  LayMonitor 客户端玩家是否仍显示动作栏监视器：开或关
 #   {actions}  队列中的操作数或已排除的操作名称列表
@@ -44,7 +43,6 @@
 #   {before}  更改前的配置值、语言消息或堆使用量
 #   {checked}  已检查的采样器数量
 #   {chunks}  受操作影响的区块数量
-#   {client}  建立 LayMonitor Web 配对的浏览器名称
 #   {command}  命令路径
 #   {count}  条目、模块、更改或测试发现的数量
 #   {current}  当前页码
@@ -60,7 +58,6 @@
 #   {entities}  受操作影响的实体数量
 #   {entry}  集成时间线条目
 #   {exceptions}  一轮负载测试中记录的 LayMonitor 异常
-#   {expires}  LayMonitor Web 配对在未使用时结束的时间
 #   {fail}  未通过的检查数量
 #   {file}  配置、语言或插件 API 文件名
 #   {fingerprint}  服务器或网页令牌指纹
@@ -89,12 +86,8 @@
 #   {kept}  语言更新中保留的本地修改数
 #   {key}  命令参数键、配置键或语言消息 ID
 #   {label}  基准测试、指标、设置、命令或网页令牌标签
-#   {lifetime}  LayMonitor Web 配对在未使用时持续的时长
 #   {line}  正在编辑的多行消息中的行号
 #   {lines}  已扫描的服务器日志行数
-#   {link}  LayMonitor Web 配对链接
-#   {links}  尚未打开的 LayMonitor Web 配对链接数量
-#   {listener}  LayMonitor Web 监听器绑定的地址
 #   {loaded}  预热期间新加载的区块数量
 #   {locale}  正在显示、选择或编辑的语言代码
 #   {matched}  自动保存状态与测试基线一致的世界
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  服务器日志中发现的 LayMonitor 错误行数
 #   {reason}  失败、拒绝或不可用状态的原因
 #   {registered}  已注册的模块数量
-#   {relay}  LayMonitor Web 中继状态
 #   {remaining}  距下次语言检查的剩余时间
 #   {removed_first}  首次停用是否将功能从活跃注册表移除
 #   {removed_second}  再次停用是否将功能从活跃注册表移除
@@ -149,7 +141,6 @@
 #   {sampler}  采样器名称或标识符
 #   {samplers}  集成采样器或发生故障的采样器列表
 #   {scope}  地图范围或距离设置的作用范围
-#   {scopes}  LayMonitor Web 配对的权限
 #   {score}  基准测试得分
 #   {seconds}  倒计时或负载测试时长，单位为秒
 #   {section}  配置或语言编辑器分区
@@ -158,7 +149,6 @@
 #   {since_run}  本次测试开始以来报告的错误
 #   {size}  地图墙的最大或当前使用尺寸
 #   {skip}  已跳过的检查数量
-#   {sockets}  打开的 LayMonitor Web 套接字数量
 #   {spawn_y}  重力测试方块的生成高度
 #   {state}  操作或插件 API 包的状态
 #   {status}  集成状态或配置状态标签
@@ -173,7 +163,6 @@
 #   {tier}  事件响应手册的严重性级别
 #   {timing}  每分钟能力回调耗时，单位为毫秒
 #   {to}  当前页面的最后一个条目编号
-#   {tokens}  已配对的 LayMonitor Web 浏览器数量
 #   {total}  消息中的条目、模块、世界、检查或内存总量
 #   {type}  命令参数、配置值、地图或距离类型
 #   {unavailable}  不可用的 NMS 桥接句柄数量
@@ -243,16 +232,7 @@ test = "运行 LayMonitor 验证和负载测试"
 "test.load" = "运行两轮合成负载测试"
 "test.run" = "运行 LayMonitor 验证套件"
 distance = "设置服务器、世界或玩家的视野、模拟或发送距离"
-web = "管理 LayMonitor WebUI 访问令牌"
-"web.pair" = "创建一次性 LayMonitor Web 配对链接"
-"web.revoke" = "撤销令牌，或取消尚未打开的链接"
-"web.status" = "显示监听器、中继和指纹"
-"web.tokens" = "列出已配对的浏览器"
 language = "选择个人语言或服务器语言"
-network = "显示代理网络以及此服务器在其中的位置"
-"network.join" = "显示后端要在 web.toml 中填写什么才能加入此代理"
-"network.list" = "列出代理后面的所有服务器"
-"network.status" = "显示网络概览或此服务器与其代理的连接"
 feature = "列出、启用和禁用 LayMonitor 功能"
 "feature.list" = "列出所有功能及其是否正在运行"
 "feature.enable" = "启用一个功能并保存到其配置"
@@ -374,23 +354,6 @@ schedule_failed = "&c无法将距离更改安排到所需的服务器线程执�
 set = "&a已将 &f{scope} {target}&a 的 &b{type}&a 距离设为 &f{distance}&a。&r"
 unavailable = "&c此服务器不支持设置 &f{scope} {type}&c 距离。&r"
 
-[command.runtime.network]
-join = "&b网络&r 在每个后端的 web.toml 中设置：networkProxyUrl = \"{url}\" 和 networkSecret = \"{value}\""
-join_console_only = "&7在代理控制台运行 &f/laymonitor network join&7 即可查看网络密钥。&r"
-link = "&b网络&r 代理 {url} | {state}"
-link_connecting = "连接中"
-link_refused = "已拒绝：{reason}"
-link_registered = "已注册为 {name}"
-link_unreachable = "无法访问：{reason}"
-no_secret = "&c代理还没有 networkSecret；请重启代理，或在 web.toml 中设置一个。&r"
-no_servers = "&7代理未列出任何服务器。&r"
-not_joined = "&7此服务器不在任何网络中。在 web.toml 中设置 &fnetworkProxyUrl&7 和 &fnetworkSecret&7 即可加入代理。&r"
-proxy = "&b网络&r {server} | {players} 名玩家 | 在线服务器 {count}/{total} | 装有 LayMonitor 的 {registered}"
-proxy_only = "&7只有 Velocity 或 BungeeCord 代理才会列出网络。&r"
-server = "&f{name}&7 {address}&r | {status} | {players} 名玩家 | 延迟 {duration} | {detail}"
-server_no_laymonitor = "&7无 LayMonitor&r"
-server_laymonitor = "TPS {average}，MSPT {tick}，内存 {used}"
-
 [command.runtime.mod_api]
 header = "&b模组 API 包 ({count})&r"
 not_ready = "&c模组 API 包尚未就绪。&r"
@@ -423,43 +386,6 @@ summary_fail = "&bLayMonitor 测试 :&r &cFAIL&r &7pass={pass} fail={fail} warn=
 summary_pass = "&bLayMonitor 测试:&r &aPASS&r &7通过={pass} 失败={fail} 警告={warn} 跳过={skip}&r"
 threading_folia = "(Folia 区域线程)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "复制指纹"
-invalid_expires = "&cexpires= 接受带 d、h 或 m 的数字，范围 1m 到 365d，例如 7d。&r"
-invalid_label = "&c标签最多 64 个字符。&r"
-invalid_role = "&c角色无效：&f{role}&c。应为 viewer、operator 或 admin。&r"
-invalid_scope = "&c未知权限 &f{scope}&c。可用权限：{scopes}。&r"
-link_copy = "&b&n[复制]&r"
-link_copy_hover = "复制链接"
-link_details = "&7权限 {scopes}；未使用 {lifetime} 后结束；令牌 {id}&r"
-link_open = "&b&n[打开 LayMonitor Web]&r"
-link_open_hover = "在浏览器中打开"
-link_ready = "&a链接已就绪。请在 10 分钟内打开&r"
-link_ready_console = "&a链接已就绪。请在 10 分钟内打开：&r {link}"
-link_revoke = "&c&n[撤销]&r"
-link_revoke_hover = "取消此链接，或结束它建立的配对"
-mutation_notice = "&e网页更改者 &f{actor}&e：&b{target}&e — &f{detail}&e。&r"
-never = "从未"
-no_tokens = "&b没有活动令牌。&r"
-off = "关闭"
-pair_refused = "&e{label} 无法配对：&f{reason}&r"
-pair_unavailable = "&c网页配对不可用：&f{reason}&r"
-refused_expired = "链接已过期；请创建新链接"
-refused_origin = "来源 {origin} 不在 web.toml 的 allowedOrigins 中"
-relay_connecting = "{url} 连接中"
-relay_registered = "{url} 已注册"
-relay_waiting = "等待第一次配对"
-revoked = "&b已撤销的令牌 :&r {id}"
-role_and_scopes = "&c请使用 role= 或 scopes=，不要同时使用。&r"
-scopes_need_read = "&cscopes= 必须包含 read。&r"
-state_ready = "就绪"
-status = "&bLayMonitor Web&r {state} | 监听器 {listener} | 中继 {relay} | {tokens} 个令牌，{links} 个未打开链接 | {sockets} 个套接字"
-status_fingerprint = "&7指纹&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | 到期 {expires} | 上次使用 {used} | {client} | {sockets} 个套接字&r"
-token_header = "&b活动令牌 ({count})：&r"
-token_not_found = "&c找不到令牌：&f{id}&r"
-update_failed = "&c更新令牌存储失败 : &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7没有已保存的快照。&r"
@@ -669,112 +595,6 @@ impact = "较大值可更快刷新超大地图墙；较小值可限制调度器�
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "设为 false 可阻止此调优项激活，同时保留其配置文件。"
 summary = "启用或禁用此调优项。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "LayMonitor 内置 HTTP/WebSocket 管理 API 的配置。保存 web.toml 后会自动应用更改。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "如果监听器可从 localhost 以外访问，请将此项设为反向代理的 HTTPS URL。LayMonitor 内置监听器仍仅支持 HTTP。保存 web.toml 后会自动应用更改。"
-summary = "向直接连接的 API 客户端公布的公共基础 URL。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "每一项都是一个来源：协议、主机和端口，不含路径；普通 http 仅限回环地址。来自其他来源的页面会以 origin_not_allowed 被拒绝。没有 Origin 的请求（例如中继发出的）不受影响。"
-summary = "允许使用直连监听器的浏览器来源。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "改为你自己托管的 LayMonitor Web，并把它的来源加入 allowedOrigins。"
-summary = "配对链接打开的 LayMonitor Web 地址。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "默认通配地址 :: 接受通过局域网、容器及端口转发访问的 IPv6 和 IPv4 映射流量。仅在同一主机上的反向代理或中继后使用回环地址。"
-summary = "网页监听器绑定的 IP 地址。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor 默认开放需要身份验证的 API。设为 false 则不绑定 HTTP 或 WebSocket 监听器。"
-summary = "启用内置网页监听器。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "设置 networkSecret 后，此服务器每 15 秒向代理注册一次，使代理的 LayMonitor Web 显示其完整仪表板。代理必须能访问此服务器的 Web 监听器。留空则此服务器不加入网络。"
-summary = "在后端服务器上：你的 Velocity 或 BungeeCord 代理的 LayMonitor Web 地址，例如 http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "代理上的 LayMonitor 在首次启动时会在此写入新密钥；请把它复制到每个后端的 networkSecret。注册信息使用它加密并签名。在代理和每个后端上更改它，即可挡住旧副本。"
-summary = "代理及其后端共用的网络密钥。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "留空则按游戏端口匹配此服务器，除非不同主机上的两个后端使用相同端口，否则这已足够。"
-summary = "在后端服务器上：它在代理服务器列表中的名称。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "如果此端口被占用，LayMonitor 会按顺序尝试接下来的 99 个端口。当 advertisedUrl 为空时，中继回环连接和生成的直连 URL 会使用实际绑定的端口。保存 web.toml 会自动重启监听器。"
-summary = "网页服务器优先使用的 TCP 端口。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor 会在第一次 /laymonitor web pair 时连接 relayUrl，并在存在配对期间每次启动时连接。配对链接随后也会带上中继地址。"
-summary = "启用出站中继客户端，让浏览器无需开放端口即可访问此服务器。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "仅在 relayEnabled 为 true 时读取。禁用中继时请留空。"
-summary = "中继代理的 WSS 基础 URL，例如 wss://relay.arcane.art; /agent 路径会自动附加。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "为 true 时，未经认证的 GET 请求会被以 401 拒绝。仅在完全可信的网络环境中设为 false。"
-summary = "只读 HTTP 端点需要有效的认证令牌。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "留空时使用 MOTD 的第一行；如果 MOTD 是原版默认值，则使用服务器文件夹名称。"
-summary = "LayMonitor Web 为此服务器显示的名称。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "每次使用都会重新计时。/laymonitor web pair expires= 可为单个链接覆盖此值。范围 1 到 365。"
-summary = "配对在未使用时持续的天数。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "1 到 1000。超过上限时保存快照会删除最旧的快照。"
-summary = "在 snapshots 文件夹中保留的分析和热力图快照数量。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "1 到 3600。分析器运行时间绝不超过一小时。"
-summary = "启动时未指定上限时，运行中的分析器自动停止前的秒数。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "1 到 1000。值越小越能捕捉短调用，但服务器线程开销越大。"
-summary = "启动时未指定时使用的分析器采样间隔毫秒数。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "无论此项如何设置，没有该模组的玩家都会看到常规的动作栏监视器。"
-summary = "LayMonitor 客户端模组：为安装了它的玩家提供 HUD 和游戏内面板。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "安装了 LayMonitor 客户端模组的玩家。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "设为 false 则不接受任何客户端，所有玩家保留动作栏监视器。"
-summary = "允许安装了 LayMonitor 客户端模组的玩家连接到此服务器。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "设为 false 则客户端没有 HUD；其动作栏监视器保持开启。"
-summary = "将监视器数值发送到客户端 HUD。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096 到 4194304。超出后，打开的地图视图更新频率会降低。"
-summary = "单个玩家每秒可接收的地图视图字节数。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256 到 1048576。超出后该玩家的更新会变慢，直到重新符合限制。"
-summary = "单个玩家每秒可接收的 HUD 字节数，按 10 秒平均。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50 到 10000。请求更快更新的客户端会得到此值。"
-summary = "向单个玩家发送两次 HUD 更新之间的最短时间，单位为毫秒。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "设为 false 则面板对所有人只读，包括管理员和操作员。"
-summary = "允许客户端面板进行更改：开关、操作、分析器和快照。"
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "设为 false 则关闭面板。玩家需要 laymonitor.use；laymonitor.client.operator 和 laymonitor.client.admin 可解锁更多功能。"
-summary = "允许客户端打开 LayMonitor 面板，面板读取与 LayMonitor Web 相同的 API。"
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "垃圾回收操作的配置。请求 JVM 垃圾回收并报告立即回收的堆内存。"
