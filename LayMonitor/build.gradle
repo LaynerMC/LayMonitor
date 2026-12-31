@@ -379,6 +379,7 @@ if (!JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_25)) {
 
 
 
+evaluationDependsOn(':core')
 pluginPackaging {
     loggingPolicy {
         sourceDirectories = [file('src/main/java'), file('core/src/main/java')]
