@@ -46,7 +46,7 @@ jobs:
               path = Path(name)
               if not (name.startswith("LayMonitor/") or name.startswith(".github/ISSUE_TEMPLATE/") or name == "README.md"):
                   continue
-              if path.suffix.lower() not in extensions and path.name not in {"plugin.yml", ".gitignore"}:
+              if path.suffix.lower() not in extensions and path.name not in {"plugin.yml", ".gitignore"} and name != "LayMonitor/src/main/resources/META-INF/services/art.arcane.laymonitor.platform.LayMonitorPlatform":
                   continue
               try:
                   original = path.read_text(encoding="utf-8")
@@ -66,6 +66,7 @@ jobs:
               updated = updated.replace("reactqa", "laymonitorqa").replace("ReactQA", "LayMonitorQA").replace("REACTQA", "LAYMONITORQA")
               updated = updated.replace("REACT_", "LAYMONITOR_")
               updated = updated.replace("MAP_SCOPE_TAG_REACT", "MAP_SCOPE_TAG_LAYMONITOR")
+              updated = updated.replace("art.arcane.react.platform.bukkit.BukkitReactPlatform", "art.arcane.laymonitor.platform.bukkit.BukkitLayMonitorPlatform")
               if updated != original:
                   path.write_text(updated, encoding="utf-8")
                   changed.append(name)
