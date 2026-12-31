@@ -1,14 +1,23 @@
 # LayMonitor
 
-LayMonitor is a Minecraft server monitoring plugin maintained by LaynerMC.
+Paper monitoring plugin for Minecraft 26.3, maintained by LaynerMC.
 
-The codebase is derived from the GPL-licensed React project by Arcane Arts (Volmit Software). Original copyright notices and the GPL license are retained as required.
+## Platform
+
+- Paper-compatible servers running Minecraft 26.3.
+- Java 25 runtime.
+- Standalone plugin; no browser dashboard, embedded HTTP server, Firebase integration, or companion client application.
 
 ## Build
 
-Requires Java 25. Run the Gradle wrapper from the `LayMonitor` directory:
+Use Java 25 and run:
 
 ```bash
-cd LayMonitor
 ./gradlew clean build --no-daemon
 ```
+
+The distributable plugin JAR is generated under `build/libs/`.
+
+## License
+
+See [LICENSE.md](LICENSE.md). Upstream copyright and license notices in retained source files are preserved.

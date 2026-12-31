@@ -471,5 +471,3 @@ tasks.register('buildSwiftSwamp', Copy) {
     rename { String ignored -> 'LayMonitor.jar' }
 }
 
-apply from: 'gradle/mod-lanes.gradle'
-apply from: 'gradle/multiplexor.gradle'
