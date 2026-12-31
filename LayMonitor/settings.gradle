@@ -4,7 +4,7 @@ plugins {
 
 rootProject.name = 'LayMonitor'
 
-include('core', 'proxy', 'client')
+include('core', 'client')
 
 boolean hasVolmLibSettings(File directory) {
     new File(directory, 'settings.gradle.kts').exists() || new File(directory, 'settings.gradle').exists()
