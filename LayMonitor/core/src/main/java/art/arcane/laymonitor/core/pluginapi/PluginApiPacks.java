@@ -1,7 +1,6 @@
 package art.arcane.laymonitor.core.pluginapi;
 
 import art.arcane.laymonitor.api.sampler.SamplerHosts;
-import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.core.pluginapi.PluginApiPackRuntime.PackStatus;
 import art.arcane.laymonitor.platform.PlatformLog;
@@ -241,7 +240,6 @@ public final class PluginApiPacks {
       removed.retire(sampleController());
       return true;
     });
-    WebRevisions.bump(WebRevisions.Kind.PACKS);
     return true;
   }
 
@@ -378,8 +376,7 @@ public final class PluginApiPacks {
       changed = changed || previousRuntimes != packs.size() || !previousErrors.equals(validationErrors);
     }
     if (changed) {
-      WebRevisions.bump(WebRevisions.Kind.PACKS);
-    }
+      }
   }
 
   PreparedCatalog scan() throws IOException {
