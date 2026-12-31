@@ -813,62 +813,62 @@ summary = "Wereldnaamfilter voor trim entities by age priority-bewerkingen."
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Configuratie voor de actie Unknown. Uitgeschakelde placeholder die als bewaker dient wanneer het bepalen van een actie mislukt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Configuratie voor de functie Activation Range Governor. Verlaagt tijdelijk de activeringsbereiken van entiteiten per wereld terwijl de server onder aanhoudende druk staat, zodat de server zelf verre entiteiten deactiveert in plaats van ze te laten tikken. In tegenstelling tot dynamic-activation-range (dat entiteiten één voor één meet en pauzeert) worden deze bereiken elke tick door de server gelezen en direct op alle entiteiten toegepast. Bereiken en het tikken van dorpelingen worden hersteld zodra de server herstelt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Lagere waarden deactiveren verre dieren eerder tijdens drukvensters."
 summary = "Schaalfactor voor het activeringsbereik van dieren zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Lagere waarden verkleinen de activeringsbereiken eerder; hogere waarden bewaren dit voor zwaardere belasting."
 summary = "Gemiddelde tick-milliseconden die vereist zijn voordat de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Lagere waarden deactiveren verre phantoms en ghasts eerder tijdens drukvensters."
 summary = "Schaalfactor voor het activeringsbereik van vliegende monsters zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Hogere waarden begrenzen hoe agressief bereiken krimpen; lagere waarden laten diepere verlagingen toe."
 summary = "Minimum activeringsbereik in blokken na schalen."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Lagere waarden deactiveren ver verwijderde items, projectielen en omgevingsentiteiten eerder."
 summary = "Schaalfactor voor het activeringsbereik van overige entiteiten zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Lagere waarden deactiveren verre monsters eerder; mobs bevriezen zichtbaar totdat je ze nadert."
 summary = "Schaalfactor voor het activeringsbereik van monsters zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Lagere waarden besparen de AI-kosten van raiders, maar kunnen actieve raids vertragen; standaard conservatief gehouden."
 summary = "Schaalfactor voor het activeringsbereik van raiders zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Lagere waarden houden de verlaging langer vast voor stabiliteit; hogere waarden herstellen de volledige bereiken eerder."
 summary = "Gemiddelde tick-milliseconden waaronder de server moet blijven voordat de governor loslaat."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Schakel in om het ticken van herbevoorrading en hersenen van inactieve dorpelingen te stoppen tijdens drukvensters; schakel uit om alleen de bereiken te schalen."
 summary = "Schort ook het ticken van inactieve dorpelingen op zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Hogere waarden negeren korte pieken; lagere waarden grijpen sneller in."
 summary = "Duur van aanhoudende druk die vereist is voordat wordt ingegrepen (milliseconden)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Hogere waarden voorkomen heen-en-weer schakelen tussen toestanden; lagere waarden herstellen bereiken eerder."
 summary = "Duur van aanhoudend herstel die vereist is voordat wordt losgelaten (milliseconden)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Lagere waarden reageren sneller maar verbruiken meer CPU; hogere waarden verminderen de overhead maar reageren later."
 summary = "Hoofdevaluatie-interval voor activation range governor in milliseconden."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Lagere waarden besparen de hersen- en POI-kosten van dorpelingen, de duurste entiteitsklasse; verre dorpelingen staan stil totdat je ze nadert."
 summary = "Schaalfactor voor het activeringsbereik van dorpelingen zolang de governor ingrijpt."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Lagere waarden deactiveren verre watermobs eerder tijdens drukvensters."
 summary = "Schaalfactor voor het activeringsbereik van watermobs zolang de governor ingrijpt."
 

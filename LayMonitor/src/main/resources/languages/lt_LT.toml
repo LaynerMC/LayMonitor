@@ -813,62 +813,62 @@ summary = "Pasaulio pavadinimo filtras objektų šalinimo pagal amžiaus priorit
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Nežinomo veiksmo konfigūracija. Išjungta rezervinė vieta, naudojama kaip apsauga, kai veiksmo nustatymas nepavyksta."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Aktyvavimo atstumo valdiklio funkcijos konfigūracija. Laikinai sumažina kiekvieno pasaulio objektų aktyvavimo atstumus, kol serveris patiria ilgalaikę apkrovą, todėl pats serveris išjungia tolimus objektus, užuot jų apdorojęs kiekviename cikle. Skirtingai nuo dynamic-activation-range (kuris objektus matuoja ir pristabdo po vieną), šie atstumai skaitomi serverio kiekvieną žaidimo ciklą ir iš karto taikomi visiems objektams. Atstumai ir kaimiečių apdorojimas atkuriami serveriui atsigavus."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Mažesnės reikšmės anksčiau išjungia tolimus gyvūnus apkrovos laikotarpiais."
 summary = "Mastelio koeficientas, taikomas gyvūnų aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Mažesnės reikšmės anksčiau sumažina aktyvavimo atstumus; didesnės reikšmės palieka tai didesnei apkrovai."
 summary = "Vidutinė žaidimo ciklo trukmė milisekundėmis, reikalinga prieš įsijungiant valdikliui."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Mažesnės reikšmės anksčiau išjungia tolimus fantomus ir ghastus apkrovos laikotarpiais."
 summary = "Mastelio koeficientas, taikomas skraidančių monstrų aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Didesnės reikšmės riboja, kaip agresyviai intervalai traukiasi; mažesnės reikšmės leidžia gilesnį sumažinimą."
 summary = "Mažiausias aktyvavimo atstumas blokais po mastelio keitimo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Mažesnės reikšmės anksčiau išjungia tolimus daiktus, sviedinius ir aplinkos objektus."
 summary = "Mastelio koeficientas, taikomas įvairių objektų aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Mažesnės reikšmės anksčiau išjungia tolimus monstrus; mobai matomai sustingsta, kol prie jų prisiartinama."
 summary = "Mastelio koeficientas, taikomas monstrų aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Mažesnės reikšmės sumažina plėšikų DI sąnaudas, bet gali sulėtinti aktyvius antpuolius; pagal numatytuosius nustatymus laikoma atsargiai."
 summary = "Mastelio koeficientas, taikomas plėšikų aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Mažesnės reikšmės išlaiko sumažinimą ilgiau stabilumui; didesnės reikšmės greičiau atkuria pilnus intervalus."
 summary = "Vidutinė žaidimo ciklo trukmė milisekundėmis, žemiau kurios serveris turi išlikti, kad valdiklis atsileistų."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Įjunkite, kad apkrovos laikotarpiais būtų sustabdytas neaktyvių kaimiečių atsargų papildymo ir smegenų apdorojimas; išjunkite, kad būtų keičiami tik atstumai."
 summary = "Taip pat sustabdo neaktyvių kaimiečių apdorojimą, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Didesnės reikšmės ignoruoja trumpus šuolius; mažesnės reikšmės įsijungia greičiau."
 summary = "Ilgalaikės apkrovos trukmė, reikalinga prieš įsijungiant (milisekundėmis)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Didesnės reikšmės apsaugo nuo svyravimo tarp būsenų; mažesnės reikšmės intervalus atkuria greičiau."
 summary = "Ilgalaikio atsigavimo trukmė, reikalinga prieš atleidžiant (milisekundėmis)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Mažesnės reikšmės reaguoja greičiau, bet naudoja daugiau CPU; didesnės reikšmės sumažina apkrovą, bet reaguoja vėliau."
 summary = "Pagrindinis aktyvavimo atstumo valdiklio vertinimo intervalas milisekundėmis."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Mažesnės reikšmės sumažina kaimiečių smegenų ir POI sąnaudas, brangiausią objektų klasę; tolimi kaimiečiai nieko neveikia, kol prie jų prisiartinama."
 summary = "Mastelio koeficientas, taikomas kaimiečių aktyvavimo atstumui, kai valdiklis įsijungęs."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Mažesnės reikšmės anksčiau išjungia tolimus vandens mobus apkrovos laikotarpiais."
 summary = "Mastelio koeficientas, taikomas vandens mobų aktyvavimo atstumui, kai valdiklis įsijungęs."
 

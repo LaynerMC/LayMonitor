@@ -813,62 +813,62 @@ summary = "מסנן שם עולם לפעולות גיזום ישויות לפי 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "תצורה של הפעולה הלא ידועה. מציין מקום מושבת המשמש כמגן כשפענוח הפעולה נכשל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "תצורה של תכונת מווסת טווח ההפעלה. מקטינה זמנית את טווחי ההפעלה של ישויות לכל עולם בזמן שהשרת נמצא תחת עומס מתמשך, כך שהשרת עצמו משבית ישויות רחוקות במקום להריץ להן טיקים. בניגוד ל-dynamic-activation-range (שדוגם ומשהה ישויות אחת אחת), הטווחים האלה נקראים על ידי השרת בכל טיק וחלים על כל הישויות מיד. הטווחים והטיקים של תושבי הכפר משוחזרים לאחר שהשרת מתאושש."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "ערכים נמוכים יותר משביתים בעלי חיים רחוקים מוקדם יותר בזמן עומס."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של בעלי חיים כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "ערכים נמוכים יותר מכווצים את טווחי ההפעלה מוקדם יותר; ערכים גבוהים יותר שומרים זאת לעומס כבד יותר."
 summary = "ממוצע אלפיות השנייה לטיק הנדרש לפני שהמווסת נכנס לפעולה."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "ערכים נמוכים יותר משביתים פאנטומים וגאסטים רחוקים מוקדם יותר בזמן עומס."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של מפלצות מעופפות כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "ערכים גבוהים יותר מגבילים את מידת הצמצום של הטווחים; ערכים נמוכים מאפשרים צמצום עמוק יותר."
 summary = "טווח הפעלה מזערי בבלוקים לאחר הקטנה."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "ערכים נמוכים יותר משביתים מוקדם יותר פריטים, קליעים וישויות סביבה רחוקים."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של ישויות שונות כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "ערכים נמוכים יותר משביתים מפלצות רחוקות מוקדם יותר; יצורים קופאים באופן גלוי עד שמתקרבים אליהם."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של מפלצות כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "ערכים נמוכים יותר מפחיתים את עלות ה-AI של פולשים אך עלולים להאט פשיטות פעילות; שמרני כברירת מחדל."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של פולשים כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "ערכים נמוכים יותר מחזיקים את ההפחתה זמן רב יותר ליציבות; ערכים גבוהים יותר משחזרים טווחים מלאים מוקדם יותר."
 summary = "ממוצע אלפיות השנייה לטיק שהשרת חייב להישאר מתחתיו לפני שהמווסת משתחרר."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "הפעל כדי להפסיק טיקים של חידוש מלאי ומוח אצל תושבי כפר לא פעילים בזמן עומס; השבת כדי להקטין טווחים בלבד."
 summary = "משהה גם את הטיקים של תושבי כפר לא פעילים כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "ערכים גבוהים יותר מתעלמים מעליות קצרות; ערכים נמוכים מופעלים מהר יותר."
 summary = "משך העומס המתמשך הנדרש לפני ההפעלה (אלפיות שנייה)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "ערכים גבוהים יותר מונעים התנודדות בין מצבים; ערכים נמוכים משחזרים טווחים מוקדם יותר."
 summary = "משך ההתאוששות המתמשכת הנדרש לפני השחרור (אלפיות שנייה)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "ערכים נמוכים יותר מגיבים מהר יותר אך צורכים יותר CPU; ערכים גבוהים יותר מפחיתים את התקורה אך מגיבים מאוחר יותר."
 summary = "מרווח ההערכה הראשי של מווסת טווח ההפעלה באלפיות שנייה."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "ערכים נמוכים יותר מפחיתים את עלות המוח ו-POI של תושבי כפר, סוג הישות היקר ביותר; תושבי כפר רחוקים מושבתים עד שמתקרבים אליהם."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של תושבי כפר כשהמווסת פעיל."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "ערכים נמוכים יותר משביתים יצורי מים רחוקים מוקדם יותר בזמן עומס."
 summary = "מקדם קנה מידה החל על טווח ההפעלה של יצורי מים כשהמווסת פעיל."
 

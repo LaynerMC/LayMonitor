@@ -813,62 +813,62 @@ summary = "Filtro per nome del mondo per le operazioni di «trim entities by age
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Configurazione dell'azione Unknown. Segnaposto disabilitato usato come protezione quando la risoluzione dell'azione fallisce."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Configurazione della funzione Activation Range Governor. Riduce temporaneamente gli intervalli di attivazione delle entità per mondo mentre il server è sotto pressione prolungata, così il server stesso disattiva le entità lontane invece di eseguirne i tick. A differenza di dynamic-activation-range (che campiona e mette in pausa le entità una per una), questi intervalli vengono letti dal server a ogni tick e si applicano subito a tutte le entità. Gli intervalli e i tick degli abitanti vengono ripristinati quando il server si riprende."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Valori più bassi disattivano prima gli animali lontani durante le finestre di pressione."
 summary = "Fattore di scala applicato all'intervallo di attivazione degli animali mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Valori più bassi riducono prima gli intervalli di attivazione; valori più alti lo riservano a un carico maggiore."
 summary = "Millisecondi medi per tick necessari prima che il governor intervenga."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Valori più bassi disattivano prima phantom e ghast lontani durante le finestre di pressione."
 summary = "Fattore di scala applicato all'intervallo di attivazione dei mostri volanti mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Valori più alti limitano quanto gli intervalli possono ridursi; valori più bassi consentono riduzioni più profonde."
 summary = "Intervallo di attivazione minimo in blocchi dopo il ridimensionamento."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Valori più bassi disattivano prima oggetti, proiettili ed entità ambientali lontani."
 summary = "Fattore di scala applicato all'intervallo di attivazione delle entità varie mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Valori più bassi disattivano prima i mostri lontani; i mob si bloccano visibilmente finché non ci si avvicina."
 summary = "Fattore di scala applicato all'intervallo di attivazione dei mostri mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Valori più bassi riducono il costo dell'IA dei predoni ma possono rallentare le incursioni attive; prudente per impostazione predefinita."
 summary = "Fattore di scala applicato all'intervallo di attivazione dei predoni mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "I valori più bassi tengono la riduzione più a lungo per stabilità; i valori superiori ripristinano gli intervalli completi prima."
 summary = "Millisecondi medi per tick sotto cui il server deve restare prima che il governor rilasci."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Attiva per fermare i tick di rifornimento e cervello degli abitanti inattivi durante le finestre di pressione; disattiva per ridimensionare solo gli intervalli."
 summary = "Sospende anche i tick degli abitanti inattivi mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Valori più alti ignorano i picchi brevi; valori più bassi intervengono più rapidamente."
 summary = "Durata della pressione sostenuta richiesta prima di intervenire (millisecondi)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Valori più alti evitano oscillazioni continue tra gli stati; valori più bassi ripristinano prima gli intervalli."
 summary = "Durata del recupero sostenuto richiesta prima del rilascio (millisecondi)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Valori più bassi reagiscono più velocemente ma consumano più CPU; valori più alti riducono il sovraccarico ma reagiscono più tardi."
 summary = "Intervallo di valutazione principale per «activation range governor» in millisecondi."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Valori più bassi riducono il costo di cervello e POI degli abitanti, la classe di entità più costosa; gli abitanti lontani restano inattivi finché non ci si avvicina."
 summary = "Fattore di scala applicato all'intervallo di attivazione degli abitanti mentre è attivo."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Valori più bassi disattivano prima i mob acquatici lontani durante le finestre di pressione."
 summary = "Fattore di scala applicato all'intervallo di attivazione dei mob acquatici mentre è attivo."
 

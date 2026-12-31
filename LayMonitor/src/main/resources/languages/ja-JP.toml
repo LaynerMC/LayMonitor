@@ -813,62 +813,62 @@ summary = "年齢優先度によるエンティティ間引き操作の対象ワ
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "不明アクションの設定。アクションの解決に失敗したときのガードとして使われる、無効状態のプレースホルダーです。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "アクティベーション範囲ガバナー機能の設定。サーバーが持続的な負荷を受けている間、ワールドごとのエンティティのアクティベーション範囲を一時的に縮小し、遠くのエンティティをサーバー自身がティック処理せず非アクティブにするようにします。dynamic-activation-range (エンティティを一つずつサンプリングして一時停止する機能) とは異なり、これらの範囲はサーバーが毎ティック読み取り、すべてのエンティティに即座に適用されます。サーバーが回復すると、範囲と村人のティック処理は元に戻ります。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "値を小さくすると、負荷が高い間に遠くの動物がより早く非アクティブになります。"
 summary = "作動中に動物のアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "値を小さくするとアクティベーション範囲がより早く縮小し、大きくするとより高い負荷のために温存します。"
 summary = "ガバナーが作動する前に必要な平均ティック時間（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "値を小さくすると、負荷が高い間に遠くのファントムやガストがより早く非アクティブになります。"
 summary = "作動中に飛行モンスターのアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "値を大きくすると範囲の縮小幅に上限がかかり、小さくするとより深く縮小できます。"
 summary = "倍率適用後の最小アクティベーション範囲（ブロック）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "値を小さくすると、遠くのアイテム、発射物、環境エンティティがより早く非アクティブになります。"
 summary = "作動中にその他のエンティティのアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "値を小さくすると遠くのモンスターがより早く非アクティブになります。モブは近づくまで目に見えて停止します。"
 summary = "作動中にモンスターのアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "値を小さくするとレイダーの AI コストを削減できますが、進行中のレイドが遅くなる場合があります。既定では控えめに設定されています。"
 summary = "作動中にレイダーのアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "値を小さくすると安定性のため縮小状態を長く保ち、大きくすると全範囲を早く復元します。"
 summary = "ガバナーが解除される前に、サーバーが下回り続けなければならない平均ティック時間（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "有効にすると、負荷が高い間、非アクティブな村人の補充・思考のティック処理を停止します。無効にすると範囲の縮小のみを行います。"
 summary = "作動中は、非アクティブな村人のティック処理も停止します。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "値を大きくすると短いスパイクを無視し、小さくするとより早く作動します。"
 summary = "作動するまでに必要な持続的負荷の継続時間（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "値を大きくすると状態の頻繁な切り替わりを防ぎ、小さくすると範囲をより早く復元します。"
 summary = "解除するまでに必要な持続的回復の継続時間（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "値を小さくすると反応は速くなりますが CPU 使用量が増え、大きくするとオーバーヘッドは減りますが反応が遅れます。"
 summary = "アクティベーション範囲ガバナーの主な評価間隔（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "値を小さくすると、最もコストの高いエンティティ種別である村人の思考と POI のコストを削減できます。遠くの村人は近づくまでアイドル状態になります。"
 summary = "作動中に村人のアクティベーション範囲へ適用する倍率。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "値を小さくすると、負荷が高い間に遠くの水棲モブがより早く非アクティブになります。"
 summary = "作動中に水棲モブのアクティベーション範囲へ適用する倍率。"
 

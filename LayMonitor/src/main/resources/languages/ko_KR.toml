@@ -813,62 +813,62 @@ summary = "연령 우선순위별 엔티티 정리 작업의 월드 이름 필�
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "알 수 없는 작업 설정. 작업 확인에 실패했을 때 보호 장치로 사용되는 비활성 자리 표시자입니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "활성화 범위 거버너 기능 설정. 서버가 지속적인 부하를 받는 동안 월드별 엔티티 활성화 범위를 일시적으로 줄여, 서버가 먼 엔티티를 직접 틱하지 않고 비활성화하도록 합니다. 엔티티를 하나씩 샘플링하고 일시 중지하는 동적 활성화 범위(dynamic-activation-range)와 달리, 이 범위는 서버가 매 틱 읽어 모든 엔티티에 즉시 적용됩니다. 서버가 회복되면 범위와 주민 틱 처리가 복원됩니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "값이 낮을수록 부하 구간 동안 먼 동물을 더 빨리 비활성화합니다."
 summary = "개입 중 동물 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "값이 낮을수록 활성화 범위가 더 일찍 줄어들고, 높을수록 더 큰 부하에서만 줄어듭니다."
 summary = "거버너가 개입하기 전에 필요한 평균 틱 밀리초."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "값이 낮을수록 부하 구간 동안 먼 팬텀과 가스트를 더 빨리 비활성화합니다."
 summary = "개입 중 비행 몬스터 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "값이 높을수록 범위 축소를 더 제한하고, 낮을수록 더 크게 줄일 수 있습니다."
 summary = "배율 적용 후 최소 활성화 범위(블록)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "값이 낮을수록 먼 아이템, 투사체, 환경 엔티티를 더 빨리 비활성화합니다."
 summary = "개입 중 기타 엔티티 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "값이 낮을수록 먼 몬스터를 더 빨리 비활성화하며, 몹은 가까이 갈 때까지 눈에 띄게 멈춰 있습니다."
 summary = "개입 중 몬스터 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "값이 낮을수록 습격자 AI 비용이 줄지만 진행 중인 습격이 느려질 수 있으므로 기본값은 보수적입니다."
 summary = "개입 중 습격자 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "값이 낮을수록 안정성을 위해 축소 상태를 더 오래 유지하고, 높을수록 전체 범위를 더 빨리 복원합니다."
 summary = "거버너가 해제되기 전에 서버가 계속 밑돌아야 하는 평균 틱 밀리초."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "활성화하면 부하 구간 동안 비활성 주민의 재입고/두뇌 틱 처리를 중단하고, 비활성화하면 범위만 조정합니다."
 summary = "개입 중 비활성 주민의 틱 처리도 중단합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "값이 높을수록 짧은 급증을 무시하고, 낮을수록 더 빨리 개입합니다."
 summary = "개입하기 전에 필요한 지속 부하 시간(밀리초)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "값이 높을수록 상태 간 깜빡임을 방지하고, 낮을수록 범위를 더 빨리 복원합니다."
 summary = "해제하기 전에 필요한 지속 회복 시간(밀리초)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "값이 낮을수록 반응이 빨라지지만 CPU를 더 사용하고, 높을수록 오버헤드는 줄지만 반응이 늦어집니다."
 summary = "활성화 범위 거버너의 주 평가 간격(밀리초)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "값이 낮을수록 가장 비싼 엔티티 종류인 주민의 두뇌와 POI 비용이 줄어들며, 먼 주민은 가까이 갈 때까지 대기합니다."
 summary = "개입 중 주민 활성화 범위에 적용되는 배율."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "값이 낮을수록 부하 구간 동안 먼 물 속 몹을 더 빨리 비활성화합니다."
 summary = "개입 중 물 몹 활성화 범위에 적용되는 배율."
 
