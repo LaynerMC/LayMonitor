@@ -1,13 +1,13 @@
 name: Translation
-description: A message in React is wrong, missing, or unclear.
+description: A message in LayMonitor is wrong, missing, or unclear.
 labels: [bug]
 type: Bug
-assignees: [SwiftSwamp]
+assignees: [LaynerMC]
 body:
   - type: markdown
     attributes:
       value: |
-        The language files are in [`React/src/main/resources/languages/`](https://github.com/VolmitSoftware/React/tree/HEAD/React/src/main/resources/languages).
+        The language files are in [`LayMonitor/src/main/resources/languages/`](https://github.com/LaynerMC/LayMonitor/tree/master/LayMonitor/src/main/resources/languages).
 
         You can create a pull request to modify the files directly.
   - type: dropdown

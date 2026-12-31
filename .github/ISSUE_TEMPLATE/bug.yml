@@ -1,15 +1,15 @@
 name: Bug report
-description: Something in React isn't working.
+description: Something in LayMonitor isn't working.
 labels: [bug]
 type: Bug
-assignees: [SwiftSwamp]
+assignees: [LaynerMC]
 body:
   - type: markdown
     attributes:
       value: |
-        Make sure you're on the [latest release](https://github.com/VolmitSoftware/React/releases/latest) and that it hasn't [already been reported](https://github.com/VolmitSoftware/React/issues?q=is%3Aissue).
+        Make sure you're on the [latest release](https://github.com/LaynerMC/LayMonitor/releases/latest) and that it hasn't [already been reported](https://github.com/LaynerMC/LayMonitor/issues?q=is%3Aissue).
 
-        React supports Minecraft 26.1.2 through 26.3 on Paper, Purpur, and Folia, with Java 25. Folia 26.3 is not validated yet.
+        LayMonitor targets Paper-compatible Minecraft 26.3 servers and Java 25. Other server implementations are not verified.
   - type: textarea
     id: issue
     attributes:
@@ -22,9 +22,9 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Start a server with React installed
+        1. Start a server with LayMonitor installed
         2. Change ... in the config
-        3. Run /react ...
+        3. Run /laymonitor ...
         4. ... happens instead of ...
     validations:
       required: true
@@ -32,15 +32,15 @@ body:
     id: diagnostics
     attributes:
       label: Debug dump or latest log file
-      description: Run `/react debug dump upload=true` and paste the link. If React won't start, upload `logs/latest.log` to [mclo.gs](https://mclo.gs) and paste that link instead.
+      description: Run `/laymonitor debug dump upload=true` and paste the link. If LayMonitor won't start, upload `logs/latest.log` to [mclo.gs](https://mclo.gs) and paste that link instead.
       placeholder: https://mclo.gs/...
     validations:
       required: true
   - type: input
     id: plugin-version
     attributes:
-      label: "React version"
-      description: Run `/react debug version`.
+      label: "LayMonitor version"
+      description: Run `/laymonitor debug version`.
     validations:
       required: true
   - type: dropdown

@@ -1,13 +1,13 @@
 name: Suggestion
-description: Suggest a new feature or a change to React.
+description: Suggest a new feature or a change to LayMonitor.
 labels: [enhancement]
 type: Feature
-assignees: [SwiftSwamp]
+assignees: [LaynerMC]
 body:
   - type: markdown
     attributes:
       value: |
-        Check the [existing suggestions](https://github.com/VolmitSoftware/React/issues?q=is%3Aissue+label%3Aenhancement) first and add relevant information to the existing issue.
+        Check the [existing suggestions](https://github.com/LaynerMC/LayMonitor/issues?q=is%3Aissue+label%3Aenhancement) first and add relevant information to the existing issue.
   - type: textarea
     id: problem
     attributes:
