@@ -3,27 +3,27 @@ import { randomBytes } from 'node:crypto'
 export function assertMetrics(snapshot, expectedPlayers) {
   for (const id of ['players', 'chunks', 'entities', 'tick-time']) {
     const metric = snapshot.metrics?.[id]
-    if (!metric) throw new Error(`Missing React ${id} metric`)
-    if (!metric.registered || !metric.available || !metric.valid || !Number.isFinite(metric.value) || metric.value < 0) throw new Error(`React ${id} metric unavailable or invalid on ${snapshot.server}`)
+    if (!metric) throw new Error(`Missing LayMonitor ${id} metric`)
+    if (!metric.registered || !metric.available || !metric.valid || !Number.isFinite(metric.value) || metric.value < 0) throw new Error(`LayMonitor ${id} metric unavailable or invalid on ${snapshot.server}`)
   }
-  if (snapshot.metrics.players.value !== expectedPlayers || snapshot.online !== expectedPlayers) throw new Error('React player count does not match connected actors')
+  if (snapshot.metrics.players.value !== expectedPlayers || snapshot.online !== expectedPlayers) throw new Error('LayMonitor player count does not match connected actors')
 }
 
 export default {
-  name: 'react-player-load',
-  description: 'Four ordinary players walk, place, and mine concurrently while checking real React sampler availability and values on Paper.',
+  name: 'laymonitor-player-load',
+  description: 'Four ordinary players walk, place, and mine concurrently while checking real LayMonitor sampler availability and values on Paper.',
   async run(context) {
     const command = text => context.command(text, /filled|no blocks|teleported|game mode|gave|removed|nothing changed/i, 10_000)
     const actors = []
-    const evidence = context.report.react = { actors: [], snapshots: [], coverage: 'Paper live metrics under four-player gameplay; no Folia or optimization efficacy claim' }
+    const evidence = context.report.laymonitor = { actors: [], snapshots: [], coverage: 'Paper live metrics under four-player gameplay; no Folia or optimization efficacy claim' }
     let sequence = 0
     async function snapshot() {
-      const prefix = `REACT_QA s${++sequence} `
-      return JSON.parse((await context.command(`/reactqa s${sequence}`, new RegExp(`^${prefix}`), 5000)).slice(prefix.length))
+      const prefix = `LAYMONITOR_QA s${++sequence} `
+      return JSON.parse((await context.command(`/laymonitorqa s${sequence}`, new RegExp(`^${prefix}`), 5000)).slice(prefix.length))
     }
     const at = (bot, x, y, z) => bot.entity.position.clone().set(x, y, z)
     const equip = async (bot, name) => { await context.waitUntil(() => bot.inventory.items().some(item => item.name === name), { label: name }); await bot.equip(bot.inventory.items().find(item => item.name === name), 'hand') }
-    await context.step('prepare four ordinary players and verify React samplers', async () => {
+    await context.step('prepare four ordinary players and verify LayMonitor samplers', async () => {
       if (context.bot.game.gameMode !== 'spectator') await command(`/gamemode spectator ${context.bot.username}`)
       await command(`/tp ${context.bot.username} 24 105 0`)
       await context.waitUntil(() => context.bot.blockAt(at(context.bot, -8, 99, -8)) && context.bot.blockAt(at(context.bot, 56, 99, 8)), { label: 'arena chunks' })
@@ -38,7 +38,7 @@ export default {
         await command(`/tp ${actor.bot.username} ${index * 16 + 4.5} 100 .5`)
         for (const item of ['iron_pickaxe', 'stone_bricks 8']) await command(`/give ${actor.bot.username} ${item}`)
       }
-      const baseline = await context.waitUntil(async () => { const value = await snapshot(); return value.metrics.players.value === 5 && value.actors.length === 4 ? value : false }, { label: 'React sees all ordinary players', timeoutMs: 20_000, intervalMs: 500 })
+      const baseline = await context.waitUntil(async () => { const value = await snapshot(); return value.metrics.players.value === 5 && value.actors.length === 4 ? value : false }, { label: 'LayMonitor sees all ordinary players', timeoutMs: 20_000, intervalMs: 500 })
       assertMetrics(baseline, 5)
       evidence.snapshots.push(baseline)
     })
