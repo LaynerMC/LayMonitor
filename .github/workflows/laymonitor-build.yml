@@ -1,6 +1,10 @@
 name: LayMonitor Build
 
 on:
+  push:
+    branches:
+      - laymonitor-26.3
+      - master
   workflow_dispatch:
 
 permissions:
@@ -33,9 +37,10 @@ jobs:
           test ! -d React
           test ! -d LayMonitor/client
           test ! -d LayMonitor/proxy
+          test ! -d LayMonitor/adapters
           test -f LayMonitor/src/main/java/art/arcane/laymonitor/LayMonitor.java
           test -f LayMonitor/src/main/resources/plugin.yml
-          if grep -R -n -E 'io\\.javalin|api/web|ReactWebServer|WebController|WebConfiguration|LayMonitorWebServer|WebRevisions|react-web|firebase|Firebase|web\\.toml' LayMonitor --exclude-dir=.gradle --exclude-dir=build; then
+          if grep -R -n -E 'io\\.javalin|api/web|ReactWebServer|WebController|WebConfiguration|LayMonitorWebServer|WebRevisions|react-web|firebase|Firebase|web\\.toml|ClientUiService|PlatformClientHost|ModWebHost|WebConfigWatcher|HistoryWebMetricsSource|api/v1/' LayMonitor --exclude-dir=.gradle --exclude-dir=build; then
             echo "Residual web/Firebase integration found."
             exit 1
           fi
