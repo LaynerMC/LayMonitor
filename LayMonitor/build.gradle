@@ -134,8 +134,8 @@ dependencies {
     slim('net.bytebuddy:byte-buddy-agent:1.14.19')
     slim('org.bstats:bstats-bukkit:3.2.1')
     // Adventure + platform bridge for plain Spigot; parent-first classloading lets Paper's own copies win there
-    slim('net.kyori:adventure-text-minimessage:4.26.1')
-    slim('net.kyori:adventure-text-serializer-legacy:4.26.1')
+    slim('net.kyori:adventure-text-minimessage:5.2.0')
+    slim('net.kyori:adventure-text-serializer-legacy:5.2.0')
     slim('net.kyori:adventure-text-serializer-plain:4.26.1')
     slim('net.kyori:adventure-text-serializer-gson:4.26.1')
     slim('net.kyori:adventure-platform-bukkit:4.4.1')
@@ -164,13 +164,12 @@ dependencies {
     testImplementation('me.clip:placeholderapi:2.11.6') {
         transitive = false
     }
-    // Pin the whole adventure family to the paper-api 26.1.2 bom on test classpaths. The slim
-    // 5.1.1 copies (shipped for plain Spigot) leak into testRuntimeClasspath and win conflict
-    // resolution, but adventure 5.x drops MessageType, which the 26.1.2 Audience hierarchy still
-    // references — Mockito then fails to mock any Bukkit entity
-    testImplementation(enforcedPlatform('net.kyori:adventure-bom:4.26.1'))
-    testImplementation('net.kyori:adventure-text-minimessage:4.26.1')
-    testImplementation('net.kyori:adventure-text-serializer-legacy:4.26.1')
+    // Pin the whole Adventure family to the Paper 26.3 API version on test classpaths. VolmLib's
+    // plain-Spigot compatibility libraries can otherwise win conflict resolution and leave Paper's
+    // newer Adventure interfaces incomplete when Mockito mocks Bukkit entities.
+    testImplementation(enforcedPlatform('net.kyori:adventure-bom:5.2.0'))
+    testImplementation('net.kyori:adventure-text-minimessage:5.2.0')
+    testImplementation('net.kyori:adventure-text-serializer-legacy:5.2.0')
     testImplementation('org.junit.jupiter:junit-jupiter:5.11.4')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher:1.11.4')
     testImplementation('org.mockito:mockito-core:5.18.0')
