@@ -1,10 +1,9 @@
 package art.arcane.laymonitor.proxy;
 
-import art.arcane.laymonitor.api.web.HistoryWebMetricsSource;
-import art.arcane.laymonitor.api.web.MetricsSerializer;
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
-import art.arcane.laymonitor.api.web.WebConfigWatcher;
-import art.arcane.laymonitor.api.web.network.NetworkHub;
+import art.arcane.laymonitor.telemetry.HistoryWebMetricsSource;
+import art.arcane.laymonitor.telemetry.MetricsSerializer;
+import art.arcane.laymonitor.telemetry.WebConfigWatcher;
+import art.arcane.laymonitor.telemetry.network.NetworkHub;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.core.telemetry.RuntimeTelemetry;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;

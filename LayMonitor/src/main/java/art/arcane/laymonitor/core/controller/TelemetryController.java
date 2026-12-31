@@ -40,17 +40,6 @@ public final class TelemetryController implements IController, Listener {
       }
 
       @Override
-      public boolean webAvailable() {
-        return LayMonitor.controller(WebController.class) != null;
-      }
-
-      @Override
-      public int activeWebSocketSessions() {
-        WebController controller = LayMonitor.controller(WebController.class);
-        return controller == null ? 0 : controller.activeWebSocketSessions();
-      }
-
-      @Override
       public PublishedMetricStore publishedStore() {
         IntegrationController controller = LayMonitor.controller(IntegrationController.class);
         ThirdPartyMetricRegistry registry = controller == null ? null : controller.getThirdPartyMetrics();

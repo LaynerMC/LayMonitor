@@ -670,109 +670,109 @@ impact = "Suuremmat arvot päivittävät hyvin suuret karttaseinät nopeammin; p
 impact = "Aseta arvoksi false, jos haluat estää tämän säädön aktivoitumisen säilyttäen sen asetustiedoston."
 summary = "Ottaa tämän säädön käyttöön tai poistaa sen käytöstä."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "LayMonitorin sisäisen HTTP/WebSocket-hallintarajapinnan asetukset. Muutokset tulevat voimaan automaattisesti, kun web.toml tallennetaan."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "Aseta tähän käänteisen välityspalvelimen HTTPS-osoite, jos kuuntelija on käytettävissä localhostin ulkopuolelta. LayMonitorin sisäinen kuuntelija tukee edelleen vain HTTP:tä. Muutokset tulevat voimaan automaattisesti, kun web.toml tallennetaan."
 summary = "Suorille API-asiakkaille ilmoitettava julkinen perusosoite."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "Jokainen merkintä on alkuperä: skeema, isäntä ja portti ilman polkua; pelkkä http vain loopbackissa. Muun alkuperän sivu hylätään koodilla origin_not_allowed. Pyynnöt ilman Origin-otsaketta, kuten välityspalvelimen, eivät muutu."
 summary = "Selainalkuperät, jotka saavat käyttää suoraa kuuntelijaa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "Vaihda se itse ylläpitämääsi LayMonitor Webiin ja lisää sen alkuperä allowedOrigins-listaan."
 summary = "LayMonitor Webin osoite, jonka parituslinkit avaavat."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "Oletuksena oleva :: -jokeri hyväksyy IPv6- ja IPv4-yhteensopivaa liikennettä lähiverkosta, konteista ja porttiohjauksista. Käytä loopback-osoitetta vain samalla koneella olevan käänteisen välityspalvelimen tai välittäjän takana."
 summary = "IP-osoite, johon verkkokuuntelija sidotaan."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor avaa todennetun rajapinnan oletuksena. Arvo false estää HTTP- ja WebSocket-kuuntelijoiden avaamisen."
 summary = "Ottaa käyttöön sisäisen verkkokuuntelijan."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "Kun networkSecret on asetettu, tämä palvelin rekisteröityy proxyyn 15 sekunnin välein, jotta proxyn LayMonitor Web näyttää sen täyden kojelaudan. Proxyn on tavoitettava tämän palvelimen web-kuuntelija. Tyhjä pitää palvelimen verkon ulkopuolella."
 summary = "Backend-palvelimella: Velocity- tai BungeeCord-proxysi LayMonitor Web -osoite, esimerkiksi http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "Proxyn LayMonitor kirjoittaa tähän uuden avaimen ensimmäisellä käynnistyksellä; kopioi se jokaisen backendin networkSecret-arvoon. Rekisteröinnit salataan ja allekirjoitetaan sillä. Vaihda se proxyssa ja jokaisessa backendissä lukitaksesi vanhat kopiot pois."
 summary = "Verkkoavain, jonka proxy ja sen backendit jakavat."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "Tyhjä tunnistaa palvelimen pelaporttinsa perusteella, mikä riittää, ellei kaksi backendiä jaa samaa porttia eri isännillä."
 summary = "Backend-palvelimella: sen nimi proxyn palvelinluettelossa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "Jos tämä portti on varattu, LayMonitor kokeilee seuraavia 99 porttia järjestyksessä ja käyttää sidottua porttia välityspalvelun paikallisyhteyteen sekä luotuihin suoriin URL-osoitteisiin, kun advertisedUrl on tyhjä. Tiedoston web.toml tallentaminen käynnistää kuuntelijan automaattisesti uudelleen."
 summary = "Verkkopalvelimen ensisijainen TCP-portti."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor yhdistää relayUrl-osoitteeseen ensimmäisellä /laymonitor web pair -komennolla ja jokaisella käynnistyksellä niin kauan kuin paritus on olemassa. Parituslinkit sisältävät silloin myös välityspalvelimen osoitteen."
 summary = "Ottaa käyttöön lähtevän välitysasiakkaan, jotta selaimet tavoittavat palvelimen ilman avointa porttia."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "Luetaan vain, kun relayEnabled on true. Jätä tyhjäksi, kun välittäjä ei ole käytössä."
 summary = "Välittäjäpalvelimen WSS-perusosoite, esim. wss://relay.arcane.art; polku /agent lisätään automaattisesti."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "Kun arvo on true, todentamattomat GET-pyynnöt hylätään virheellä 401. Aseta arvoksi false vain täysin luotetuissa verkkoympäristöissä."
 summary = "Vaatii kelvollisen todennustokenin vain luku -tyyppisille HTTP-päätepisteille."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "Tyhjä käyttää MOTD:n ensimmäistä riviä tai palvelinkansion nimeä, jos MOTD on vanillan oletus."
 summary = "Nimi, jonka LayMonitor Web näyttää tälle palvelimelle."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "Jokainen käyttö aloittaa ajan alusta. /laymonitor web pair expires= korvaa sen yhdelle linkille. 1–365."
 summary = "Päivät, jotka paritus kestää käyttämättä."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1–1000. Rajan ylittävä tilannekuva poistaa vanhimmat."
 summary = "Profiili- ja lämpökarttatilannekuvat, jotka säilytetään snapshots-kansiossa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1–3600. Profiloija ei koskaan toimi yli tuntia."
 summary = "Sekunnit, joiden jälkeen käynnissä oleva profiloija pysähtyy itse, kun käynnistys ei anna rajaa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1–1000. Pienemmät arvot tavoittavat lyhyempiä kutsuja, mutta kuormittavat palvelinsäiettä enemmän."
 summary = "Millisekunnit profiloijan näytteiden välillä, kun käynnistys ei anna arvoa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "Pelaajat ilman modia näkevät tavallisen toimintopalkin seurannan tästä arvosta riippumatta."
 summary = "LayMonitor-asiakasmodi: sen HUD ja pelinsisäiset paneelit pelaajille, joilla se on."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "Pelaajat, joilla on LayMonitor-asiakasmodi asennettuna."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "Arvolla false asiakkaita ei hyväksytä, ja jokainen pelaaja pitää toimintopalkin seurannan."
 summary = "Sallii LayMonitor-asiakasmodia käyttävien pelaajien yhdistää tälle palvelimelle."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "Arvolla false asiakkailla ei ole HUDia; niiden toimintopalkin seuranta pysyy päällä."
 summary = "Lähettää seurannan arvot asiakkaan HUDiin."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096–4194304. Rajan ylittyessä avoimet karttanäkymät päivittyvät harvemmin."
 summary = "Karttanäkymien tavut sekunnissa, jotka yksi pelaaja saa vastaanottaa."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256–1048576. Rajan ylittyessä pelaajan päivitykset hidastuvat, kunnes ne taas mahtuvat."
 summary = "HUD-tavut sekunnissa, jotka yksi pelaaja saa vastaanottaa, 10 sekunnin keskiarvona."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50–10000. Nopeampia päivityksiä pyytävä asiakas saa tämän arvon."
 summary = "Lyhin aika kahden HUD-päivityksen välillä yhdelle pelaajalle millisekunteina."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "Arvolla false paneelit ovat vain luku -tilassa kaikille, myös operaattoreille ja ylläpitäjille."
 summary = "Sallii asiakkaan paneelien muuttaa asioita: kytkimet, toiminnot, profiloija ja tilannevedokset."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "Arvolla false paneelit suljetaan. Pelaajat tarvitsevat laymonitor.use-oikeuden; laymonitor.client.operator ja laymonitor.client.admin avaavat lisää."
 summary = "Sallii asiakkaan avata LayMonitorin paneelit, jotka lukevat samaa rajapintaa kuin LayMonitor Web."
 

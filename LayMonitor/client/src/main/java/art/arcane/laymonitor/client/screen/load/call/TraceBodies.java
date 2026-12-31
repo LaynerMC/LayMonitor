@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.client.screen.load.call;
 
-import art.arcane.laymonitor.api.web.profiler.ProfileDtos;
-import art.arcane.laymonitor.api.web.profiler.SnapshotStore;
+import art.arcane.laymonitor.telemetry.profiler.ProfileDtos;
+import art.arcane.laymonitor.telemetry.profiler.SnapshotStore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /** Whole response bodies of the profiler and snapshot routes; each wraps its payload in {@code data}. */

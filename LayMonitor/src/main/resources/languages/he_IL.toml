@@ -670,109 +670,109 @@ impact = "ערכים גבוהים מרעננים מהר יותר קירות מפ
 impact = "הגדר ל-false כדי למנוע את הפעלת הכוונון הזה תוך שמירה על קובץ התצורה שלו."
 summary = "מפעיל או משבית את הכוונון הזה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "תצורת ממשק הניהול HTTP/WebSocket המובנה של LayMonitor. השינויים חלים אוטומטית בשמירת web.toml."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "יש להגדיר את כתובת ה-HTTPS של שרת מתווך הפוך אם המאזין נגיש מחוץ ל-localhost. המאזין המובנה של LayMonitor ממשיך לתמוך ב-HTTP בלבד. השינויים חלים אוטומטית בשמירת web.toml."
 summary = "כתובת הבסיס הציבורית הנמסרת ללקוחות API המתחברים ישירות."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "כל רשומה היא מקור: סכימה, מארח ופורט, בלי נתיב; http פשוט רק בלולאה מקומית. דף ממקור אחר נדחה עם origin_not_allowed. בקשות בלי Origin, כמו של הממסר, אינן מושפעות."
 summary = "מקורות דפדפן שמורשים להשתמש במאזין הישיר."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "יש לשנות אותה ל־LayMonitor Web שמתארח אצלך ולהוסיף את המקור שלו ל־allowedOrigins."
 summary = "כתובת LayMonitor Web שקישורי הצימוד פותחים."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "כתובת ברירת המחדל :: מקבלת תעבורת IPv6 ו־IPv4 ממופה מרשת מקומית, ממכולות ומניתוב פורטים. השתמשו בכתובת לולאה חוזרת רק מאחורי שרת מתווך הפוך או ממסר באותו מחשב."
 summary = "כתובת ה־IP שאליה מאזין האינטרנט נקשר."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor פותח כברירת מחדל API הדורש אימות. הערך false מונע פתיחת מאזין HTTP או WebSocket."
 summary = "הפעלת מאזין האינטרנט המובנה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "כאשר networkSecret מוגדר, השרת הזה נרשם אצל הפרוקסי כל 15 שניות, כך ש־LayMonitor Web של הפרוקסי מציג את לוח הבקרה המלא שלו. הפרוקסי צריך להגיע למאזין האינטרנט של השרת הזה. ערך ריק משאיר את השרת מחוץ לרשת."
 summary = "בשרת backend: כתובת LayMonitor Web של פרוקסי ה־Velocity או ה־BungeeCord שלך, למשל http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "בהפעלה הראשונה, LayMonitor בפרוקסי כותב כאן מפתח חדש; יש להעתיק אותו אל networkSecret בכל שרת backend. הרישומים מוצפנים ונחתמים בו. שינוי המפתח בפרוקסי ובכל שרתי ה־backend חוסם עותקים ישנים שלו."
 summary = "מפתח הרשת המשותף לפרוקסי ולשרתי ה־backend שלו."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "כשהערך ריק, הפרוקסי מזהה את השרת לפי פורט המשחק שלו. זה מספיק, אלא אם לשני שרתי backend במארחים שונים יש אותו פורט."
 summary = "בשרת backend: שמו ברשימת השרתים של הפרוקסי."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "אם היציאה תפוסה, LayMonitor מנסה את 99 היציאות הבאות לפי הסדר ומשתמש ביציאה שנקשרה בפועל לחיבור המקומי של הממסר ולכתובות הישירות שנוצרות כאשר advertisedUrl ריק. שמירת web.toml מפעילה מחדש את המאזין אוטומטית."
 summary = "יציאת ה־TCP המועדפת לשרת האינטרנט."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor מתחבר ל־relayUrl ב־/laymonitor web pair הראשון, ובכל הפעלה כל עוד קיים צימוד. קישורי הצימוד כוללים אז גם את כתובת הממסר."
 summary = "מפעיל את לקוח הממסר היוצא כדי שדפדפנים יגיעו לשרת בלי פורט פתוח."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "נקרא רק כשהערך של relayEnabled הוא true. השאר ריק כשהממסר מושבת."
 summary = "כתובת ה-WSS הבסיסית של מתווך הממסר, לדוגמה wss://relay.arcane.art; הנתיב /agent נוסף אוטומטית."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "כשהערך true, בקשות GET ללא אימות נדחות עם 401. הגדר ל-false רק בסביבות רשת מהימנות לחלוטין."
 summary = "דורש אסימון אימות תקף עבור נקודות קצה HTTP לקריאה בלבד."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "ריק משתמש בשורה הראשונה של ה־MOTD, או בשם תיקיית השרת כשה־MOTD הוא ברירת המחדל של vanilla."
 summary = "השם ש־LayMonitor Web מציג לשרת הזה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "כל שימוש מתחיל את הזמן מחדש. /laymonitor web pair expires= גובר עליו עבור קישור אחד. מ־1 עד 365."
 summary = "מספר הימים שצימוד נמשך ללא שימוש."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1 עד 1000. תמונת מצב מעבר למגבלה מוחקת את הישנות ביותר."
 summary = "תמונות מצב של פרופיל ומפת חום שנשמרות בתיקייה snapshots."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1 עד 3600. הפרופיילר לעולם לא פועל יותר משעה."
 summary = "שניות שאחריהן פרופיילר פעיל נעצר מעצמו כשהפעלה לא קובעת מגבלה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1 עד 1000. ערכים נמוכים תופסים קריאות קצרות יותר אך מעמיסים יותר על תהליכון השרת."
 summary = "אלפיות שנייה בין דגימות הפרופיילר כשהפעלה לא קובעת ערך."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "שחקנים ללא המוד רואים את מוניטור סרגל הפעולות הרגיל, בלי קשר לערך זה."
 summary = "מוד הלקוח של LayMonitor: ה-HUD והפאנלים שלו במשחק עבור שחקנים שמותקן אצלם."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "שחקנים שמותקן אצלם מוד הלקוח של LayMonitor."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "הערך false לא מקבל אף לקוח, וכל השחקנים שומרים על מוניטור סרגל הפעולות."
 summary = "מאפשר לשחקנים עם מוד הלקוח של LayMonitor להתחבר לשרת זה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "הערך false משאיר לקוחות בלי HUD; מוניטור סרגל הפעולות שלהם נשאר פעיל."
 summary = "שולח ערכי מוניטור ל-HUD של הלקוח."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096 עד 4194304. מעבר לכך תצוגות מפה פתוחות מתעדכנות בתדירות נמוכה יותר."
 summary = "בייטים של תצוגת מפה לשנייה ששחקן אחד יכול לקבל."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256 עד 1048576. מעבר לכך העדכונים לשחקן מואטים עד שהם נכנסים שוב במגבלה."
 summary = "בייטים של HUD לשנייה ששחקן אחד יכול לקבל, בממוצע על פני 10 שניות."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50 עד 10000. לקוח שמבקש עדכונים מהירים יותר מקבל ערך זה."
 summary = "הזמן הקצר ביותר בין שני עדכוני HUD לשחקן אחד, באלפיות שנייה."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "הערך false משאיר את הפאנלים לקריאה בלבד לכולם, כולל מפעילים ומנהלים."
 summary = "מאפשר לפאנלים של הלקוח לשנות דברים: מתגים, פעולות, הפרופיילר ותמונות מצב."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "הערך false סוגר את הפאנלים. שחקנים צריכים laymonitor.use; laymonitor.client.operator ו-laymonitor.client.admin פותחים יותר."
 summary = "מאפשר ללקוח לפתוח את הפאנלים של LayMonitor, שקוראים מאותו API כמו LayMonitor Web."
 

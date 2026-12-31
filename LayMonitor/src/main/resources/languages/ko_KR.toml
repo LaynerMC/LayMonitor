@@ -670,109 +670,109 @@ impact = "값이 크면 아주 큰 지도 벽을 더 빨리 갱신하고, 작으
 impact = "false로 설정하면 설정 파일은 유지한 채 이 트윅이 활성화되지 않습니다."
 summary = "이 트윅을 활성화하거나 비활성화합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "LayMonitor에 내장된 HTTP/WebSocket 관리 API 설정입니다. web.toml을 저장하면 변경 사항이 자동으로 적용됩니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "localhost 외부에 리스너를 노출하는 경우 역방향 프록시의 HTTPS URL을 설정하세요. LayMonitor의 내장 리스너는 계속 HTTP만 지원합니다. web.toml을 저장하면 변경 사항이 자동으로 적용됩니다."
 summary = "직접 접속하는 API 클라이언트에 알릴 공개 기본 URL."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "각 항목은 출처입니다: 스킴, 호스트, 포트이며 경로는 넣지 않습니다. 일반 http는 루프백에서만 허용됩니다. 다른 출처의 페이지는 origin_not_allowed로 거부됩니다. 릴레이처럼 Origin이 없는 요청은 영향을 받지 않습니다."
 summary = "직접 리스너를 쓸 수 있는 브라우저 출처."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "직접 호스팅하는 LayMonitor Web으로 바꾸고 그 출처를 allowedOrigins 목록에 추가하세요."
 summary = "페어링 링크가 여는 LayMonitor Web 주소."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "기본 와일드카드 ::는 LAN, 컨테이너 및 포트 전달을 통한 IPv6와 IPv4 매핑 트래픽을 허용합니다. 루프백 주소는 같은 호스트의 역방향 프록시나 중계 뒤에서만 사용하세요."
 summary = "웹 리스너가 바인딩할 IP 주소."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor는 기본적으로 인증된 API를 엽니다. false로 설정하면 HTTP 또는 WebSocket 리스너를 열지 않습니다."
 summary = "내장 웹 리스너를 활성화합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "networkSecret을 설정하면 이 서버는 15초마다 프록시에 등록되어 프록시의 LayMonitor Web에 전체 대시보드가 표시됩니다. 프록시가 이 서버의 웹 리스너에 접근할 수 있어야 합니다. 비워 두면 서버가 네트워크에 참여하지 않습니다."
 summary = "백엔드 서버용: Velocity 또는 BungeeCord 프록시의 LayMonitor Web 주소입니다. 예: http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "프록시의 LayMonitor는 처음 시작할 때 여기에 새 키를 씁니다. 이를 모든 백엔드의 networkSecret에 복사하세요. 등록은 이 키로 암호화되고 서명됩니다. 이전 사본을 차단하려면 프록시와 모든 백엔드에서 변경하세요."
 summary = "프록시와 백엔드가 공유하는 네트워크 키입니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "비워 두면 게임 포트로 이 서버를 구분하며, 서로 다른 호스트의 두 백엔드가 같은 포트를 쓰지 않는 한 충분합니다."
 summary = "백엔드 서버용: 프록시의 서버 목록에 표시되는 이름입니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "이 포트를 사용 중이면 LayMonitor는 다음 99개 포트를 순서대로 시도합니다. advertisedUrl이 비어 있으면 실제로 바인딩한 포트를 릴레이 루프백 연결과 생성되는 직접 연결 URL에 사용합니다. web.toml을 저장하면 리스너가 자동으로 다시 시작됩니다."
 summary = "웹 서버가 우선 사용하는 TCP 포트입니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor는 첫 /laymonitor web pair 때 relayUrl 주소에 연결하고, 페어링이 있는 동안 시작할 때마다 연결합니다. 그러면 페어링 링크에 릴레이 주소도 들어갑니다."
 summary = "포트를 열지 않고도 브라우저가 이 서버에 닿도록 외부로 나가는 릴레이 클라이언트를 켭니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "relayEnabled가 true일 때만 읽습니다. 릴레이를 사용하지 않으면 비워 두세요."
 summary = "릴레이 브로커의 기본 WSS URL. 예: wss://relay.arcane.art; /agent 경로는 자동으로 덧붙습니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "true이면 인증되지 않은 GET 요청을 401로 거부합니다. 완전히 신뢰할 수 있는 네트워크 환경에서만 false로 설정하세요."
 summary = "읽기 전용 HTTP 엔드포인트에 유효한 인증 토큰을 요구합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "비어 있으면 MOTD 첫 줄을 쓰고, MOTD가 바닐라 기본값이면 서버 폴더 이름을 씁니다."
 summary = "LayMonitor Web이 이 서버에 표시하는 이름."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "사용할 때마다 기간이 다시 시작됩니다. /laymonitor web pair expires=로 링크 하나만 바꿀 수 있습니다. 1부터 365까지."
 summary = "사용하지 않을 때 페어링이 유지되는 일수."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1~1000. 제한을 넘는 스냅샷을 찍으면 가장 오래된 것부터 삭제됩니다."
 summary = "snapshots 폴더에 보관하는 프로필 및 히트맵 스냅샷 수."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1~3600. 프로파일러는 1시간 넘게 실행되지 않습니다."
 summary = "시작할 때 제한을 지정하지 않으면 실행 중인 프로파일러가 스스로 멈추기까지의 초."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1~1000. 값이 작을수록 짧은 호출을 잡지만 서버 스레드 부담이 커집니다."
 summary = "시작할 때 지정하지 않으면 사용하는 프로파일러 샘플 간격(밀리초)."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "모드가 없는 플레이어는 이 값과 관계없이 일반 액션바 모니터를 봅니다."
 summary = "LayMonitor 클라이언트 모드: 모드를 설치한 플레이어를 위한 HUD와 게임 내 패널."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "LayMonitor 클라이언트 모드를 설치한 플레이어."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "false이면 클라이언트를 받지 않고 모든 플레이어가 액션바 모니터를 유지합니다."
 summary = "LayMonitor 클라이언트 모드를 설치한 플레이어가 이 서버에 접속할 수 있게 합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "false이면 클라이언트에 HUD가 없고 액션바 모니터가 계속 켜져 있습니다."
 summary = "모니터 값을 클라이언트 HUD로 전송합니다."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096~4194304. 넘으면 열려 있는 지도 보기의 업데이트 빈도가 줄어듭니다."
 summary = "플레이어 한 명이 받을 수 있는 초당 지도 보기 바이트."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256~1048576. 넘으면 해당 플레이어의 업데이트가 다시 맞을 때까지 느려집니다."
 summary = "플레이어 한 명이 받을 수 있는 초당 HUD 바이트(10초 평균)."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50~10000. 더 빠른 업데이트를 요청하는 클라이언트는 이 값을 받습니다."
 summary = "플레이어 한 명에게 보내는 두 HUD 업데이트 사이의 최소 시간(밀리초)."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "false이면 운영자와 관리자를 포함해 모두에게 패널이 읽기 전용입니다."
 summary = "클라이언트 패널에서 변경할 수 있게 합니다: 토글, 액션, 프로파일러, 스냅샷."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "false이면 패널이 닫힙니다. 플레이어는 laymonitor.use가 필요하며, laymonitor.client.operator와 laymonitor.client.admin이 더 많은 기능을 엽니다."
 summary = "클라이언트가 LayMonitor 패널을 열 수 있게 합니다. 패널은 LayMonitor Web과 같은 API를 읽습니다."
 

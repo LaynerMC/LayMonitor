@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.client.screen.load;
 
-import art.arcane.laymonitor.api.web.dto.MetricRangeDto;
-import art.arcane.laymonitor.api.web.dto.MetricRangeSeriesDto;
+import art.arcane.laymonitor.telemetry.dto.MetricRangeDto;
+import art.arcane.laymonitor.telemetry.dto.MetricRangeSeriesDto;
 import art.arcane.laymonitor.client.data.ApiHandle;
 import art.arcane.laymonitor.client.data.FloatRing;
 import art.arcane.laymonitor.client.ui.RenderContext;

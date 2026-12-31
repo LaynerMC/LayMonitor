@@ -1,8 +1,7 @@
 package art.arcane.laymonitor.content.directorcommand;
 
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
-import art.arcane.laymonitor.api.web.network.NetworkHub;
-import art.arcane.laymonitor.api.web.network.NetworkLink;
+import art.arcane.laymonitor.telemetry.network.NetworkHub;
+import art.arcane.laymonitor.telemetry.network.NetworkLink;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.localization.catalog.CommandMessages;
 import art.arcane.laymonitor.platform.CommandHost;

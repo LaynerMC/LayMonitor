@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.core.gui;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.model.LayMonitorConfiguration;
 import art.arcane.laymonitor.util.project.config.ConfigFileSupport;
 import art.arcane.laymonitor.util.project.config.TomlCodec;

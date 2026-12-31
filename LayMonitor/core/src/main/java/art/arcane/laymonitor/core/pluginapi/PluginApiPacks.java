@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.core.pluginapi;
 
 import art.arcane.laymonitor.api.sampler.SamplerHosts;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.core.pluginapi.PluginApiPackRuntime.PackStatus;
 import art.arcane.laymonitor.platform.PlatformLog;

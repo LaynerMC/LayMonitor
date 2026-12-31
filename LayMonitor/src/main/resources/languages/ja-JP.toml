@@ -670,109 +670,109 @@ impact = "値を大きくすると巨大な地図の壁を早く更新し、小�
 impact = "設定ファイルを保持しながら、この調整を停止するために false に設定します。"
 summary = "この調整を有効または無効にします。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "LayMonitor内蔵のHTTP/WebSocket管理APIの設定です。web.tomlを保存すると、変更が自動的に適用されます。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "リスナーをlocalhostの外部に公開する場合は、リバースプロキシのHTTPS URLを設定してください。LayMonitor内蔵のリスナーは引き続きHTTPのみをサポートします。web.tomlを保存すると、変更が自動的に適用されます。"
 summary = "直接接続する API クライアントに通知する公開ベース URL。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "各項目はオリジンです: スキーム、ホスト、ポートで、パスは含めません。プレーンな http はループバックのみです。ほかのオリジンのページは origin_not_allowed で拒否されます。リレーからのように Origin のないリクエストは影響を受けません。"
 summary = "直接リスナーを使えるブラウザーのオリジン。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "自分でホストする LayMonitor Web に変更し、そのオリジンを allowedOrigins に追加します。"
 summary = "ペアリングリンクが開く LayMonitor Web のアドレス。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "既定のワイルドカード :: は、LAN・コンテナー・ポート転送経由の IPv6 および IPv4 マップド通信を受け付けます。ループバックアドレスは、同じホストのリバースプロキシまたは中継経由でのみ使用してください。"
 summary = "Web リスナーがバインドする IP アドレス。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor は既定で認証付き API を公開します。false にすると HTTP/WebSocket リスナーを起動しません。"
 summary = "内蔵 Web リスナーを有効にします。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "networkSecret を設定すると、このサーバーは 15 秒ごとにプロキシへ登録され、プロキシの LayMonitor Web にフルダッシュボードが表示されます。プロキシがこのサーバーの Web リスナーに到達できる必要があります。空にすると、サーバーはネットワークに参加しません。"
 summary = "バックエンドサーバー用: Velocity または BungeeCord プロキシの LayMonitor Web アドレス。例: http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "プロキシ上の LayMonitor は初回起動時に新しいキーをここに書き込みます。それをすべてのバックエンドの networkSecret にコピーしてください。登録はこのキーで暗号化され署名されます。古いコピーを締め出すには、プロキシとすべてのバックエンドで変更してください。"
 summary = "プロキシとそのバックエンドが共有するネットワークキーです。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "空の場合はゲームポートでこのサーバーを照合します。異なるホスト上の 2 つのバックエンドが同じポートを使わない限り、これで十分です。"
 summary = "バックエンドサーバー用: プロキシのサーバー一覧での名前。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "このポートが使用中の場合、LayMonitorは次の99個のポートを順番に試します。advertisedUrlが空の場合、実際にバインドしたポートをリレーのループバック接続と生成する直接接続URLに使用します。web.tomlを保存すると、リスナーが自動的に再起動します。"
 summary = "ウェブサーバーで優先する TCP ポート。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor は最初の /laymonitor web pair で relayUrl に接続し、ペアリングがある間は起動のたびに接続します。ペアリングリンクにはリレーのアドレスも入ります。"
 summary = "ポートを開けずにブラウザーがこのサーバーへ届くよう、送信側のリレークライアントを有効にします。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "relayEnabled が true の場合にのみ読み込まれます。リレーが無効な場合は空のままにしてください。"
 summary = "リレーブローカーのベース WSS URL。例: wss://relay.arcane.art; /agent パスは自動的に追加されます。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "true の場合、認証されていない GET リクエストは 401 で拒否されます。完全に信頼できるネットワーク環境でのみ false に設定してください。"
 summary = "読み取り専用の HTTP エンドポイントに有効な認証トークンを必須にします。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "空の場合は MOTD の 1 行目を使い、MOTD が vanilla の既定値ならサーバーフォルダー名を使います。"
 summary = "LayMonitor Web がこのサーバーに表示する名前。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "使うたびに期間が最初から数え直されます。/laymonitor web pair expires= で 1 つのリンクだけ上書きできます。1 から 365。"
 summary = "使われない状態でペアリングが続く日数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1から1000。上限を超えてスナップショットを取ると、最も古いものから削除されます。"
 summary = "snapshots フォルダーに保持するプロファイルとヒートマップのスナップショット数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1から3600。プロファイラーが1時間を超えて動くことはありません。"
 summary = "開始時に上限の指定がない場合、実行中のプロファイラーが自動停止するまでの秒数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1から1000。小さい値ほど短い呼び出しを捉えますが、サーバースレッドの負荷が増えます。"
 summary = "開始時に指定がない場合のプロファイラーのサンプル間隔（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "MOD を持たないプレイヤーには、この値に関係なく通常のアクションバーモニターが表示されます。"
 summary = "LayMonitor クライアント MOD: MOD を導入したプレイヤー向けの HUD とゲーム内パネル。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "LayMonitor クライアント MOD を導入しているプレイヤー。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "false にするとクライアントを受け付けず、全プレイヤーがアクションバーモニターのままになります。"
 summary = "LayMonitor クライアント MOD を導入したプレイヤーがこのサーバーに接続できるようにします。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "false にするとクライアントに HUD は表示されず、アクションバーモニターが表示されたままになります。"
 summary = "モニターの値をクライアントの HUD に送信します。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096〜4194304。超えると開いているマップビューの更新頻度が下がります。"
 summary = "1 人のプレイヤーが受信できるマップビューの毎秒バイト数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256〜1048576。超えるとそのプレイヤーへの更新は収まるまで遅くなります。"
 summary = "1 人のプレイヤーが受信できる HUD の毎秒バイト数（10 秒間の平均）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50〜10000。これより速い更新を求めるクライアントにはこの値が使われます。"
 summary = "1 人のプレイヤーへの HUD 更新の最短間隔（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "false にすると、オペレーターや管理者も含めて全員のパネルが読み取り専用になります。"
 summary = "クライアントのパネルから変更できるようにします: トグル、アクション、プロファイラー、スナップショット。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "false にするとパネルは閉じます。プレイヤーには laymonitor.use が必要で、laymonitor.client.operator と laymonitor.client.admin でさらに解放されます。"
 summary = "クライアントが LayMonitor のパネルを開けるようにします。パネルは LayMonitor Web と同じ API を読み取ります。"
 

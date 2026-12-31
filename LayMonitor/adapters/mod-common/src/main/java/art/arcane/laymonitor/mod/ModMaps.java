@@ -2,8 +2,8 @@ package art.arcane.laymonitor.mod;
 
 import art.arcane.laymonitor.client.server.screens.NativeScreens;
 import art.arcane.laymonitor.platform.MapHubScreenHost;
-import art.arcane.laymonitor.api.web.heatmap.ChunkGridExporter;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapChunkSampler;
+import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapChunkSampler;
 import art.arcane.laymonitor.api.rendering.MapHubModel;
 import art.arcane.laymonitor.api.rendering.MapRendererRegistry;
 import art.arcane.laymonitor.api.rendering.MapRuntime;

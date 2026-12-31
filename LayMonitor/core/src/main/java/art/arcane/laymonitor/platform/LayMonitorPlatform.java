@@ -1,6 +1,5 @@
 package art.arcane.laymonitor.platform;
 
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
 import art.arcane.laymonitor.platform.cost.OwnerCostProbe;
 
 import java.io.File;
@@ -82,13 +81,6 @@ public interface LayMonitorPlatform {
   }
 
   default Optional<LayMonitorWorld> world(Object handle) {
-    return Optional.empty();
-  }
-
-  // LayMonitor Web
-
-  /** The running LayMonitor Web server, for the {@code /laymonitor web} commands; empty where none runs. */
-  default Optional<LayMonitorWebServer> webServer() {
     return Optional.empty();
   }
 

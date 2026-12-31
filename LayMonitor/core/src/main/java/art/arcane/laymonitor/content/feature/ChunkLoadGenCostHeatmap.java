@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.content.feature;
 
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.content.sampler.SamplerChunkGenListenerMS;
 import art.arcane.laymonitor.content.sampler.SamplerChunkLoadListenerMS;
 import art.arcane.laymonitor.content.sampler.SamplerChunksGenerated;

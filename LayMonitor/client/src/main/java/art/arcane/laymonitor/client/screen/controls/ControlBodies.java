@@ -1,9 +1,9 @@
 package art.arcane.laymonitor.client.screen.controls;
 
-import art.arcane.laymonitor.api.web.ActionTicketRegistry;
-import art.arcane.laymonitor.api.web.dto.ActionDescriptorDto;
-import art.arcane.laymonitor.api.web.dto.ConfigSectionDto;
-import art.arcane.laymonitor.api.web.dto.ControlItemDto;
+import art.arcane.laymonitor.telemetry.ActionTicketRegistry;
+import art.arcane.laymonitor.telemetry.dto.ActionDescriptorDto;
+import art.arcane.laymonitor.telemetry.dto.ConfigSectionDto;
+import art.arcane.laymonitor.telemetry.dto.ControlItemDto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /** Response bodies of the endpoints CONTROLS reads; most wrap their payload in {@code data}. */

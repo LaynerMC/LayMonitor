@@ -14,7 +14,7 @@ import art.arcane.laymonitor.api.rendering.RendererLayMonitorMetrics;
 import art.arcane.laymonitor.api.rendering.RendererWormholesMetrics;
 import art.arcane.laymonitor.api.rendering.SamplerRenderer;
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.content.feature.AdaptAbilityImpactListRenderer;
 import art.arcane.laymonitor.content.feature.AdaptPressureHeatmap;
 import art.arcane.laymonitor.content.feature.AnimusCostSharePieRenderer;

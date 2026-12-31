@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.core.telemetry;
 
-import art.arcane.laymonitor.api.web.dto.EnvironmentDto;
+import art.arcane.laymonitor.telemetry.dto.EnvironmentDto;
 
 import java.util.Map;
 

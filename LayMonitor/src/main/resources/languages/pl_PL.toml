@@ -670,109 +670,109 @@ impact = "Wyższe wartości szybciej odświeżają bardzo duże ściany map; ni�
 impact = "Ustaw na false, aby zatrzymać aktywowanie tego usprawnienia z zachowaniem jego pliku konfiguracyjnego."
 summary = "Włącza lub wyłącza to usprawnienie."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "Konfiguracja wbudowanego interfejsu zarządzania HTTP/WebSocket LayMonitor. Zmiany są stosowane automatycznie po zapisaniu web.toml."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "Ustaw adres HTTPS odwrotnego serwera proxy, jeśli nasłuch jest dostępny spoza localhost. Wbudowany nasłuch LayMonitor nadal obsługuje wyłącznie HTTP. Zmiany są stosowane automatycznie po zapisaniu web.toml."
 summary = "Publiczny bazowy adres URL przekazywany bezpośrednim klientom API."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "Każdy wpis to pochodzenie: schemat, host i port, bez ścieżki; zwykłe http tylko na pętli zwrotnej. Strona z innego pochodzenia jest odrzucana z origin_not_allowed. Żądania bez Origin, na przykład z przekaźnika, nie są objęte."
 summary = "Pochodzenia przeglądarek, które mogą używać bezpośredniego nasłuchu."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "Zmień go na własny LayMonitor Web i dodaj jego pochodzenie do allowedOrigins."
 summary = "Adres LayMonitor Web otwierany przez linki parowania."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "Domyślny adres :: przyjmuje ruch IPv6 i mapowany IPv4 z sieci LAN, kontenerów i przekierowanych portów. Adresu pętli zwrotnej używaj tylko za odwrotnym proxy lub przekaźnikiem na tym samym hoście."
 summary = "Adres IP, z którym wiązany jest nasłuch internetowy."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor domyślnie otwiera API z uwierzytelnianiem. Ustaw false, aby nie otwierać nasłuchu HTTP ani WebSocket."
 summary = "Włącza wbudowany nasłuch internetowy."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "Po ustawieniu networkSecret ten serwer rejestruje się w proxy co 15 sekund, aby LayMonitor Web proxy pokazywał jego pełny panel. Proxy musi mieć dostęp do nasłuchu web tego serwera. Puste pole zostawia serwer poza siecią."
 summary = "Na serwerze backend: adres LayMonitor Web Twojego proxy Velocity lub BungeeCord, na przykład http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "LayMonitor na proxy zapisuje tutaj nowy klucz przy pierwszym uruchomieniu; skopiuj go do networkSecret na każdym backendzie. Rejestracje są nim szyfrowane i podpisywane. Zmień go na proxy i na każdym backendzie, aby zablokować stare kopie."
 summary = "Klucz sieci współdzielony przez proxy i jego backendy."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "Puste pole dopasowuje ten serwer po porcie gry, co wystarcza, chyba że dwa backendy na różnych hostach używają tego samego portu."
 summary = "Na serwerze backend: jego nazwa na liście serwerów proxy."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "Jeśli ten port jest zajęty, LayMonitor sprawdza kolejno następne 99 portów i używa faktycznie powiązanego portu dla lokalnego połączenia przekaźnika oraz generowanych bezpośrednich adresów URL, gdy advertisedUrl jest puste. Zapisanie web.toml automatycznie uruchamia ponownie nasłuch."
 summary = "Preferowany port TCP serwera WWW."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor łączy się z relayUrl przy pierwszym /laymonitor web pair i przy każdym starcie, dopóki istnieje parowanie. Linki parowania zawierają wtedy także adres przekaźnika."
 summary = "Włącza wychodzącego klienta przekaźnika, aby przeglądarki docierały do serwera bez otwartego portu."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "Odczytywane tylko wtedy, gdy relayEnabled ma wartość true. Pozostaw puste, gdy przekaźnik jest wyłączony."
 summary = "Bazowy adres WSS brokera przekaźnika, np. wss://relay.arcane.art; ścieżka /agent jest dodawana automatycznie."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "Gdy true, nieuwierzytelnione żądania GET są odrzucane z kodem 401. Ustaw false tylko w całkowicie zaufanych środowiskach sieciowych."
 summary = "Wymaga prawidłowego tokenu uwierzytelniającego dla punktów końcowych HTTP tylko do odczytu."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "Puste używa pierwszego wiersza MOTD albo nazwy folderu serwera, gdy MOTD jest domyślne dla vanilla."
 summary = "Nazwa, którą LayMonitor Web pokazuje dla tego serwera."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "Każde użycie liczy czas od nowa. /laymonitor web pair expires= zastępuje tę wartość dla jednego linku. Od 1 do 365."
 summary = "Dni, przez które parowanie trwa bez użycia."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "Od 1 do 1000. Migawka ponad limit usuwa najstarsze."
 summary = "Migawki profilu i mapy cieplnej przechowywane w folderze snapshots."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "Od 1 do 3600. Profiler nigdy nie działa dłużej niż godzinę."
 summary = "Sekundy, po których działający profiler sam się zatrzymuje, gdy uruchomienie nie podaje limitu."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "Od 1 do 1000. Mniejsze wartości łapią krótsze wywołania, ale bardziej obciążają wątek serwera."
 summary = "Milisekundy między próbkami profilera, gdy uruchomienie ich nie podaje."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "Gracze bez moda widzą zwykły monitor paska działania niezależnie od tej wartości."
 summary = "Mod klienta LayMonitor: jego HUD i panele w grze dla graczy, którzy go mają."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "Gracze z zainstalowanym modem klienta LayMonitor."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "Wartość false nie przyjmuje żadnego klienta, a każdy gracz zachowuje monitor paska działania."
 summary = "Pozwala graczom z modem klienta LayMonitor łączyć się z tym serwerem."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "Wartość false zostawia klientów bez HUD; ich monitor paska działania pozostaje włączony."
 summary = "Przesyła wartości monitora do HUD klienta."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "Od 4096 do 4194304. Powyżej tej wartości otwarte widoki map odświeżają się rzadziej."
 summary = "Bajty widoku mapy na sekundę, które może odebrać jeden gracz."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "Od 256 do 1048576. Powyżej tej wartości aktualizacje gracza zwalniają, aż znów się zmieszczą."
 summary = "Bajty HUD na sekundę, które może odebrać jeden gracz, uśrednione z 10 sekund."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "Od 50 do 10000. Klient proszący o szybsze aktualizacje dostaje tę wartość."
 summary = "Najkrótszy czas między dwiema aktualizacjami HUD dla jednego gracza, w milisekundach."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "Wartość false zostawia panele tylko do odczytu dla wszystkich, także operatorów i administratorów."
 summary = "Pozwala panelom klienta zmieniać ustawienia: przełączniki, akcje, profiler i migawki."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "Wartość false zamyka panele. Gracze potrzebują laymonitor.use; laymonitor.client.operator i laymonitor.client.admin odblokowują więcej."
 summary = "Pozwala klientowi otwierać panele LayMonitor, które czytają to samo API co LayMonitor Web."
 

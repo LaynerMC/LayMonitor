@@ -1,8 +1,7 @@
 package art.arcane.laymonitor.content.directorcommand;
 
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
-import art.arcane.laymonitor.api.web.profiler.ProfileDtos;
-import art.arcane.laymonitor.api.web.profiler.SnapshotStore;
+import art.arcane.laymonitor.telemetry.profiler.ProfileDtos;
+import art.arcane.laymonitor.telemetry.profiler.SnapshotStore;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.localization.catalog.CommandMessages;
 import art.arcane.laymonitor.util.director.DirectorExecutor;

@@ -4,7 +4,7 @@ import art.arcane.laymonitor.api.rendering.MapTheme;
 import art.arcane.laymonitor.api.rendering.MegamapGrid;
 import art.arcane.laymonitor.api.rendering.Region;
 import art.arcane.laymonitor.api.rendering.RendererLayout;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.localization.catalog.RendererMessages;

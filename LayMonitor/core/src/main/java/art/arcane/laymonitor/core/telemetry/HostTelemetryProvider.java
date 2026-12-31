@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.core.telemetry;
 
 import art.arcane.laymonitor.platform.PlatformLog;
-import art.arcane.laymonitor.api.web.dto.EnvironmentDto;
+import art.arcane.laymonitor.telemetry.dto.EnvironmentDto;
 import art.arcane.laymonitor.content.sampler.GCStatsTracker;
 import art.arcane.volmlib.util.format.Form;
 import com.sun.management.OperatingSystemMXBean;

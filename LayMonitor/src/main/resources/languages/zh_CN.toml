@@ -670,109 +670,109 @@ impact = "较大值可更快刷新超大地图墙；较小值可限制调度器�
 impact = "设为 false 可阻止此调优项激活，同时保留其配置文件。"
 summary = "启用或禁用此调优项。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "LayMonitor 内置 HTTP/WebSocket 管理 API 的配置。保存 web.toml 后会自动应用更改。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "如果监听器可从 localhost 以外访问，请将此项设为反向代理的 HTTPS URL。LayMonitor 内置监听器仍仅支持 HTTP。保存 web.toml 后会自动应用更改。"
 summary = "向直接连接的 API 客户端公布的公共基础 URL。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "每一项都是一个来源：协议、主机和端口，不含路径；普通 http 仅限回环地址。来自其他来源的页面会以 origin_not_allowed 被拒绝。没有 Origin 的请求（例如中继发出的）不受影响。"
 summary = "允许使用直连监听器的浏览器来源。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "改为你自己托管的 LayMonitor Web，并把它的来源加入 allowedOrigins。"
 summary = "配对链接打开的 LayMonitor Web 地址。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "默认通配地址 :: 接受通过局域网、容器及端口转发访问的 IPv6 和 IPv4 映射流量。仅在同一主机上的反向代理或中继后使用回环地址。"
 summary = "网页监听器绑定的 IP 地址。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor 默认开放需要身份验证的 API。设为 false 则不绑定 HTTP 或 WebSocket 监听器。"
 summary = "启用内置网页监听器。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "设置 networkSecret 后，此服务器每 15 秒向代理注册一次，使代理的 LayMonitor Web 显示其完整仪表板。代理必须能访问此服务器的 Web 监听器。留空则此服务器不加入网络。"
 summary = "在后端服务器上：你的 Velocity 或 BungeeCord 代理的 LayMonitor Web 地址，例如 http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "代理上的 LayMonitor 在首次启动时会在此写入新密钥；请把它复制到每个后端的 networkSecret。注册信息使用它加密并签名。在代理和每个后端上更改它，即可挡住旧副本。"
 summary = "代理及其后端共用的网络密钥。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "留空则按游戏端口匹配此服务器，除非不同主机上的两个后端使用相同端口，否则这已足够。"
 summary = "在后端服务器上：它在代理服务器列表中的名称。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "如果此端口被占用，LayMonitor 会按顺序尝试接下来的 99 个端口。当 advertisedUrl 为空时，中继回环连接和生成的直连 URL 会使用实际绑定的端口。保存 web.toml 会自动重启监听器。"
 summary = "网页服务器优先使用的 TCP 端口。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor 会在第一次 /laymonitor web pair 时连接 relayUrl，并在存在配对期间每次启动时连接。配对链接随后也会带上中继地址。"
 summary = "启用出站中继客户端，让浏览器无需开放端口即可访问此服务器。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "仅在 relayEnabled 为 true 时读取。禁用中继时请留空。"
 summary = "中继代理的 WSS 基础 URL，例如 wss://relay.arcane.art; /agent 路径会自动附加。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "为 true 时，未经认证的 GET 请求会被以 401 拒绝。仅在完全可信的网络环境中设为 false。"
 summary = "只读 HTTP 端点需要有效的认证令牌。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "留空时使用 MOTD 的第一行；如果 MOTD 是原版默认值，则使用服务器文件夹名称。"
 summary = "LayMonitor Web 为此服务器显示的名称。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "每次使用都会重新计时。/laymonitor web pair expires= 可为单个链接覆盖此值。范围 1 到 365。"
 summary = "配对在未使用时持续的天数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1 到 1000。超过上限时保存快照会删除最旧的快照。"
 summary = "在 snapshots 文件夹中保留的分析和热力图快照数量。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1 到 3600。分析器运行时间绝不超过一小时。"
 summary = "启动时未指定上限时，运行中的分析器自动停止前的秒数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1 到 1000。值越小越能捕捉短调用，但服务器线程开销越大。"
 summary = "启动时未指定时使用的分析器采样间隔毫秒数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "无论此项如何设置，没有该模组的玩家都会看到常规的动作栏监视器。"
 summary = "LayMonitor 客户端模组：为安装了它的玩家提供 HUD 和游戏内面板。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "安装了 LayMonitor 客户端模组的玩家。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "设为 false 则不接受任何客户端，所有玩家保留动作栏监视器。"
 summary = "允许安装了 LayMonitor 客户端模组的玩家连接到此服务器。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "设为 false 则客户端没有 HUD；其动作栏监视器保持开启。"
 summary = "将监视器数值发送到客户端 HUD。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096 到 4194304。超出后，打开的地图视图更新频率会降低。"
 summary = "单个玩家每秒可接收的地图视图字节数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256 到 1048576。超出后该玩家的更新会变慢，直到重新符合限制。"
 summary = "单个玩家每秒可接收的 HUD 字节数，按 10 秒平均。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50 到 10000。请求更快更新的客户端会得到此值。"
 summary = "向单个玩家发送两次 HUD 更新之间的最短时间，单位为毫秒。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "设为 false 则面板对所有人只读，包括管理员和操作员。"
 summary = "允许客户端面板进行更改：开关、操作、分析器和快照。"
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "设为 false 则关闭面板。玩家需要 laymonitor.use；laymonitor.client.operator 和 laymonitor.client.admin 可解锁更多功能。"
 summary = "允许客户端打开 LayMonitor 面板，面板读取与 LayMonitor Web 相同的 API。"
 

@@ -2,7 +2,7 @@ package art.arcane.laymonitor.platform.bukkit;
 
 import art.arcane.laymonitor.LayMonitor;
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.core.controller.NearbyPlayerIndexController;
 import art.arcane.laymonitor.core.controller.NearbyPlayerIndexController.PlayerViewSnapshot;

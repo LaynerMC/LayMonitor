@@ -1,13 +1,13 @@
 package art.arcane.laymonitor.client.screen.health;
 
-import art.arcane.laymonitor.api.web.dto.EnvironmentDto;
-import art.arcane.laymonitor.api.web.dto.IncidentContributorDto;
-import art.arcane.laymonitor.api.web.dto.IncidentDto;
-import art.arcane.laymonitor.api.web.dto.MetricHistoryDescriptorDto;
-import art.arcane.laymonitor.api.web.dto.MetricRangeDto;
-import art.arcane.laymonitor.api.web.dto.MetricRangeSeriesDto;
-import art.arcane.laymonitor.api.web.dto.SummaryDto;
-import art.arcane.laymonitor.api.web.dto.WorldDto;
+import art.arcane.laymonitor.telemetry.dto.EnvironmentDto;
+import art.arcane.laymonitor.telemetry.dto.IncidentContributorDto;
+import art.arcane.laymonitor.telemetry.dto.IncidentDto;
+import art.arcane.laymonitor.telemetry.dto.MetricHistoryDescriptorDto;
+import art.arcane.laymonitor.telemetry.dto.MetricRangeDto;
+import art.arcane.laymonitor.telemetry.dto.MetricRangeSeriesDto;
+import art.arcane.laymonitor.telemetry.dto.SummaryDto;
+import art.arcane.laymonitor.telemetry.dto.WorldDto;
 import art.arcane.laymonitor.client.Lang;
 import art.arcane.laymonitor.client.LayMonitorClient;
 import art.arcane.laymonitor.client.data.ApiClient;

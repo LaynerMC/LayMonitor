@@ -670,109 +670,109 @@ impact = "Didesnės reikšmės greičiau atnaujina labai dideles žemėlapių si
 impact = "Nustatykite false, kad šis koregavimas nebūtų aktyvuojamas, o jo konfigūracijos failas liktų."
 summary = "Įjungia arba išjungia šį koregavimą."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "Įterptosios LayMonitor HTTP/WebSocket valdymo API konfigūracija. Pakeitimai pritaikomi automatiškai išsaugojus web.toml."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "Nurodykite atvirkštinio tarpinio serverio HTTPS URL, jei klausytuvas pasiekiamas ne vien per localhost. Įterptasis LayMonitor klausytuvas ir toliau palaiko tik HTTP. Pakeitimai pritaikomi automatiškai išsaugojus web.toml."
 summary = "Viešas bazinis URL, pateikiamas tiesioginiams API klientams."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "Kiekvienas įrašas yra kilmė: schema, mazgas ir prievadas be kelio; paprastas http tik per grįžtamąjį ryšį. Kitos kilmės puslapis atmetamas su origin_not_allowed. Užklausos be Origin, pvz., retransliatoriaus, nepaveikiamos."
 summary = "Naršyklės kilmės, kurioms leidžiama naudoti tiesioginį klausytoją."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "Pakeiskite jį savo talpinamu LayMonitor Web ir įtraukite jo kilmę į allowedOrigins."
 summary = "LayMonitor Web adresas, kurį atidaro susiejimo nuorodos."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "Numatytasis adresas :: priima IPv6 ir susietą IPv4 srautą iš vietinio tinklo, konteinerių ir peradresuotų prievadų. Atgalinės kilpos adresą naudokite tik už tame pačiame kompiuteryje veikiančio atvirkštinio tarpinio serverio arba perdavimo tarnybos."
 summary = "IP adresas, su kuriuo susiejama žiniatinklio klausyklė."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor pagal numatytuosius nustatymus atveria API su autentifikavimu. Nustatykite false, kad nebūtų atverta HTTP ar WebSocket klausyklė."
 summary = "Įjungia integruotą žiniatinklio klausyklę."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "Kai nustatytas networkSecret, šis serveris kas 15 sekundžių registruojasi tarpiniame serveryje, kad tarpinio serverio LayMonitor Web rodytų visą jo skydelį. Tarpinis serveris turi pasiekti šio serverio žiniatinklio klausyklę. Tuščia reikšmė palieka serverį už tinklo ribų."
 summary = "Backend serveryje: jūsų Velocity arba BungeeCord tarpinio serverio LayMonitor Web adresas, pvz., http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "Pirmą kartą paleistas tarpiniame serveryje, LayMonitor čia įrašo naują raktą; nukopijuokite jį į networkSecret kiekviename backend serveryje. Registracijos juo šifruojamos ir pasirašomos. Pakeiskite jį tarpiniame serveryje ir visuose backend serveriuose, kad senos kopijos nebegaliotų."
 summary = "Tinklo raktas, bendras tarpiniam serveriui ir jo backend serveriams."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "Kai reikšmė tuščia, šis serveris atpažįstamas pagal jo žaidimo prievadą. To pakanka, nebent du backend serveriai skirtinguose mazguose naudoja tą patį prievadą."
 summary = "Backend serveryje: jo pavadinimas tarpinio serverio serverių sąraše."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "Jei šis prievadas užimtas, LayMonitor iš eilės bando kitus 99 prievadus ir naudoja faktiškai susietą prievadą perdavimo tarnybos vietiniam ryšiui bei generuojamiems tiesioginiams URL, kai advertisedUrl tuščias. Išsaugojus web.toml, klausytuvas automatiškai paleidžiamas iš naujo."
 summary = "Pageidaujamas žiniatinklio serverio TCP prievadas."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor prisijungia prie relayUrl per pirmą /laymonitor web pair ir per kiekvieną paleidimą, kol yra susiejimas. Tada susiejimo nuorodose yra ir retransliatoriaus adresas."
 summary = "Įjungia išeinantį retransliatoriaus klientą, kad naršyklės pasiektų serverį be atviro prievado."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "Skaitoma tik kai relayEnabled yra true. Palikite tuščią, kai perdavimo tarnyba išjungta."
 summary = "Perdavimo tarnybos tarpininko bazinis WSS URL, pvz., wss://relay.arcane.art; kelias /agent pridedamas automatiškai."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "Kai true, neautentifikuotos GET užklausos atmetamos su 401. false nustatykite tik visiškai patikimose tinklo aplinkose."
 summary = "Reikalauja galiojančio autentifikavimo žetono tik skaitymo HTTP galiniams taškams."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "Tuščias naudoja pirmą MOTD eilutę arba serverio aplanko pavadinimą, kai MOTD yra vanilla numatytasis."
 summary = "Pavadinimas, kurį LayMonitor Web rodo šiam serveriui."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "Kiekvienas naudojimas laiką skaičiuoja iš naujo. /laymonitor web pair expires= jį pakeičia vienai nuorodai. Nuo 1 iki 365."
 summary = "Dienos, kurias susiejimas galioja nenaudojamas."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "Nuo 1 iki 1000. Kopija virš ribos ištrina seniausias."
 summary = "Profilio ir šilumos žemėlapio momentinės kopijos, laikomos aplanke snapshots."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "Nuo 1 iki 3600. Profiliuoklis niekada neveikia ilgiau nei valandą."
 summary = "Sekundės, po kurių veikiantis profiliuoklis pats sustoja, kai paleidimas nenurodo ribos."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "Nuo 1 iki 1000. Mažesnės reikšmės pagauna trumpesnius iškvietimus, bet labiau apkrauna serverio giją."
 summary = "Milisekundės tarp profiliuoklio mėginių, kai paleidimas jų nenurodo."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "Žaidėjai be modifikacijos mato įprastą veiksmų juostos monitorių, kad ir kas čia nurodyta."
 summary = "LayMonitor kliento modifikacija: jos HUD ir žaidimo skydeliai žaidėjams, kurie ją turi."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "Žaidėjai, įsidiegę LayMonitor kliento modifikaciją."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "false nepriima jokio kliento, ir visi žaidėjai lieka su veiksmų juostos monitoriumi."
 summary = "Leidžia žaidėjams su LayMonitor kliento modifikacija prisijungti prie šio serverio."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "false palieka klientus be HUD; jų veiksmų juostos monitorius lieka įjungtas."
 summary = "Siunčia monitoriaus reikšmes į kliento HUD."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "Nuo 4096 iki 4194304. Viršijus ribą atverti žemėlapio vaizdai atnaujinami rečiau."
 summary = "Žemėlapio vaizdo baitai per sekundę, kuriuos gali gauti vienas žaidėjas."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "Nuo 256 iki 1048576. Viršijus ribą žaidėjo atnaujinimai lėtėja, kol vėl telpa."
 summary = "HUD baitai per sekundę, kuriuos gali gauti vienas žaidėjas, 10 sekundžių vidurkis."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "Nuo 50 iki 10000. Klientas, prašantis dažnesnių atnaujinimų, gauna šią reikšmę."
 summary = "Trumpiausias laikas tarp dviejų HUD atnaujinimų vienam žaidėjui, milisekundėmis."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "false palieka skydelius tik skaitymui visiems, įskaitant operatorius ir administratorius."
 summary = "Leidžia kliento skydeliams keisti dalykus: jungiklius, veiksmus, profiliuoklį ir momentines kopijas."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "false uždaro skydelius. Žaidėjams reikia laymonitor.use; laymonitor.client.operator ir laymonitor.client.admin atrakina daugiau."
 summary = "Leidžia klientui atidaryti LayMonitor skydelius, kurie skaito tą pačią API kaip LayMonitor Web."
 

@@ -2,7 +2,6 @@ package art.arcane.laymonitor.core.telemetry;
 
 import art.arcane.laymonitor.api.metric.internal.PublishedMetricStore;
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.ws.CoalescingWsChannel;
 import art.arcane.laymonitor.core.controller.HistoryController;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.platform.PlatformLog;
@@ -15,7 +14,7 @@ import java.util.function.DoubleSupplier;
 import java.util.function.LongSupplier;
 
 /**
- * LayMonitor's own history, sampler, publishing, web socket and player activity samplers. {@link #refresh} runs once a
+ * LayMonitor's own history, sampler, publishing and player activity samplers. {@link #refresh} runs once a
  * second off the server thread.
  */
 public final class SelfTelemetry {
@@ -37,9 +36,6 @@ public final class SelfTelemetry {
   public interface Sources {
     HistoryController history();
 
-    boolean webAvailable();
-
-    int activeWebSocketSessions();
 
     PublishedMetricStore publishedStore();
   }
@@ -144,10 +140,6 @@ public final class SelfTelemetry {
         this::publishedAccepted, this::publishedAvailable, TelemetrySampler.Format.COUNT));
     register(controller, options("laymonitor-published-metrics-dropped", "Published Metrics Dropped", "samples", "minecraft:paper",
         this::publishedDropped, this::publishedAvailable, TelemetrySampler.Format.COUNT));
-    register(controller, options("laymonitor-websocket-sessions", "Active WebSocket Sessions", "sessions", "minecraft:compass",
-        () -> sources.activeWebSocketSessions(), sources::webAvailable, TelemetrySampler.Format.COUNT));
-    register(controller, options("laymonitor-websocket-coalesced-frames", "Coalesced WebSocket Frames", "frames", "minecraft:compass",
-        CoalescingWsChannel::coalescedFrames, () -> true, TelemetrySampler.Format.COUNT));
   }
 
   public void registerPlayerSamplers(SampleController controller) {

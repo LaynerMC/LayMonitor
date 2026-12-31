@@ -5,7 +5,7 @@ import art.arcane.laymonitor.api.rendering.LayMonitorRenderContext;
 import art.arcane.laymonitor.api.rendering.LayMonitorRenderer;
 import art.arcane.laymonitor.platform.MapRenderTarget;
 import org.bukkit.Bukkit;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.MapController;
 import art.arcane.laymonitor.core.controller.ObserverController;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;

@@ -2,7 +2,7 @@ package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.ObserverController;
 import art.arcane.laymonitor.model.SampledChunk;
 import art.arcane.laymonitor.util.common.scheduling.Ticker;

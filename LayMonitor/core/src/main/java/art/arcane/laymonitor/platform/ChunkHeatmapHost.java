@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.platform;
 
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.model.SampledChunk;
 

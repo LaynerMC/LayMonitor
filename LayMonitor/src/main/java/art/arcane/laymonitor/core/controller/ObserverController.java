@@ -21,7 +21,7 @@ package art.arcane.laymonitor.core.controller;
 
 import art.arcane.laymonitor.LayMonitor;
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.model.CostSnapshot;
 import art.arcane.laymonitor.model.SampledChunk;
 import art.arcane.laymonitor.model.SampledServer;

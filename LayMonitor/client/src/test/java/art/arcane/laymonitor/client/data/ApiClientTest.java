@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.client.data;
 
-import art.arcane.laymonitor.api.web.dto.SummaryDto;
-import art.arcane.laymonitor.api.web.dto.WorldDto;
+import art.arcane.laymonitor.telemetry.dto.SummaryDto;
+import art.arcane.laymonitor.telemetry.dto.WorldDto;
 import art.arcane.laymonitor.client.protocol.BodyCodec;
 import art.arcane.laymonitor.client.protocol.BodyEncoding;
 import art.arcane.laymonitor.client.protocol.ClientFrame;

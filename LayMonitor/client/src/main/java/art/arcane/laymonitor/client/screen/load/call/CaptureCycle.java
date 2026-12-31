@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.client.screen.load.call;
 
-import art.arcane.laymonitor.api.web.profiler.SnapshotStore;
+import art.arcane.laymonitor.telemetry.profiler.SnapshotStore;
 import art.arcane.laymonitor.client.LayMonitorClient;
 import art.arcane.laymonitor.client.data.ApiHandle;
 import art.arcane.laymonitor.client.screen.Route;

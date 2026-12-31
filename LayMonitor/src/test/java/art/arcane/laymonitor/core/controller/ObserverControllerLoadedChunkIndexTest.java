@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.core.controller;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.util.common.scheduling.Ticker;
 import io.papermc.paper.event.world.border.WorldBorderBoundsChangeEvent;
 import io.papermc.paper.event.world.border.WorldBorderCenterChangeEvent;

@@ -1,6 +1,5 @@
 package art.arcane.laymonitor.proxy;
 
-import art.arcane.laymonitor.api.web.WebConfiguration;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.platform.LanguageHost;
 import art.arcane.laymonitor.util.project.config.ConfigDescription;

@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.client.screen.controls;
 
-import art.arcane.laymonitor.api.web.dto.ConfigSectionDto;
-import art.arcane.laymonitor.api.web.dto.ControlItemDto;
+import art.arcane.laymonitor.telemetry.dto.ConfigSectionDto;
+import art.arcane.laymonitor.telemetry.dto.ControlItemDto;
 import art.arcane.laymonitor.client.Lang;
 import art.arcane.laymonitor.client.data.ApiHandle;
 import art.arcane.laymonitor.client.data.Format;

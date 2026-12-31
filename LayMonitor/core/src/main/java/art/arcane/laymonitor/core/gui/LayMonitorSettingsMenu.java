@@ -4,7 +4,7 @@ import art.arcane.laymonitor.api.action.Action;
 import art.arcane.laymonitor.api.feature.Feature;
 import art.arcane.laymonitor.api.sampler.Sampler;
 import art.arcane.laymonitor.api.tweak.Tweak;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.controller.ActionController;
 import art.arcane.laymonitor.core.controller.ComponentConfigEditor;
 import art.arcane.laymonitor.core.controller.FeatureController;

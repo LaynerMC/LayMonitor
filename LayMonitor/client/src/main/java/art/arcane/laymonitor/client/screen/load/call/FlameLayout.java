@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.client.screen.load.call;
 
-import art.arcane.laymonitor.api.web.profiler.ProfileDtos;
+import art.arcane.laymonitor.telemetry.profiler.ProfileDtos;
 import art.arcane.laymonitor.client.data.Format;
 import art.arcane.laymonitor.client.ui.kit.FlameRows;
 

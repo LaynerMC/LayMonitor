@@ -26,8 +26,7 @@ import art.arcane.laymonitor.api.tweak.Tweak;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.localization.catalog.RuntimeMessages;
 import art.arcane.laymonitor.model.LayMonitorConfiguration;
-import art.arcane.laymonitor.api.web.WebConfiguration;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.util.common.scheduling.TickedObject;
 import art.arcane.laymonitor.util.plugin.IController;
 import art.arcane.laymonitor.util.project.config.ConfigDescription;
@@ -87,7 +86,6 @@ public class HotloadController extends TickedObject implements IController {
 
   private transient File dataFolder;
   private transient File laymonitorToml;
-  private transient File webToml;
   private transient File localeFolder;
   private transient volatile HotloadRuntime hotloadRuntime;
   private transient volatile String lastSlowTickPollSummary = "poll=not-run";
@@ -211,13 +209,9 @@ public class HotloadController extends TickedObject implements IController {
     if (laymonitorToml == null) {
       laymonitorToml = LayMonitor.instance.getDataFile("laymonitor.toml");
     }
-    if (webToml == null) {
-      webToml = LayMonitor.instance.getDataFile("web.toml");
-    }
 
     List<File> watchedFiles = new ArrayList<>();
     watchedFiles.add(laymonitorToml);
-    watchedFiles.add(webToml);
     List<File> watchedDirectories = new ArrayList<>();
     for (String category : MANAGED_CATEGORIES) {
       File categoryFolder = LayMonitor.instance.getDataFolderNoCreate(category);
@@ -305,11 +299,7 @@ public class HotloadController extends TickedObject implements IController {
         if (!isCurrentRuntime(runtime)) {
           return;
         }
-        if (sameFile(change.file(), webToml)) {
-          applied.add(applyPreparedChange(runtime, change));
-        } else {
-          globalChanges.add(change);
-        }
+        globalChanges.add(change);
       }
 
       lastSlowTickPollSummary = "ioPoll=" + ((System.nanoTime() - pollStartNs) / 1_000_000L)
@@ -670,14 +660,6 @@ public class HotloadController extends TickedObject implements IController {
       };
     }
 
-    if (sameFile(file, webToml)) {
-      WebController controller = LayMonitor.controller(WebController.class);
-      if (controller == null) {
-        throw new IllegalStateException("Web controller is unavailable");
-      }
-      WebConfiguration prepared = WebController.prepareHotloadSnapshot(file, rawContent);
-      return () -> controller.applyHotloadSnapshot(prepared);
-    }
 
     if (LayMonitorLanguage.isLanguageFile(file)) {
       LayMonitorLanguage.PreparedReload preparedLanguage = LayMonitorLanguage.prepareHotload(
@@ -922,7 +904,7 @@ public class HotloadController extends TickedObject implements IController {
     }
 
     String relative = relativizeToDataFolder(file).replace('\\', '/').toLowerCase(Locale.ROOT);
-    if ("laymonitor.toml".equals(relative) || "web.toml".equals(relative)) {
+    if ("laymonitor.toml".equals(relative)) {
       return true;
     }
 
@@ -980,7 +962,6 @@ public class HotloadController extends TickedObject implements IController {
     Set<String> added = new HashSet<>();
 
     addIfConfig(files, added, laymonitorToml);
-    addIfConfig(files, added, webToml);
 
     if (dataFolder == null) {
       dataFolder = LayMonitor.instance == null ? null : LayMonitor.instance.getDataFolder();
@@ -1258,9 +1239,6 @@ public class HotloadController extends TickedObject implements IController {
   private Class<?> configType(File file) {
     if (isMainConfigFile(file)) {
       return LayMonitorConfiguration.class;
-    }
-    if (sameFile(file, webToml)) {
-      return WebConfiguration.class;
     }
     ManagedConfig target = resolveManagedConfig(file);
     if (target == null || LayMonitor.instance == null) {

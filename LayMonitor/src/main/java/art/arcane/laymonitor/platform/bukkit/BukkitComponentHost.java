@@ -7,7 +7,7 @@ import art.arcane.laymonitor.api.tweak.LayMonitorTickedTweak;
 import art.arcane.laymonitor.api.tweak.Tweak;
 import art.arcane.laymonitor.core.controller.IntegrationController;
 import art.arcane.laymonitor.core.controller.JobController;
-import art.arcane.laymonitor.core.controller.WebController;
+import art.arcane.laymonitor.core.gui.LayMonitorConfigGUI;
 import art.arcane.laymonitor.core.integration.IntegrationCapabilitySupport;
 import art.arcane.laymonitor.model.LayMonitorConfiguration;
 import art.arcane.laymonitor.platform.ComponentHost;
@@ -80,7 +80,7 @@ final class BukkitComponentHost implements ComponentHost {
 
   @Override
   public boolean applyConfigValue(String path, Object value) {
-    return WebController.applyConfigValueOnServerThread(path, value);
+    return LayMonitorConfigGUI.applyAndSave(null, path, value);
   }
 
   @Override

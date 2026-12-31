@@ -1,6 +1,5 @@
 package art.arcane.laymonitor.mod;
 
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.core.telemetry.RuntimeTelemetry;
 import art.arcane.laymonitor.mod.cost.ModCostProbe;

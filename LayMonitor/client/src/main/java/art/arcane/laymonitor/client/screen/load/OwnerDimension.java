@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.client.screen.load;
 
-import art.arcane.laymonitor.api.web.dto.OwnerCostDto;
+import art.arcane.laymonitor.telemetry.dto.OwnerCostDto;
 import art.arcane.laymonitor.client.Lang;
 import art.arcane.laymonitor.client.data.ApiHandle;
 import art.arcane.laymonitor.client.data.Format;

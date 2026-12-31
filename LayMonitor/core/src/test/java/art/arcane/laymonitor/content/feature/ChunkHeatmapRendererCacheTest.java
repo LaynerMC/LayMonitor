@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.api.rendering.Region;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.platform.ChunkHeatmapHost;
 import art.arcane.laymonitor.platform.MapAnchorHost;

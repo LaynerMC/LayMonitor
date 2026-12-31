@@ -1,10 +1,10 @@
 package art.arcane.laymonitor.mod;
 
-import art.arcane.laymonitor.api.web.heatmap.ChunkGridExporter;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapChunkSampler;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapGridScanner;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapScan;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapChunkSampler;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapGridScanner;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapScan;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.content.sampler.SamplerEntities;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.mod.mixin.ChunkMapAccess;

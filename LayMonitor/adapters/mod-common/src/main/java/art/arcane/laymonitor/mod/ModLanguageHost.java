@@ -3,7 +3,6 @@ package art.arcane.laymonitor.mod;
 import art.arcane.laymonitor.api.entity.EntityPriority;
 import art.arcane.laymonitor.api.monitor.MonitoringSettings;
 import art.arcane.laymonitor.api.rendering.MapSettings;
-import art.arcane.laymonitor.api.web.WebConfiguration;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
 import art.arcane.laymonitor.platform.LanguageHost;
 import art.arcane.laymonitor.util.project.config.ConfigDescription;

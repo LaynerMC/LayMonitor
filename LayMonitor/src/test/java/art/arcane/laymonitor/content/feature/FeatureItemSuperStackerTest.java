@@ -2,7 +2,7 @@ package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.LayMonitor;
 import art.arcane.laymonitor.api.feature.FeatureIntegrity;
-import art.arcane.laymonitor.api.web.KnobSerializer;
+import art.arcane.laymonitor.telemetry.KnobSerializer;
 import art.arcane.laymonitor.content.sampler.BukkitEntityTracker;
 import art.arcane.laymonitor.content.sampler.SamplerEntities;
 import art.arcane.laymonitor.core.controller.EntityController;

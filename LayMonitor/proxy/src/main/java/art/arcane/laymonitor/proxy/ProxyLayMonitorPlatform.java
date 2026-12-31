@@ -1,7 +1,6 @@
 package art.arcane.laymonitor.proxy;
 
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
 import art.arcane.laymonitor.core.controller.SampleController;
 import art.arcane.laymonitor.core.telemetry.HostTelemetrySnapshot;
 import art.arcane.laymonitor.core.telemetry.RuntimeTelemetry;
@@ -125,10 +124,6 @@ final class ProxyLayMonitorPlatform implements LayMonitorPlatform {
     return host.dispatchConsoleCommand(command.startsWith("/") ? command.substring(1) : command);
   }
 
-  @Override
-  public Optional<LayMonitorWebServer> webServer() {
-    return Optional.ofNullable(webServer.get());
-  }
 
   @Override
   public Optional<SamplerHost> samplerHost() {

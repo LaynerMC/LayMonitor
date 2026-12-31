@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.content.feature;
 
-import art.arcane.laymonitor.api.web.profiler.SamplingProfiler;
+import art.arcane.laymonitor.telemetry.profiler.SamplingProfiler;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

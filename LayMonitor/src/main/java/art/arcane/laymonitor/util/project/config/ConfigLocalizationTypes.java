@@ -5,7 +5,6 @@ import art.arcane.laymonitor.api.feature.LayMonitorFeature;
 import art.arcane.laymonitor.api.tweak.LayMonitorTweak;
 import art.arcane.laymonitor.api.monitor.MonitoringSettings;
 import art.arcane.laymonitor.api.rendering.MapSettings;
-import art.arcane.laymonitor.api.web.WebConfiguration;
 import art.arcane.laymonitor.content.action.ActionCaptureProfile;
 import art.arcane.laymonitor.content.action.ActionCollectGarbage;
 import art.arcane.laymonitor.content.action.ActionHopperNetworkNormalize;

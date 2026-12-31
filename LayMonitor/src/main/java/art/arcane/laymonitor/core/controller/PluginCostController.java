@@ -20,7 +20,7 @@
 package art.arcane.laymonitor.core.controller;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.integration.IntegrationCapabilitySupport;
 import art.arcane.laymonitor.core.plugincost.SamplerPluginCost;
 import art.arcane.laymonitor.platform.cost.OwnerGauge;

@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.core.controller;
 
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;

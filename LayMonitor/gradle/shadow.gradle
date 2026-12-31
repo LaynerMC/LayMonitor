@@ -37,7 +37,6 @@ ext.relocatedLibraries = [
     'com.google.gson': 'gson',
     'net.kyori': 'kyori',
     'com.moandjiezana.toml': 'toml',
-    'io.javalin': 'javalin',
     'org.eclipse.jetty': 'jetty',
     'jakarta.servlet': 'servlet',
     'kotlin': 'kotlin',

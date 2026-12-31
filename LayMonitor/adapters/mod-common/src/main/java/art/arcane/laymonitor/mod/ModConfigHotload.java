@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.mod;
 
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.WebRevisions;
+import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.controller.ComponentConfigEditor;
 import art.arcane.laymonitor.core.controller.LayMonitorComponents;
 import art.arcane.laymonitor.core.controller.SampleController;

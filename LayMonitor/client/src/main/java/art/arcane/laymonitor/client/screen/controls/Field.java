@@ -1,8 +1,8 @@
 package art.arcane.laymonitor.client.screen.controls;
 
-import art.arcane.laymonitor.api.web.dto.ActionParamDto;
-import art.arcane.laymonitor.api.web.dto.ConfigNodeDto;
-import art.arcane.laymonitor.api.web.dto.KnobDto;
+import art.arcane.laymonitor.telemetry.dto.ActionParamDto;
+import art.arcane.laymonitor.telemetry.dto.ConfigNodeDto;
+import art.arcane.laymonitor.telemetry.dto.KnobDto;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

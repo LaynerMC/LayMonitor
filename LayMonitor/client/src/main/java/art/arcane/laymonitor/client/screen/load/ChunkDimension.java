@@ -1,10 +1,10 @@
 package art.arcane.laymonitor.client.screen.load;
 
-import art.arcane.laymonitor.api.web.dto.WorldDto;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapCellDto;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapDto;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapSummaryDto;
-import art.arcane.laymonitor.api.web.profiler.SnapshotStore;
+import art.arcane.laymonitor.telemetry.dto.WorldDto;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapCellDto;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapDto;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapSummaryDto;
+import art.arcane.laymonitor.telemetry.profiler.SnapshotStore;
 import art.arcane.laymonitor.client.Lang;
 import art.arcane.laymonitor.client.data.Access;
 import art.arcane.laymonitor.client.data.ApiHandle;

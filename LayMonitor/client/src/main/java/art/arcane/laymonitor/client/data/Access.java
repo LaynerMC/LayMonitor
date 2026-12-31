@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.client.data;
 
-import art.arcane.laymonitor.api.web.dto.ActionDescriptorDto;
+import art.arcane.laymonitor.telemetry.dto.ActionDescriptorDto;
 import art.arcane.laymonitor.client.protocol.ClientRole;
 
 /** What a role may change, mirroring the scopes the server checks on each route. */

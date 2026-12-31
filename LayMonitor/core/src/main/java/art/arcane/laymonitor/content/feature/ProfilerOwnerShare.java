@@ -1,7 +1,7 @@
 package art.arcane.laymonitor.content.feature;
 
-import art.arcane.laymonitor.api.web.profiler.ProfileDtos;
-import art.arcane.laymonitor.api.web.profiler.SamplingProfiler;
+import art.arcane.laymonitor.telemetry.profiler.ProfileDtos;
+import art.arcane.laymonitor.telemetry.profiler.SamplingProfiler;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.proxy;
 
-import art.arcane.laymonitor.api.web.network.NetworkView;
+import art.arcane.laymonitor.telemetry.network.NetworkView;
 import art.arcane.laymonitor.platform.LayMonitorCommandSender;
 
 import java.io.File;

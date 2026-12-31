@@ -670,109 +670,109 @@ impact = "Yüksek değerler çok büyük harita duvarlarını daha erken yeniler
 impact = "Yapılandırma dosyasını koruyarak bu ince ayarın etkinleşmesini durdurmak için false yapın."
 summary = "Bu ince ayarı etkinleştirir veya devre dışı bırakır."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
 description = "LayMonitor’in yerleşik HTTP/WebSocket yönetim API’sinin yapılandırması. web.toml kaydedildiğinde değişiklikler otomatik olarak uygulanır."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.advertisedurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
 impact = "Dinleyiciye localhost dışından erişilebiliyorsa ters vekil sunucunun HTTPS URL’sini ayarlayın. LayMonitor’in yerleşik dinleyicisi yalnızca HTTP desteklemeye devam eder. web.toml kaydedildiğinde değişiklikler otomatik olarak uygulanır."
 summary = "Doğrudan API istemcilerine bildirilen genel temel URL."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.allowedorigins]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
 impact = "Her girdi bir kaynaktır: şema, ana makine ve bağlantı noktası, yol olmadan; düz http yalnızca geri döngüde. Başka bir kaynaktan gelen sayfa origin_not_allowed ile reddedilir. Aktarıcınınki gibi Origin içermeyen istekler etkilenmez."
 summary = "Doğrudan dinleyiciyi kullanabilecek tarayıcı kaynakları."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.appurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
 impact = "Kendi barındırdığınız bir LayMonitor Web ile değiştirin ve kaynağını allowedOrigins listesine ekleyin."
 summary = "Eşleştirme bağlantılarının açtığı LayMonitor Web adresi."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenaddress]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
 impact = "Varsayılan :: joker adresi; yerel ağ, kapsayıcı ve port yönlendirme erişimi için IPv6 ve IPv4 eşlemeli trafiği kabul eder. Geri döngü adresini yalnızca aynı makinedeki bir ters vekil veya aktarıcının arkasında kullanın."
 summary = "Web dinleyicisinin bağlandığı IP adresi."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.listenerenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
 impact = "LayMonitor varsayılan olarak kimlik doğrulamalı API’yi açar. HTTP veya WebSocket dinleyicisi açmamak için false olarak ayarlayın."
 summary = "Yerleşik web dinleyicisini etkinleştirir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkproxyurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
 impact = "networkSecret ayarlandığında bu sunucu, proxy'nin LayMonitor Web'i tam panosunu göstersin diye proxy'ye her 15 saniyede bir kaydolur. Proxy, bu sunucunun web dinleyicisine ulaşabilmelidir. Boş bırakmak sunucuyu ağın dışında tutar."
 summary = "Bir backend sunucuda: Velocity veya BungeeCord proxy'nin LayMonitor Web adresi, örneğin http://10.0.0.5:9696."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networksecret]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
 impact = "Proxy üzerindeki LayMonitor ilk başlatmada buraya yeni bir anahtar yazar; bunu her backend'de networkSecret içine kopyala. Kayıtlar bununla şifrelenir ve imzalanır. Eski kopyaları dışarıda bırakmak için proxy'de ve her backend'de değiştir."
 summary = "Proxy ile backend'lerinin paylaştığı ağ anahtarı."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.networkservername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
 impact = "Boş bırakılırsa bu sunucu oyun portuyla eşleştirilir; farklı ana makinelerdeki iki backend aynı portu paylaşmadıkça bu yeterlidir."
 summary = "Bir backend sunucuda: proxy'nin sunucu listesindeki adı."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.port]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
 impact = "Bu port doluysa LayMonitor sonraki 99 portu sırayla dener ve advertisedUrl boş olduğunda aktarıcının yerel bağlantısı ve oluşturulan doğrudan URL’ler için gerçekten bağlanılan portu kullanır. web.toml dosyasını kaydetmek dinleyiciyi otomatik olarak yeniden başlatır."
 summary = "Web sunucusu için tercih edilen TCP bağlantı noktası."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayenabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
 impact = "LayMonitor ilk /laymonitor web pair komutunda ve bir eşleştirme var olduğu sürece her başlangıçta relayUrl adresine bağlanır. Eşleştirme bağlantıları o zaman aktarıcı adresini de taşır."
 summary = "Tarayıcıların açık bir bağlantı noktası olmadan bu sunucuya ulaşması için giden aktarıcı istemcisini etkinleştirir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.relayurl]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
 impact = "Yalnızca relayEnabled true olduğunda okunur. Aktarma devre dışıysa boş bırakın."
 summary = "Aktarma aracısının temel WSS URL'si, ör. wss://relay.arcane.art; /agent yolu otomatik olarak eklenir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.requiretokenforreads]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
 impact = "true olduğunda kimliği doğrulanmamış GET istekleri 401 ile reddedilir. Yalnızca tamamen güvenilir ağ ortamlarında false yapın."
 summary = "Salt okunur HTTP uç noktaları için geçerli bir kimlik doğrulama belirteci gerektirir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.servername]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
 impact = "Boş bırakılırsa MOTD'nin ilk satırı, MOTD vanilla varsayılanıysa sunucu klasörünün adı kullanılır."
 summary = "LayMonitor Web'in bu sunucu için gösterdiği ad."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.tokendays]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
 impact = "Her kullanım süreyi yeniden başlatır. /laymonitor web pair expires= bunu tek bir bağlantı için değiştirir. 1 ile 365 arası."
 summary = "Bir eşleştirmenin kullanılmadan sürdüğü gün sayısı."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.snapshotretention]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
 impact = "1 ile 1000 arası. Sınırı aşan bir anlık görüntü en eskileri siler."
 summary = "snapshots klasöründe tutulan profil ve ısı haritası anlık görüntüleri."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilermaxseconds]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
 impact = "1 ile 3600 arası. Profil oluşturucu asla bir saatten uzun çalışmaz."
 summary = "Başlatma bir sınır seçmediğinde çalışan profil oluşturucunun kendiliğinden durduğu saniye."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.profilerintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
 impact = "1 ile 1000 arası. Düşük değerler daha kısa çağrıları yakalar ama sunucu iş parçacığına daha pahalıya gelir."
 summary = "Başlatma bir değer seçmediğinde profil oluşturucu örnekleri arasındaki milisaniye."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration.field.client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
 impact = "Modu olmayan oyuncular bu değerden bağımsız olarak olağan eylem çubuğu monitörünü görür."
 summary = "LayMonitor istemci modu: modu olan oyuncular için HUD'u ve oyun içi panelleri."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
 description = "LayMonitor istemci modu kurulu oyuncular."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.enabled]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
 impact = "false hiçbir istemciyi kabul etmez ve her oyuncu eylem çubuğu monitörünü korur."
 summary = "LayMonitor istemci modu olan oyuncuların bu sunucuya bağlanmasına izin verir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.hud]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
 impact = "false istemcileri HUD'suz bırakır; eylem çubuğu monitörleri açık kalır."
 summary = "Monitör değerlerini istemcinin HUD'una gönderir."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mapsmaxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
 impact = "4096 ile 4194304 arası. Aşıldığında açık harita görünümleri daha seyrek güncellenir."
 summary = "Bir oyuncunun alabileceği saniye başına harita görünümü baytı."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.maxbytespersecond]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
 impact = "256 ile 1048576 arası. Aşıldığında oyuncunun güncellemeleri tekrar sığana kadar yavaşlar."
 summary = "Bir oyuncunun alabileceği saniye başına HUD baytı, 10 saniyelik ortalama."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.minhudperiodms]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
 impact = "50 ile 10000 arası. Daha hızlı güncelleme isteyen istemci bu değeri alır."
 summary = "Bir oyuncuya giden iki HUD güncellemesi arasındaki en kısa süre, milisaniye cinsinden."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.mutations]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
 impact = "false panelleri operatörler ve yöneticiler dahil herkes için salt okunur tutar."
 summary = "İstemcinin panellerinin değişiklik yapmasına izin verir: anahtarlar, eylemler, profil oluşturucu ve anlık görüntüler."
 
-[config.documentation.annotation.art.arcane.laymonitor.api.web.webconfiguration_client.field.panels]
+[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
 impact = "false panelleri kapatır. Oyuncuların laymonitor.use iznine ihtiyacı vardır; laymonitor.client.operator ve laymonitor.client.admin daha fazlasını açar."
 summary = "İstemcinin, LayMonitor Web ile aynı API'yi okuyan LayMonitor panellerini açmasına izin verir."
 

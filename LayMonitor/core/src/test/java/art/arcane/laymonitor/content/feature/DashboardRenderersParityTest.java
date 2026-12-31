@@ -6,7 +6,7 @@ import art.arcane.laymonitor.api.rendering.MegamapGrid;
 import art.arcane.laymonitor.api.rendering.LayMonitorRenderer;
 import art.arcane.laymonitor.api.rendering.RendererLayMonitorMetrics;
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.api.web.heatmap.HeatmapWorldRef;
+import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.content.sampler.SamplerIncidentScore;
 import art.arcane.laymonitor.content.sampler.SamplerLayMonitorJobsQueue;
 import art.arcane.laymonitor.content.sampler.SamplerSchedulerBacklog;

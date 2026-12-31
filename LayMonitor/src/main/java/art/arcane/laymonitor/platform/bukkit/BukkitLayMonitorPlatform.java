@@ -1,8 +1,6 @@
 package art.arcane.laymonitor.platform.bukkit;
 
 import art.arcane.laymonitor.LayMonitor;
-import art.arcane.laymonitor.api.web.LayMonitorWebServer;
-import art.arcane.laymonitor.core.controller.WebController;
 import art.arcane.laymonitor.core.controller.EventController;
 import art.arcane.laymonitor.platform.CapabilityRefusal;
 import art.arcane.laymonitor.platform.CommandHost;
@@ -235,11 +233,6 @@ public final class BukkitLayMonitorPlatform implements LayMonitorPlatform {
     return handle instanceof World world ? Optional.of(new BukkitLayMonitorWorld(world)) : Optional.empty();
   }
 
-  @Override
-  public Optional<LayMonitorWebServer> webServer() {
-    LayMonitor laymonitor = LayMonitor.instance;
-    return laymonitor == null ? Optional.empty() : Optional.ofNullable(LayMonitor.controller(WebController.class));
-  }
 
   // Sampler hosts
 

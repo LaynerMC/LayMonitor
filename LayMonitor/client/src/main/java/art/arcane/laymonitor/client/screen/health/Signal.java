@@ -1,6 +1,6 @@
 package art.arcane.laymonitor.client.screen.health;
 
-import art.arcane.laymonitor.api.web.dto.IncidentContributorDto;
+import art.arcane.laymonitor.telemetry.dto.IncidentContributorDto;
 import art.arcane.laymonitor.client.data.Format;
 import art.arcane.laymonitor.client.data.Readable;
 import art.arcane.laymonitor.client.data.Status;
