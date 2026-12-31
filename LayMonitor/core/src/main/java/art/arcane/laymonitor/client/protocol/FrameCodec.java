@@ -12,8 +12,6 @@ import java.util.List;
 public final class FrameCodec {
   public static final int C2S_HELLO = 0x01;
   public static final int C2S_SUBSCRIBE = 0x02;
-  public static final int C2S_REQUEST = 0x03;
-  public static final int C2S_CANCEL = 0x04;
   public static final int C2S_HUD_MODE = 0x05;
   public static final int C2S_MAP_LIST = 0x06;
   public static final int C2S_MAP_OPEN = 0x07;
@@ -28,8 +26,6 @@ public final class FrameCodec {
   public static final int S2C_CATALOG = 0x42;
   public static final int S2C_MONITOR = 0x43;
   public static final int S2C_HUD = 0x44;
-  public static final int S2C_RESPONSE = 0x45;
-  public static final int S2C_REVISIONS = 0x46;
   public static final int S2C_EVENT = 0x47;
   public static final int S2C_RESET = 0x48;
   public static final int S2C_MAP_LISTING = 0x49;
@@ -106,17 +102,6 @@ public final class FrameCodec {
       for (String id : subscribe.samplerIds()) {
         out.string(id, ID);
       }
-    } else if (frame instanceof ClientFrame.Request) {
-      ClientFrame.Request request = (ClientFrame.Request) frame;
-      apiPath(request.path());
-      out.u8(C2S_REQUEST);
-      out.varInt(request.id());
-      out.u8(request.method().ordinal());
-      out.string(request.path(), TEXT);
-      out.bytes(request.body(), FrameLimits.MAX_C2S_FRAME_BYTES);
-    } else if (frame instanceof ClientFrame.Cancel) {
-      out.u8(C2S_CANCEL);
-      out.varInt(((ClientFrame.Cancel) frame).id());
     } else if (frame instanceof ClientFrame.HudMode) {
       out.u8(C2S_HUD_MODE);
       out.bool(((ClientFrame.HudMode) frame).replaceVanilla());
@@ -233,16 +218,6 @@ public final class FrameCodec {
         out.string(entry.suffix(), ID);
         out.bool(entry.available());
       }
-    } else if (frame instanceof ServerFrame.Response) {
-      ServerFrame.Response response = (ServerFrame.Response) frame;
-      out.u8(S2C_RESPONSE);
-      out.varInt(response.id());
-      out.varInt(response.status());
-      out.u8(response.encoding().ordinal());
-      out.bytes(response.body(), FrameLimits.MAX_S2C_FRAME_BYTES);
-    } else if (frame instanceof ServerFrame.Revisions) {
-      out.u8(S2C_REVISIONS);
-      out.bytes(((ServerFrame.Revisions) frame).json(), FrameLimits.MAX_S2C_FRAME_BYTES);
     } else if (frame instanceof ServerFrame.Event) {
       ServerFrame.Event event = (ServerFrame.Event) frame;
       out.u8(S2C_EVENT);
@@ -295,15 +270,6 @@ public final class FrameCodec {
         }
         return new ClientFrame.Subscribe(period, ids);
       }
-      case C2S_REQUEST: {
-        int id = in.varInt();
-        RequestMethod method = ordinal(RequestMethod.values(), in.u8(), "method");
-        String path = in.string(TEXT);
-        apiPath(path);
-        return new ClientFrame.Request(id, method, path, in.bytes(FrameLimits.MAX_C2S_FRAME_BYTES));
-      }
-      case C2S_CANCEL:
-        return new ClientFrame.Cancel(in.varInt());
       case C2S_HUD_MODE: {
         boolean replace = in.bool();
         return new ClientFrame.HudMode(replace, in.remaining() > 0 ? in.bool() : replace);
@@ -398,14 +364,6 @@ public final class FrameCodec {
         }
         return new ServerFrame.Hud(seq, capturedAt, flags, entries);
       }
-      case S2C_RESPONSE: {
-        int id = in.varInt();
-        int status = in.varInt();
-        BodyEncoding encoding = ordinal(BodyEncoding.values(), in.u8(), "encoding");
-        return new ServerFrame.Response(id, status, encoding, in.bytes(FrameLimits.MAX_S2C_FRAME_BYTES));
-      }
-      case S2C_REVISIONS:
-        return new ServerFrame.Revisions(in.bytes(FrameLimits.MAX_S2C_FRAME_BYTES));
       case S2C_EVENT: {
         EventKind kind = ordinal(EventKind.values(), in.u8(), "event");
         return new ServerFrame.Event(kind, in.bytes(FrameLimits.MAX_S2C_FRAME_BYTES));
@@ -456,12 +414,6 @@ public final class FrameCodec {
   private static void bound(int count, int max, String what) {
     if (count > max) {
       throw new IllegalArgumentException(count + " " + what + " exceed " + max);
-    }
-  }
-
-  private static void apiPath(String path) {
-    if (!path.startsWith(FrameLimits.API_PREFIX)) {
-      throw new IllegalArgumentException("path outside " + FrameLimits.API_PREFIX);
     }
   }
 

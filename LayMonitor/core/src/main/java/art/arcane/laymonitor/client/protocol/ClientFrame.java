@@ -18,18 +18,6 @@ public sealed interface ClientFrame {
     }
   }
 
-  /** A web API call; {@code path} includes the query and starts with {@link FrameLimits#API_PREFIX}. */
-  record Request(int id, RequestMethod method, String path, byte[] body) implements ClientFrame {
-    public Request {
-      Objects.requireNonNull(method, "method");
-      Objects.requireNonNull(path, "path");
-      Objects.requireNonNull(body, "body");
-    }
-  }
-
-  record Cancel(int id) implements ClientFrame {
-  }
-
   /**
    * Whether LayMonitor's HUD replaces the action bar monitor, and whether the HUD's monitor shows, so a monitor command
    * flips what the player sees.

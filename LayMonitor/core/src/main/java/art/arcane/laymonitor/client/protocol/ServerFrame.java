@@ -69,21 +69,6 @@ public sealed interface ServerFrame {
     }
   }
 
-  /** A web API answer; the body is JSON, deflated when {@link BodyEncoding#DEFLATE}. */
-  record Response(int id, int status, BodyEncoding encoding, byte[] body) implements ServerFrame {
-    public Response {
-      Objects.requireNonNull(encoding, "encoding");
-      Objects.requireNonNull(body, "body");
-    }
-  }
-
-  /** The {@code WebRevisions.Snapshot} JSON. */
-  record Revisions(byte[] json) implements ServerFrame {
-    public Revisions {
-      Objects.requireNonNull(json, "json");
-    }
-  }
-
   record Event(EventKind kind, byte[] json) implements ServerFrame {
     public Event {
       Objects.requireNonNull(kind, "kind");
