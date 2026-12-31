@@ -23,14 +23,11 @@
 #
 # === Variablen ===
 # Variablennamen unverändert lassen und nur die Variablen der jeweiligen Nachricht verwenden.
-#   {access}  Rolle oder Berechtigungen einer LayMonitor-Web-Kopplung
 #   {action}  Aktionsname oder Richtung der Farbanpassung
 #   {actionbar}  Ob ein Spieler mit LayMonitor-Client noch den Actionbar-Monitor sieht: an oder aus
 #   {actions}  Anzahl eingereihter Aktionen oder Liste ausgeschlossener Aktionsnamen
 #   {active}  Anzahl aktiver Funktionen oder Tweaks
-#   {actor}  Webbenutzer, der eine Änderung vorgenommen hat
 #   {added}  Ob eine Funktion nach der Aktivierung wieder in der aktiven Registrierung steht; Durch eine Sprachaktualisierung hinzugefügte Nachrichten
-#   {address}  Host und Port eines Servers hinter dem Proxy
 #   {after}  Konfigurationswert, Sprachnachricht oder Heap-Belegung nach einer Änderung
 #   {age}  Alter der Integrationsdaten in Sekunden
 #   {amount}  Anzahl zu vergebender Gegenstände
@@ -44,7 +41,6 @@
 #   {before}  Konfigurationswert, Sprachnachricht oder Heap-Belegung vor einer Änderung
 #   {checked}  Anzahl geprüfter Sampler
 #   {chunks}  Anzahl der von einer Aktion betroffenen Chunks
-#   {client}  Browsername, von dem eine LayMonitor-Web-Kopplung stammt
 #   {command}  Befehlspfad
 #   {count}  Anzahl der Einträge, Module, Änderungen oder Testergebnisse
 #   {current}  Aktuelle Seitennummer
@@ -60,10 +56,8 @@
 #   {entities}  Anzahl der von einer Aktion betroffenen Entitäten
 #   {entry}  Eintrag in der Integrationszeitleiste
 #   {exceptions}  Während eines Lasttestdurchlaufs aufgezeichnete LayMonitor-Ausnahmen
-#   {expires}  Wann eine LayMonitor-Web-Kopplung ohne Nutzung endet
 #   {fail}  Anzahl fehlgeschlagener Prüfungen
 #   {file}  Dateiname einer Konfiguration, Sprache oder Plugin-API
-#   {fingerprint}  Fingerabdruck des Servers oder Web-Tokens
 #   {finite}  Anzahl der Sampler, die endliche Werte zurückgeben
 #   {frames}  Anzahl der Gegenstandsrahmen in der aktiven Kartenwand
 #   {free}  Freier physischer oder virtueller Speicher
@@ -89,12 +83,8 @@
 #   {kept}  Bei einer Sprachaktualisierung behaltene lokale Änderungen
 #   {key}  Befehlsparameterschlüssel, Konfigurationsschlüssel oder Sprachnachrichten-ID
 #   {label}  Bezeichnung eines Benchmarks, Messwerts, einer Einstellung, eines Befehls oder Web-Tokens
-#   {lifetime}  Wie lange eine LayMonitor-Web-Kopplung ohne Nutzung besteht
 #   {line}  Nummer der bearbeiteten Zeile in einer mehrzeiligen Nachricht
 #   {lines}  Anzahl durchsuchter Serverprotokollzeilen
-#   {link}  LayMonitor-Web-Kopplungslink
-#   {links}  Anzahl noch nicht geöffneter LayMonitor-Web-Kopplungslinks
-#   {listener}  Adresse, an die der LayMonitor-Web-Listener gebunden ist
 #   {loaded}  Anzahl der beim Vorladen neu geladenen Chunks
 #   {locale}  Angezeigter, ausgewählter oder bearbeiteter Sprachcode
 #   {matched}  Welten, deren automatischer Speicherzustand dem Referenzzustand des Tests entspricht
@@ -112,7 +102,6 @@
 #   {offenders}  Anzahl der Sampler, die nicht endliche Werte zurückgeben
 #   {options}  Zulässige Konfigurationswerte
 #   {p95}  95. Perzentil der Tickdauer während eines Lasttests in ms
-#   {origin}  Browser-Ursprung einer Anfrage
 #   {parameter}  Name des Befehlsparameters
 #   {parameters}  Ignorierte Befehlsparameter
 #   {pass}  Anzahl bestandener Prüfungen
@@ -138,7 +127,6 @@
 #   {laymonitor_errors}  Anzahl der im Serverprotokoll gefundenen LayMonitor-Fehlerzeilen
 #   {reason}  Erklärung eines Fehlers, einer Ablehnung oder einer Nichtverfügbarkeit
 #   {registered}  Anzahl registrierter Module
-#   {relay}  Zustand des LayMonitor-Web-Relays
 #   {remaining}  Verbleibende Wartezeit bis zur nächsten Sprachprüfung
 #   {removed_first}  Ob die erste Deaktivierung eine Funktion aus der aktiven Registrierung entfernt hat
 #   {removed_second}  Ob die wiederholte Deaktivierung eine Funktion aus der aktiven Registrierung entfernt hat
@@ -149,7 +137,6 @@
 #   {sampler}  Name oder Kennung des Samplers
 #   {samplers}  Liste der Integrationssampler oder fehlerhaften Sampler
 #   {scope}  Geltungsbereich der Karte oder Distanzeinstellung
-#   {scopes}  Berechtigungen einer LayMonitor-Web-Kopplung
 #   {score}  Benchmark-Punktzahl
 #   {seconds}  Countdown oder Lasttestdauer in Sekunden
 #   {section}  Konfigurationsabschnitt oder Abschnitt des Spracheneditors
@@ -158,7 +145,6 @@
 #   {since_run}  Seit Beginn des aktuellen Tests gemeldete Fehler
 #   {size}  Maximale oder aktive Abmessungen der Kartenwand
 #   {skip}  Anzahl übersprungener Prüfungen
-#   {sockets}  Anzahl offener LayMonitor-Web-Sockets
 #   {spawn_y}  Höhe, auf der der Block für den Schwerkrafttest erzeugt wurde
 #   {state}  Zustand einer Aktion oder eines Plugin-API-Pakets
 #   {status}  Bezeichnung des Integrationsstatus oder Konfigurationszustands
@@ -173,7 +159,6 @@
 #   {tier}  Schweregrad des Vorfallablaufs
 #   {timing}  Zeit für Fähigkeits-Callbacks in Millisekunden pro Minute
 #   {to}  Nummer des letzten Eintrags auf der aktuellen Seite
-#   {tokens}  Anzahl gekoppelter LayMonitor-Web-Browser
 #   {total}  Gesamtzahl der Einträge, Module, Welten, Prüfungen oder Speichermenge in der Nachricht
 #   {type}  Typ des Befehlsparameters, Konfigurationswerts, der Karte oder Distanz
 #   {unavailable}  Anzahl nicht verfügbarer NMS-Bridge-Handles

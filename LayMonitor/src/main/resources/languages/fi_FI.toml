@@ -27,9 +27,7 @@
 #   {actionbar}  Näkeekö LayMonitor-asiakasta käyttävä pelaaja yhä toimintopalkin seurannan: päällä tai pois
 #   {actions}  Jonossa olevien toimintojen määrä tai ohitettujen toimintojen nimilista
 #   {active}  Aktiivisten ominaisuuksien tai säätöjen määrä
-#   {actor}  Muutoksen tehnyt verkkokäyttäjä
 #   {added}  Palasiko ominaisuus aktiiviseen rekisteriin aktivoinnin jälkeen; kielipäivityksen lisäämät viestit
-#   {address}  Proxyn takana olevan palvelimen isäntä ja portti
 #   {after}  Asetusarvo, kieliviesti tai kekomuistin käyttö muutoksen jälkeen
 #   {age}  Integraatiotiedon ikä sekunteina
 #   {amount}  Annettavien esineiden määrä
@@ -60,7 +58,6 @@
 #   {exceptions}  Kuormitustestissä tallennetut LayMonitor-poikkeukset
 #   {fail}  Epäonnistuneiden tarkistusten määrä
 #   {file}  Asetus-, kieli- tai lisäosan API-tiedoston nimi
-#   {fingerprint}  Palvelimen tai verkkoliittymän tunnisteen sormenjälki
 #   {finite}  Äärellisiä arvoja palauttavien mittaajien määrä
 #   {frames}  Aktiivisen karttaseinän esinekehysten määrä
 #   {free}  Vapaa fyysinen tai virtuaalinen muisti
@@ -105,7 +102,6 @@
 #   {offenders}  Ei-äärellisiä arvoja palauttavien mittaajien määrä
 #   {options}  Sallitut asetusarvot
 #   {p95}  Pelipäivitysajan 95. persentiili kuormitustestissä, ms
-#   {origin}  Pyynnön selainalkuperä
 #   {parameter}  Komentoparametrin nimi
 #   {parameters}  Ohitetut komentoparametrit
 #   {pass}  Onnistuneiden tarkistusten määrä
