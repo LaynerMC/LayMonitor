@@ -241,7 +241,7 @@ tasks.named('shadowJar', ShadowJar).configure {
             return false
         }
         String relative = entry.path.substring(nativePrefix.length())
-        return relative.contains('/') && !relative.startsWith('monitor/')
+        return relative.contains('/') && !relative.startsWith('monitor/') && !relative.startsWith('scoreboard/')
                 && !(relative ==~ /v[^\/]+\/monitor\/.*/)
     }
 
@@ -424,7 +424,7 @@ pluginPackaging {
             shrinkRules = [file('packaging/shrink.pro')]
             shrinkLibraries.from(configurations.compileClasspath.filter { File library -> library.isFile() })
             shrinkLibraries.from(project(':core').configurations.compileClasspath.filter { File library -> library.isFile() })
-            shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.**', 'java.lang.foreign.**']
+            shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.**', 'java.lang.foreign.**', 'net.milkbowl.vault.**', 'net.jpountz.lz4.**']
             shrinkRelocations = [
                 'net.bytebuddy': "${lib}.bytebuddy",
                 'org.bstats': "${lib}.bstats",
