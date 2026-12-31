@@ -23,7 +23,6 @@
 #
 # === Muuttujat ===
 # Säilytä muuttujien nimet ja käytä vain kunkin viestin omia muuttujia.
-#   {access}  LayMonitor Web -parituksen rooli tai oikeudet
 #   {action}  Toiminnon nimi tai värisäädön suunta
 #   {actionbar}  Näkeekö LayMonitor-asiakasta käyttävä pelaaja yhä toimintopalkin seurannan: päällä tai pois
 #   {actions}  Jonossa olevien toimintojen määrä tai ohitettujen toimintojen nimilista
@@ -44,7 +43,6 @@
 #   {before}  Asetusarvo, kieliviesti tai kekomuistin käyttö ennen muutosta
 #   {checked}  Tarkistettujen mittaajien määrä
 #   {chunks}  Toiminnon käsittelemien chunkien määrä
-#   {client}  Selaimen nimi, josta LayMonitor Web -paritus tehtiin
 #   {command}  Komennon polku
 #   {count}  Rivien, moduulien, muutosten tai testihavaintojen määrä
 #   {current}  Nykyisen sivun numero
@@ -60,7 +58,6 @@
 #   {entities}  Toiminnon käsittelemien entiteettien määrä
 #   {entry}  Integraation aikajanan merkintä
 #   {exceptions}  Kuormitustestissä tallennetut LayMonitor-poikkeukset
-#   {expires}  Milloin LayMonitor Web -paritus päättyy käyttämättä
 #   {fail}  Epäonnistuneiden tarkistusten määrä
 #   {file}  Asetus-, kieli- tai lisäosan API-tiedoston nimi
 #   {fingerprint}  Palvelimen tai verkkoliittymän tunnisteen sormenjälki
@@ -89,12 +86,8 @@
 #   {kept}  Kielipäivityksessä säilytetyt paikalliset muokkaukset
 #   {key}  Komentoparametrin avain, asetusavain tai kieliviestin ID
 #   {label}  Testin, mittarin, asetuksen, komennon tai verkkotunnisteen nimiö
-#   {lifetime}  Kuinka kauan LayMonitor Web -paritus kestää käyttämättä
 #   {line}  Muokattavan rivin numero monirivisessä viestissä
 #   {lines}  Tarkistettujen palvelinlokin rivien määrä
-#   {link}  LayMonitor Web -parituslinkki
-#   {links}  Avaamattomien LayMonitor Web -parituslinkkien määrä
-#   {listener}  Osoite, johon LayMonitor Web -kuuntelija on sidottu
 #   {loaded}  Esilämmityksen aikana juuri ladattujen chunkien määrä
 #   {locale}  Näytettävä, valittava tai muokattava kielikoodi
 #   {matched}  Maailmat, joiden automaattitallennus vastaa testin vertailutilaa
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Palvelinlokista löytyneiden LayMonitor-virherivien määrä
 #   {reason}  Virheen, hylkäyksen tai käytöstä poissaolon syy
 #   {registered}  Rekisteröityjen moduulien määrä
-#   {relay}  LayMonitor Web -välityspalvelimen tila
 #   {remaining}  Aika seuraavaan sallittuun kielitarkistukseen
 #   {removed_first}  Poistiko ensimmäinen käytöstäpoisto ominaisuuden aktiivisesta rekisteristä
 #   {removed_second}  Poistiko toistettu käytöstäpoisto ominaisuuden aktiivisesta rekisteristä
@@ -149,7 +141,6 @@
 #   {sampler}  Mittaajan nimi tai tunniste
 #   {samplers}  Luettelo integraatiomittaajista tai virheellisistä mittaajista
 #   {scope}  Kartan tai etäisyysasetuksen kohdealue
-#   {scopes}  LayMonitor Web -parituksen oikeudet
 #   {score}  Suorituskykytestin pistemäärä
 #   {seconds}  Lähtölaskennan tai kuormitustestin kesto sekunteina
 #   {section}  Asetusten tai kielieditorin osio
@@ -158,7 +149,6 @@
 #   {since_run}  Nykyisen testin alkamisen jälkeen ilmoitetut virheet
 #   {size}  Karttaseinän enimmäismitat tai aktiiviset mitat
 #   {skip}  Ohitettujen tarkistusten määrä
-#   {sockets}  Avoimien LayMonitor Web -socketien määrä
 #   {spawn_y}  Korkeus, johon painovoimatestin lohko luotiin
 #   {state}  Toiminnon tai lisäosan API-paketin tila
 #   {status}  Integraation tila tai asetustilan nimiö
@@ -173,7 +163,6 @@
 #   {tier}  Häiriötoimintasuunnitelman vakavuustaso
 #   {timing}  Kykyjen takaisinkutsujen aika millisekunteina minuutissa
 #   {to}  Nykyisen sivun viimeisen merkinnän numero
-#   {tokens}  Paritettujen LayMonitor Web -selainten määrä
 #   {total}  Viestin merkintöjen, moduulien, maailmojen, tarkistusten tai muistin kokonaismäärä
 #   {type}  Komentoparametrin, asetusarvon, kartan tai etäisyyden tyyppi
 #   {unavailable}  Käytöstä poissa olevien NMS-siltakahvojen määrä
@@ -243,16 +232,7 @@ test = "Suorita LayMonitorin validointi- ja kuormitustestejä"
 "test.load" = "Suorita kaksivaiheinen synteettinen kuormitustesti"
 "test.run" = "Suorita LayMonitorin validointisarja"
 distance = "Aseta palvelimen, maailman tai pelaajan näkyvyys-, simulointi- tai lähetysetäisyys"
-web = "Hallitse LayMonitorin WebUI-käyttötokeneita"
-"web.pair" = "Luo kertakäyttöinen LayMonitor Web -parituslinkki"
-"web.revoke" = "Peru tunnus tai avaamaton linkki"
-"web.status" = "Näytä kuuntelija, välityspalvelin ja sormenjälki"
-"web.tokens" = "Listaa paritetut selaimet"
 language = "Valitse oma kielesi tai palvelimen kieli"
-network = "Näyttää proxy-verkon ja tämän palvelimen paikan siinä"
-"network.join" = "Näyttää, mitä backend asettaa web.toml-tiedostoon liittyäkseen tähän proxyyn"
-"network.list" = "Listaa kaikki proxyn takana olevat palvelimet"
-"network.status" = "Näyttää verkon yhteenvedon tai tämän palvelimen yhteyden proxyynsä"
 feature = "Luettele, ota käyttöön ja poista käytöstä LayMonitorin ominaisuuksia"
 "feature.list" = "Luettele kaikki ominaisuudet ja näytä, ovatko ne käynnissä"
 "feature.enable" = "Ota ominaisuus käyttöön ja tallenna se sen asetuksiin"
@@ -374,23 +354,6 @@ schedule_failed = "&cEtäisyyden muutosta ei voitu ajoittaa vaaditulle palvelins
 set = "&aKohteen &f{scope} {target}&a etäisyys &b{type}&a asetettu arvoon &f{distance}&a.&r"
 unavailable = "&cPalvelin ei tue etäisyyden &f{scope} {type}&c asettamista.&r"
 
-[command.runtime.network]
-join = "&bVerkko&r Aseta jokaisella backendillä tiedostossa web.toml: networkProxyUrl = \"{url}\" ja networkSecret = \"{value}\""
-join_console_only = "&7Suorita &f/laymonitor network join&7 proxyn konsolissa nähdäksesi verkkoavaimen.&r"
-link = "&bVerkko&r proxy {url} | {state}"
-link_connecting = "yhdistetään"
-link_refused = "hylätty: {reason}"
-link_registered = "rekisteröity nimellä {name}"
-link_unreachable = "ei tavoitettavissa: {reason}"
-no_secret = "&cProxylla ei ole vielä networkSecret-arvoa; käynnistä proxy uudelleen tai aseta se tiedostossa web.toml.&r"
-no_servers = "&7Proxy ei listaa yhtään palvelinta.&r"
-not_joined = "&7Tämä palvelin ei ole missään verkossa. Aseta &fnetworkProxyUrl&7 ja &fnetworkSecret&7 tiedostossa web.toml liittyäksesi proxyyn.&r"
-proxy = "&bVerkko&r {server} | {players} pelaajaa | {count}/{total} palvelinta verkossa | {registered} LayMonitor-palvelimella"
-proxy_only = "&7Vain Velocity- tai BungeeCord-proxy listaa verkon.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} pelaajaa | ping {duration} | {detail}"
-server_no_laymonitor = "&7ei LayMonitoria&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, muisti {used}"
-
 [command.runtime.mod_api]
 header = "&bModirajapinnan paketit ({count})&r"
 not_ready = "&cModirajapinnan paketit eivät ole vielä valmiita.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bLayMonitor-testi:&r &cFAIL&r &7pass={pass} fail={fail} warn={w
 summary_pass = "&bLayMonitor-testi:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia, aluekohtaiset säikeet)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Kopioi sormenjälki"
-invalid_expires = "&cexpires= ottaa luvun ja yksikön d, h tai m väliltä 1m–365d, esimerkiksi 7d.&r"
-invalid_label = "&cNimessä on enintään 64 merkkiä.&r"
-invalid_role = "&cVirheellinen rooli: &f{role}&c. Odotettu: viewer, operator tai admin.&r"
-invalid_scope = "&cTuntematon oikeus &f{scope}&c. Oikeudet ovat {scopes}.&r"
-link_copy = "&b&n[Kopioi]&r"
-link_copy_hover = "Kopioi linkki"
-link_details = "&7Oikeudet {scopes}; päättyy {lifetime} käyttämättä; tunnus {id}&r"
-link_open = "&b&n[Avaa LayMonitor Web]&r"
-link_open_hover = "Avaa selaimessa"
-link_ready = "&aLinkki valmis. Avaa se 10 minuutin kuluessa&r"
-link_ready_console = "&aLinkki valmis. Avaa se 10 minuutin kuluessa:&r {link}"
-link_revoke = "&c&n[Peru]&r"
-link_revoke_hover = "Peru tämä linkki tai lopeta sillä tehty paritus"
-mutation_notice = "&eWeb-muutos käyttäjältä &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "ei koskaan"
-no_tokens = "&bEi aktiivisia tokeneita.&r"
-off = "pois"
-pair_refused = "&e{label} ei voinut parittaa: &f{reason}&r"
-pair_unavailable = "&cVerkkoparitus ei ole käytettävissä: &f{reason}&r"
-refused_expired = "linkki vanheni; luo uusi"
-refused_origin = "alkuperä {origin} ei ole web.toml-tiedoston allowedOrigins-listassa"
-relay_connecting = "{url} yhdistää"
-relay_registered = "{url} rekisteröity"
-relay_waiting = "odottaa ensimmäistä paritusta"
-revoked = "&bPeruttu token:&r {id}"
-role_and_scopes = "&cKäytä role= tai scopes=, ei molempia.&r"
-scopes_need_read = "&cscopes= sisältää aina read.&r"
-state_ready = "valmis"
-status = "&bLayMonitor Web&r {state} | kuuntelija {listener} | välitys {relay} | {tokens} tunnusta, {links} avointa linkkiä | {sockets} socketia"
-status_fingerprint = "&7Sormenjälki&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | päättyy {expires} | viimeksi käytetty {used} | {client} | {sockets} socketia&r"
-token_header = "&bAktiiviset tokenit ({count}):&r"
-token_not_found = "&cTokenia ei löytynyt: &f{id}&r"
-update_failed = "&cToken-tallennuksen päivitys epäonnistui: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Ei tallennettuja tilannekuvia.&r"
@@ -669,112 +595,6 @@ impact = "Suuremmat arvot päivittävät hyvin suuret karttaseinät nopeammin; p
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Aseta arvoksi false, jos haluat estää tämän säädön aktivoitumisen säilyttäen sen asetustiedoston."
 summary = "Ottaa tämän säädön käyttöön tai poistaa sen käytöstä."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "LayMonitorin sisäisen HTTP/WebSocket-hallintarajapinnan asetukset. Muutokset tulevat voimaan automaattisesti, kun web.toml tallennetaan."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Aseta tähän käänteisen välityspalvelimen HTTPS-osoite, jos kuuntelija on käytettävissä localhostin ulkopuolelta. LayMonitorin sisäinen kuuntelija tukee edelleen vain HTTP:tä. Muutokset tulevat voimaan automaattisesti, kun web.toml tallennetaan."
-summary = "Suorille API-asiakkaille ilmoitettava julkinen perusosoite."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Jokainen merkintä on alkuperä: skeema, isäntä ja portti ilman polkua; pelkkä http vain loopbackissa. Muun alkuperän sivu hylätään koodilla origin_not_allowed. Pyynnöt ilman Origin-otsaketta, kuten välityspalvelimen, eivät muutu."
-summary = "Selainalkuperät, jotka saavat käyttää suoraa kuuntelijaa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Vaihda se itse ylläpitämääsi LayMonitor Webiin ja lisää sen alkuperä allowedOrigins-listaan."
-summary = "LayMonitor Webin osoite, jonka parituslinkit avaavat."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Oletuksena oleva :: -jokeri hyväksyy IPv6- ja IPv4-yhteensopivaa liikennettä lähiverkosta, konteista ja porttiohjauksista. Käytä loopback-osoitetta vain samalla koneella olevan käänteisen välityspalvelimen tai välittäjän takana."
-summary = "IP-osoite, johon verkkokuuntelija sidotaan."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor avaa todennetun rajapinnan oletuksena. Arvo false estää HTTP- ja WebSocket-kuuntelijoiden avaamisen."
-summary = "Ottaa käyttöön sisäisen verkkokuuntelijan."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Kun networkSecret on asetettu, tämä palvelin rekisteröityy proxyyn 15 sekunnin välein, jotta proxyn LayMonitor Web näyttää sen täyden kojelaudan. Proxyn on tavoitettava tämän palvelimen web-kuuntelija. Tyhjä pitää palvelimen verkon ulkopuolella."
-summary = "Backend-palvelimella: Velocity- tai BungeeCord-proxysi LayMonitor Web -osoite, esimerkiksi http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "Proxyn LayMonitor kirjoittaa tähän uuden avaimen ensimmäisellä käynnistyksellä; kopioi se jokaisen backendin networkSecret-arvoon. Rekisteröinnit salataan ja allekirjoitetaan sillä. Vaihda se proxyssa ja jokaisessa backendissä lukitaksesi vanhat kopiot pois."
-summary = "Verkkoavain, jonka proxy ja sen backendit jakavat."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Tyhjä tunnistaa palvelimen pelaporttinsa perusteella, mikä riittää, ellei kaksi backendiä jaa samaa porttia eri isännillä."
-summary = "Backend-palvelimella: sen nimi proxyn palvelinluettelossa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Jos tämä portti on varattu, LayMonitor kokeilee seuraavia 99 porttia järjestyksessä ja käyttää sidottua porttia välityspalvelun paikallisyhteyteen sekä luotuihin suoriin URL-osoitteisiin, kun advertisedUrl on tyhjä. Tiedoston web.toml tallentaminen käynnistää kuuntelijan automaattisesti uudelleen."
-summary = "Verkkopalvelimen ensisijainen TCP-portti."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor yhdistää relayUrl-osoitteeseen ensimmäisellä /laymonitor web pair -komennolla ja jokaisella käynnistyksellä niin kauan kuin paritus on olemassa. Parituslinkit sisältävät silloin myös välityspalvelimen osoitteen."
-summary = "Ottaa käyttöön lähtevän välitysasiakkaan, jotta selaimet tavoittavat palvelimen ilman avointa porttia."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Luetaan vain, kun relayEnabled on true. Jätä tyhjäksi, kun välittäjä ei ole käytössä."
-summary = "Välittäjäpalvelimen WSS-perusosoite, esim. wss://relay.arcane.art; polku /agent lisätään automaattisesti."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Kun arvo on true, todentamattomat GET-pyynnöt hylätään virheellä 401. Aseta arvoksi false vain täysin luotetuissa verkkoympäristöissä."
-summary = "Vaatii kelvollisen todennustokenin vain luku -tyyppisille HTTP-päätepisteille."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Tyhjä käyttää MOTD:n ensimmäistä riviä tai palvelinkansion nimeä, jos MOTD on vanillan oletus."
-summary = "Nimi, jonka LayMonitor Web näyttää tälle palvelimelle."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Jokainen käyttö aloittaa ajan alusta. /laymonitor web pair expires= korvaa sen yhdelle linkille. 1–365."
-summary = "Päivät, jotka paritus kestää käyttämättä."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "1–1000. Rajan ylittävä tilannekuva poistaa vanhimmat."
-summary = "Profiili- ja lämpökarttatilannekuvat, jotka säilytetään snapshots-kansiossa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "1–3600. Profiloija ei koskaan toimi yli tuntia."
-summary = "Sekunnit, joiden jälkeen käynnissä oleva profiloija pysähtyy itse, kun käynnistys ei anna rajaa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "1–1000. Pienemmät arvot tavoittavat lyhyempiä kutsuja, mutta kuormittavat palvelinsäiettä enemmän."
-summary = "Millisekunnit profiloijan näytteiden välillä, kun käynnistys ei anna arvoa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Pelaajat ilman modia näkevät tavallisen toimintopalkin seurannan tästä arvosta riippumatta."
-summary = "LayMonitor-asiakasmodi: sen HUD ja pelinsisäiset paneelit pelaajille, joilla se on."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Pelaajat, joilla on LayMonitor-asiakasmodi asennettuna."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "Arvolla false asiakkaita ei hyväksytä, ja jokainen pelaaja pitää toimintopalkin seurannan."
-summary = "Sallii LayMonitor-asiakasmodia käyttävien pelaajien yhdistää tälle palvelimelle."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "Arvolla false asiakkailla ei ole HUDia; niiden toimintopalkin seuranta pysyy päällä."
-summary = "Lähettää seurannan arvot asiakkaan HUDiin."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096–4194304. Rajan ylittyessä avoimet karttanäkymät päivittyvät harvemmin."
-summary = "Karttanäkymien tavut sekunnissa, jotka yksi pelaaja saa vastaanottaa."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256–1048576. Rajan ylittyessä pelaajan päivitykset hidastuvat, kunnes ne taas mahtuvat."
-summary = "HUD-tavut sekunnissa, jotka yksi pelaaja saa vastaanottaa, 10 sekunnin keskiarvona."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50–10000. Nopeampia päivityksiä pyytävä asiakas saa tämän arvon."
-summary = "Lyhin aika kahden HUD-päivityksen välillä yhdelle pelaajalle millisekunteina."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "Arvolla false paneelit ovat vain luku -tilassa kaikille, myös operaattoreille ja ylläpitäjille."
-summary = "Sallii asiakkaan paneelien muuttaa asioita: kytkimet, toiminnot, profiloija ja tilannevedokset."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "Arvolla false paneelit suljetaan. Pelaajat tarvitsevat laymonitor.use-oikeuden; laymonitor.client.operator ja laymonitor.client.admin avaavat lisää."
-summary = "Sallii asiakkaan avata LayMonitorin paneelit, jotka lukevat samaa rajapintaa kuin LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Roskienkeruutoiminnon asetukset. Pyytää JVM:n roskienkeruuta ja raportoi heti vapautuneen kekomuistin."

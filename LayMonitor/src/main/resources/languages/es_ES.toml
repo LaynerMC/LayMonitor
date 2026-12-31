@@ -23,7 +23,6 @@
 #
 # === Variables ===
 # Mantén los nombres de las variables sin cambios y usa solo las variables que corresponden a cada mensaje.
-#   {access}  Rol o permisos que permite una vinculación de LayMonitor Web
 #   {action}  Nombre de la acción o dirección del ajuste de color
 #   {actionbar}  Si un jugador con el cliente de LayMonitor sigue viendo el monitor de barras de acción: activado o desactivado
 #   {actions}  Cantidad de acciones en cola o lista de nombres de acciones excluidas
@@ -44,7 +43,6 @@
 #   {before}  Valor de configuración, mensaje de idioma o uso de memoria heap antes de un cambio
 #   {checked}  Número de muestreadores comprobados
 #   {chunks}  Número de chunks afectados por una acción
-#   {client}  Nombre del navegador desde el que se creó una vinculación de LayMonitor Web
 #   {command}  Ruta del comando
 #   {count}  Número de entradas, módulos, cambios o resultados de pruebas
 #   {current}  Número de página actual
@@ -60,7 +58,6 @@
 #   {entities}  Número de entidades afectadas por una acción
 #   {entry}  Entrada de la cronología de integración
 #   {exceptions}  Excepciones de LayMonitor registradas durante una pasada de la prueba de carga
-#   {expires}  Cuándo termina una vinculación de LayMonitor Web si no se usa
 #   {fail}  Número de comprobaciones fallidas
 #   {file}  Nombre del archivo de configuración, idioma o API de plugins
 #   {fingerprint}  Huella del servidor o del token web
@@ -89,12 +86,8 @@
 #   {kept}  Ediciones locales conservadas por una actualización de idioma
 #   {key}  Clave del parámetro de comando, clave de configuración o ID del mensaje de idioma
 #   {label}  Etiqueta de la prueba de rendimiento, métrica, ajuste, comando o token web
-#   {lifetime}  Cuánto dura una vinculación de LayMonitor Web sin uso
 #   {line}  Número de la línea que se edita en un mensaje de varias líneas
 #   {lines}  Número de líneas del registro del servidor examinadas
-#   {link}  Enlace de vinculación de LayMonitor Web
-#   {links}  Número de enlaces de vinculación de LayMonitor Web aún no abiertos
-#   {listener}  Dirección a la que está ligado el listener de LayMonitor Web
 #   {loaded}  Número de chunks cargados por primera vez durante la precarga
 #   {locale}  Código de idioma que se muestra, selecciona o edita
 #   {matched}  Mundos cuyo estado de guardado automático coincide con la referencia de la prueba
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Número de líneas de error de LayMonitor encontradas en el registro del servidor
 #   {reason}  Explicación del fallo, rechazo o estado no disponible
 #   {registered}  Número de módulos registrados
-#   {relay}  Estado del relé de LayMonitor Web
 #   {remaining}  Tiempo restante hasta la próxima comprobación de idiomas
 #   {removed_first}  Si la primera desactivación eliminó una función del registro activo
 #   {removed_second}  Si una desactivación repetida eliminó una función del registro activo
@@ -149,7 +141,6 @@
 #   {sampler}  Nombre o identificador del muestreador
 #   {samplers}  Lista de muestreadores de integración o con fallos
 #   {scope}  Ámbito del mapa o del ajuste de distancia
-#   {scopes}  Permisos que permite una vinculación de LayMonitor Web
 #   {score}  Puntuación de rendimiento
 #   {seconds}  Cuenta atrás o duración de la prueba de carga en segundos
 #   {section}  Sección de configuración o del editor de idiomas
@@ -158,7 +149,6 @@
 #   {since_run}  Errores notificados desde el inicio de la prueba actual
 #   {size}  Dimensiones máximas o activas de la pared de mapas
 #   {skip}  Número de comprobaciones omitidas
-#   {sockets}  Número de sockets de LayMonitor Web abiertos
 #   {spawn_y}  Altura a la que se generó el bloque de la prueba de gravedad
 #   {state}  Estado de la acción o del paquete de API de plugins
 #   {status}  Etiqueta del estado de integración o configuración
@@ -173,7 +163,6 @@
 #   {tier}  Nivel de gravedad del procedimiento de incidentes
 #   {timing}  Tiempo de callbacks de habilidades en milisegundos por minuto
 #   {to}  Número de la última entrada de la página actual
-#   {tokens}  Número de navegadores vinculados a LayMonitor Web
 #   {total}  Total de entradas, módulos, mundos, comprobaciones o memoria del mensaje
 #   {type}  Tipo del parámetro de comando, valor de configuración, mapa o distancia
 #   {unavailable}  Número de identificadores no disponibles del puente NMS
@@ -243,16 +232,7 @@ test = "Ejecutar las pruebas de validación y carga de LayMonitor"
 "test.load" = "Ejecutar una prueba de carga sintética de dos pasos"
 "test.run" = "Ejecutar la suite de validación de LayMonitor"
 distance = "Establecer la distancia de visión, simulación o envío del servidor, un mundo o un jugador"
-web = "Gestionar los tokens de acceso de LayMonitor WebUI"
-"web.pair" = "Crear un enlace de vinculación de LayMonitor Web de un solo uso"
-"web.revoke" = "Revocar un token o cancelar un enlace aún no abierto"
-"web.status" = "Mostrar el listener, el relé y la huella"
-"web.tokens" = "Listar los navegadores vinculados"
 language = "Elige tu idioma o el idioma del servidor"
-network = "Muestra la red del proxy y el lugar de este servidor en ella"
-"network.join" = "Muestra lo que un backend pone en web.toml para unirse a este proxy"
-"network.list" = "Lista todos los servidores detrás del proxy"
-"network.status" = "Muestra el resumen de la red o el enlace de este servidor con su proxy"
 feature = "Listar, activar y desactivar funciones de LayMonitor"
 "feature.list" = "Listar todas las funciones e indicar si están en ejecución"
 "feature.enable" = "Activar una función y guardarla en su configuración"
@@ -374,23 +354,6 @@ schedule_failed = "&cNo se pudo programar el cambio de distancia en el hilo del 
 set = "&aDistancia &b{type}&a de &f{scope} {target}&a establecida en &f{distance}&a.&r"
 unavailable = "&cEste servidor no permite establecer la distancia &f{scope} {type}&c.&r"
 
-[command.runtime.network]
-join = "&bRed&r En cada backend define en web.toml: networkProxyUrl = \"{url}\" y networkSecret = \"{value}\""
-join_console_only = "&7Ejecuta &f/laymonitor network join&7 desde la consola del proxy para ver la clave de red.&r"
-link = "&bRed&r proxy {url} | {state}"
-link_connecting = "conectando"
-link_refused = "rechazado: {reason}"
-link_registered = "registrado como {name}"
-link_unreachable = "inalcanzable: {reason}"
-no_secret = "&cEl proxy aún no tiene networkSecret; reinicia el proxy o define uno en web.toml.&r"
-no_servers = "&7El proxy no lista ningún servidor.&r"
-not_joined = "&7Este servidor no está en ninguna red. Define &fnetworkProxyUrl&7 y &fnetworkSecret&7 en web.toml para unirte a un proxy.&r"
-proxy = "&bRed&r {server} | {players} jugadores | {count}/{total} servidores en línea | {registered} con LayMonitor"
-proxy_only = "&7Solo un proxy Velocity o BungeeCord lista una red.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} jugadores | ping {duration} | {detail}"
-server_no_laymonitor = "&7sin LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, memoria {used}"
-
 [command.runtime.mod_api]
 header = "&bPaquetes de API de mods ({count})&r"
 not_ready = "&cLos paquetes de API de mods aún no están listos.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bPrueba de LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} war
 summary_pass = "&bPrueba de LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia con hilos por región)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "Copiar la huella"
-invalid_expires = "&cexpires= admite un número con d, h o m, de 1m a 365d, como 7d.&r"
-invalid_label = "&cUna etiqueta tiene como máximo 64 caracteres.&r"
-invalid_role = "&cRol no válido: &f{role}&c. Se esperaba viewer, operator o admin.&r"
-invalid_scope = "&cPermiso desconocido &f{scope}&c. Los permisos son {scopes}.&r"
-link_copy = "&b&n[Copiar]&r"
-link_copy_hover = "Copiar el enlace"
-link_details = "&7Permisos {scopes}; termina tras {lifetime} sin uso; token {id}&r"
-link_open = "&b&n[Abrir LayMonitor Web]&r"
-link_open_hover = "Abrir en tu navegador"
-link_ready = "&aEnlace listo. Ábrelo en menos de 10 minutos&r"
-link_ready_console = "&aEnlace listo. Ábrelo en menos de 10 minutos:&r {link}"
-link_revoke = "&c&n[Revocar]&r"
-link_revoke_hover = "Cancelar este enlace o terminar la vinculación que creó"
-mutation_notice = "&eCambio web de &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "nunca"
-no_tokens = "&bNo hay tokens activos.&r"
-off = "desactivado"
-pair_refused = "&e{label} no pudo vincularse: &f{reason}&r"
-pair_unavailable = "&cVinculación web no disponible: &f{reason}&r"
-refused_expired = "el enlace caducó; crea uno nuevo"
-refused_origin = "el origen {origin} no está en allowedOrigins de web.toml"
-relay_connecting = "{url} conectando"
-relay_registered = "{url} registrado"
-relay_waiting = "espera la primera vinculación"
-revoked = "&bToken revocado:&r {id}"
-role_and_scopes = "&cUsa role= o scopes=, no ambos.&r"
-scopes_need_read = "&cscopes= debe incluir read.&r"
-state_ready = "listo"
-status = "&bLayMonitor Web&r {state} | listener {listener} | relé {relay} | {tokens} tokens, {links} enlaces abiertos | {sockets} sockets"
-status_fingerprint = "&7Huella&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | caduca {expires} | último uso {used} | {client} | {sockets} sockets&r"
-token_header = "&bTokens activos ({count}):&r"
-token_not_found = "&cToken no encontrado: &f{id}&r"
-update_failed = "&cNo se pudo actualizar el almacén de tokens: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7No hay instantáneas guardadas.&r"
@@ -669,112 +595,6 @@ impact = "Los valores altos actualizan antes los muros de mapas muy grandes; los
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Establécelo en false para impedir que este ajuste se active sin borrar su archivo de configuración."
 summary = "Activa o desactiva este ajuste."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "Configuración de la API de gestión HTTP/WebSocket integrada en LayMonitor. Los cambios se aplican automáticamente al guardar web.toml."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Establece la URL HTTPS de un proxy inverso si el servidor de escucha es accesible desde fuera de localhost. El servidor integrado de LayMonitor sigue admitiendo solo HTTP. Los cambios se aplican automáticamente al guardar web.toml."
-summary = "URL base pública anunciada a los clientes directos de la API."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Cada entrada es un origen: esquema, host y puerto, sin ruta; http simple solo en loopback. Una página de cualquier otro origen se rechaza con origin_not_allowed. Las solicitudes sin Origin, como las del relé, no se ven afectadas."
-summary = "Orígenes de navegador que pueden usar el listener directo."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Cámbiala por un LayMonitor Web alojado por ti y añade su origen a allowedOrigins."
-summary = "Dirección de LayMonitor Web que abren los enlaces de vinculación."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "La dirección comodín :: predeterminada acepta tráfico IPv6 e IPv4 mapeado para accesos por LAN, contenedores y redirección de puertos. Usa una dirección de bucle local solo detrás de un proxy inverso o repetidor en el mismo equipo."
-summary = "Dirección IP en la que escucha el servidor web."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor abre la API autenticada por defecto. Establece false para no abrir ningún servidor HTTP ni WebSocket."
-summary = "Activa el servidor web integrado."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Con networkSecret definido, este servidor se registra en el proxy cada 15 segundos para que el LayMonitor Web del proxy muestre su panel completo. El proxy debe poder llegar al listener web de este servidor. Vacío mantiene el servidor fuera de la red."
-summary = "En un servidor backend: la dirección de LayMonitor Web de tu proxy Velocity o BungeeCord, como http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "LayMonitor en el proxy escribe aquí una clave nueva en el primer inicio; cópiala en networkSecret en cada backend. Los registros se cifran y se firman con ella. Cámbiala en el proxy y en cada backend para bloquear las copias antiguas."
-summary = "La clave de red compartida por el proxy y sus backends."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Vacío identifica este servidor por su puerto de juego, lo cual basta salvo que dos backends compartan puerto en hosts distintos."
-summary = "En un servidor backend: su nombre en la lista de servidores del proxy."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Si este puerto está ocupado, LayMonitor prueba los 99 puertos siguientes en orden y utiliza el puerto al que se ha enlazado para el bucle local del relay y las URL directas generadas cuando advertisedUrl está vacío. Guardar web.toml reinicia automáticamente el servidor de escucha."
-summary = "Puerto TCP preferido para el servidor web."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor se conecta a relayUrl con el primer /laymonitor web pair y en cada inicio mientras exista una vinculación. Los enlaces de vinculación incluyen entonces también la dirección del relé."
-summary = "Activa el cliente de relé saliente para que los navegadores lleguen a este servidor sin abrir un puerto."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Solo se lee cuando relayEnabled es true. Déjalo vacío si el relé está desactivado."
-summary = "URL WSS base del broker de relé, p. ej. wss://relay.arcane.art; la ruta /agent se añade automáticamente."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Si es true, las solicitudes GET sin autenticar se rechazan con 401. Pon false solo en entornos de red de plena confianza."
-summary = "Exige un token de autenticación válido para los endpoints HTTP de solo lectura."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Vacío usa la primera línea del MOTD, o el nombre de la carpeta del servidor si el MOTD es el predeterminado de vanilla."
-summary = "Nombre que LayMonitor Web muestra para este servidor."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Cada uso reinicia el plazo. /laymonitor web pair expires= lo reemplaza para un enlace. De 1 a 365."
-summary = "Días que dura una vinculación sin uso."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "De 1 a 1000. Una instantánea por encima del límite borra las más antiguas."
-summary = "Instantáneas de perfil y de mapa de calor que se conservan en la carpeta snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "De 1 a 3600. El perfilador nunca funciona más de una hora."
-summary = "Segundos tras los que un perfilador en marcha se detiene solo cuando un inicio no indica límite."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "De 1 a 1000. Los valores bajos captan llamadas más cortas, pero cuestan más al hilo del servidor."
-summary = "Milisegundos entre muestras del perfilador cuando un inicio no indica ninguno."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Los jugadores sin el mod ven el monitor de barras de acción habitual, diga lo que diga esto."
-summary = "El mod cliente de LayMonitor: su HUD y sus paneles en el juego para los jugadores que lo tienen."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Jugadores con el mod cliente de LayMonitor instalado."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "Con false no se acepta ningún cliente y todos los jugadores conservan el monitor de barras de acción."
-summary = "Permite que los jugadores con el mod cliente de LayMonitor se conecten a este servidor."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "Con false los clientes se quedan sin HUD; su monitor de barras de acción sigue activo."
-summary = "Envía los valores del monitor al HUD del cliente."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096 a 4194304. Por encima, las vistas de mapa abiertas se actualizan con menos frecuencia."
-summary = "Bytes por segundo de vistas de mapa que puede recibir un jugador."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256 a 1048576. Por encima, las actualizaciones del jugador se ralentizan hasta volver a caber."
-summary = "Bytes de HUD por segundo que puede recibir un jugador, promediados en 10 segundos."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50 a 10000. Un cliente que pida actualizaciones más rápidas recibe este valor."
-summary = "Tiempo mínimo entre dos actualizaciones del HUD para un jugador, en milisegundos."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "Con false los paneles quedan en solo lectura para todos, operadores y administradores incluidos."
-summary = "Permite que los paneles del cliente cambien cosas: interruptores, acciones, el perfilador y las instantáneas."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "Con false se cierran los paneles. Los jugadores necesitan laymonitor.use; laymonitor.client.operator y laymonitor.client.admin desbloquean más."
-summary = "Permite que el cliente abra los paneles de LayMonitor, que leen la misma API que LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Configuración de la acción Recolectar basura. Solicita la recolección de basura de la JVM e informa del heap liberado de inmediato."
