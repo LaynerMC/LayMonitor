@@ -1720,7 +1720,7 @@ summary = "Drempel voor het inschakelen van coalescing-boekhouding in plaats van
 impact = "Hogere waarden vertragen de activering; lagere waarden maken deze drempel makkelijker te overschrijden."
 summary = "Ticktijddrempel voor het inschakelen van coalescing-boekhouding (milliseconden)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Inschakelen voegt overdrachten van kopbron naar staartontvanger daadwerkelijk samen; uitschakelen blijft in de modus alleen meten."
 summary = "Slaat de tussenliggende tickverwerking van trechters over wanneer ketens in aanmerking komen voor het snelle pad (act-modus)."
 

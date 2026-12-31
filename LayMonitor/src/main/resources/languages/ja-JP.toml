@@ -1720,7 +1720,7 @@ summary = "受動的な検出ではなく統合の集計を行うかどうかを
 impact = "値を大きくすると有効化が遅くなり、小さくするとこのしきい値を超えやすくなります。"
 summary = "統合の集計を開始するティック時間のしきい値（ミリ秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "有効にすると先頭ソースから末尾受信先への転送を実際に統合し、無効にすると計測のみのモードにとどまります。"
 summary = "チェーンが高速パスの対象である場合に、中間のホッパーティック処理をスキップします (act モード)。"
 

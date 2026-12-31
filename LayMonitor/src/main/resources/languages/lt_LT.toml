@@ -1720,7 +1720,7 @@ summary = "Paleidimo riba, nuo kurios įjungiama sujungimo apskaita vietoj pasyv
 impact = "Didesnės reikšmės atideda aktyvavimą; mažesnės reikšmės šią ribą padaro lengviau pasiekiamą."
 summary = "Žaidimo ciklo trukmės riba sujungimo apskaitai įjungti (milisekundėmis)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Įjungus tikrai sujungiami perdavimai nuo galvos šaltinio iki uodegos gavėjo; išjungus lieka tik matavimo režimas."
 summary = "Praleidžia tarpinį piltuvų žaidimo ciklo apdorojimą, kai grandinės tinka greitam keliui (veikimo režimas)."
 

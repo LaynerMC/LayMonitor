@@ -1720,7 +1720,7 @@ summary = "Soglia di attivazione per usare il conteggio dell'accorpamento invece
 impact = "Valori più alti ritardano l'attivazione; valori più bassi rendono la soglia più facile da superare."
 summary = "Soglia del tempo di tick per attivare il conteggio dell'accorpamento (millisecondi)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Attivandolo si accorpano davvero i trasferimenti dalla testa alla coda; disattivandolo si resta in modalità di sola misurazione."
 summary = "Salta l'elaborazione dei tick intermedi delle tramogge quando le catene sono idonee al percorso rapido (modalità act)."
 
