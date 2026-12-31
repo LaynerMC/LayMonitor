@@ -43,6 +43,11 @@ for directory in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=
         except OSError:
             pass
 
+# The proxy companion existed only to publish the removed web/network dashboard.
+proxy_module = PROJECT / "proxy"
+if proxy_module.exists():
+    shutil.rmtree(proxy_module)
+
 # Remove Javalin dependencies without deleting surrounding multiline dependency declarations.
 def remove_javalin_dependencies(source):
     lines = []
