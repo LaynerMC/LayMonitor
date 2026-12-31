@@ -191,6 +191,105 @@ for path in PROJECT.rglob("*.json"):
     content = content.replace("io.javalin.", "org.eclipse.jetty.")
     path.write_text(content, encoding="utf-8")
 
+# Remove references to web-only commands and exporters while retaining local map rendering.
+for path in PROJECT.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in text_extensions:
+        continue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    original = content
+
+    if path.name == "CommandLayMonitor.java":
+        for field in (
+            "  private CommandWeb web;\n",
+            "  private CommandNetwork network;\n",
+            "  private CommandProfiler profiler;\n",
+            "  private CommandSnapshot snapshot;\n",
+            "  private CommandClient client;\n"
+        ):
+            content = content.replace(field, "")
+        content = content.replace('aliases = {"re"}', 'aliases = {"lm"}')
+
+    if path.name == "DirectorHosts.java":
+        content = content.replace("import java.util.Optional;\n", "")
+        content = re.sub(r"\n  public static Optional<LayMonitorWebServer> webServer\(\) \{.*?\n  \}\n", "\n", content, flags=re.S)
+
+    if path.name == "LayMonitorSettingsMenu.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
+        content = content.replace("      WebRevisions.bumpForConfigPath(path);\n", "")
+
+    if path.name == "ClientLinks.java":
+        content = content.replace("  private static volatile ApiTunnel tunnel = ApiTunnel.NONE;\n", "")
+        content = re.sub(r"\n  public static ApiTunnel tunnel\(\) \{.*?\n  \}\n\n  public static void tunnel\(ApiTunnel value\) \{.*?\n  \}\n", "\n", content, flags=re.S)
+        content = content.replace("    tunnel = ApiTunnel.NONE;\n", "")
+
+    if path.name == "ChunkHeatmapRenderer.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;\n", "")
+        content = content.replace("import art.arcane.laymonitor.api.rendering.MegamapGrid;\n", "")
+        content = content.replace("implements LayMonitorRenderer, ChunkGridExporter", "implements LayMonitorRenderer")
+        block = """  @Override
+  public String heatmapId() {
+    return getId();
+  }
+
+  @Override
+  public String heatmapLabel() {
+    return mapLabel();
+  }
+
+  @Override
+  public double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
+    double score = chunkScore(world, chunkX, chunkZ);
+    return Double.isFinite(score) ? Math.max(0D, score) : 0D;
+  }
+
+  @Override
+  public MegamapGrid.MegamapCapability megamapCapability() {
+    return MegamapGrid.MegamapCapability.adaptiveWall();
+  }
+
+"""
+        replacement = """  public double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
+    double score = chunkScore(world, chunkX, chunkZ);
+    return Double.isFinite(score) ? Math.max(0D, score) : 0D;
+  }
+
+"""
+        content = content.replace(block, replacement)
+
+    if path.name == "FeatureChunkHeatmapBase.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;\n", "")
+        content = content.replace("import art.arcane.laymonitor.api.rendering.MegamapGrid;\n", "")
+        content = content.replace("implements LayMonitorRenderer, ChunkGridExporter, ChunkHeatmapRenderer.Settings",
+                                  "implements LayMonitorRenderer, ChunkHeatmapRenderer.Settings")
+        block = """  @Override
+  public String heatmapId() {
+    return getId();
+  }
+
+  @Override
+  public String heatmapLabel() {
+    return renderer().heatmapLabel();
+  }
+
+  @Override
+  public double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
+    return renderer().scoreChunk(world, chunkX, chunkZ);
+  }
+
+  @Override
+  public MegamapGrid.MegamapCapability megamapCapability() {
+    return renderer().megamapCapability();
+  }
+
+"""
+        content = content.replace(block, "")
+
+    if content != original:
+        path.write_text(content, encoding="utf-8")
+
 # Remove inherited Firebase Actions workflows and stale web frontend references.
 for path in list((ROOT / ".github").rglob("*")) if (ROOT / ".github").exists() else []:
     if path.is_file() and "firebase" in path.name.lower():
