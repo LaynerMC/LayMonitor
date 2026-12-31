@@ -4,24 +4,24 @@ on:
   push:
     branches:
       - laymonitor-26.3
+      - master
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: laymonitor-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  migrate-and-build:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: laymonitor-26.3
-          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ github.ref }}
 
       - name: Set up Java 25
         uses: actions/setup-java@v4
@@ -30,39 +30,36 @@ jobs:
           java-version: '25'
           cache: gradle
 
-      - name: Run LayMonitor migration
-        run: python3 .github/scripts/laymonitor_migrate.py
-
-      - name: Commit migration to GitHub
+      - name: Verify LayMonitor identity and web subsystem removal
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Complete LayMonitor rebrand and remove web subsystem"
-            git push origin HEAD:laymonitor-26.3
-          fi
-
-      - name: Verify web subsystem removal
-        run: |
-          if grep -R -n -E 'io\.javalin|api/web|ReactWebServer|WebController|react-web|firebase' LayMonitor --exclude-dir=.gradle --exclude-dir=build; then
+          set -euo pipefail
+          test ! -d React
+          test ! -d LayMonitor/client
+          test ! -d LayMonitor/proxy
+          test -f LayMonitor/src/main/java/art/arcane/laymonitor/LayMonitor.java
+          test -f LayMonitor/src/main/resources/plugin.yml
+          if grep -R -n -E 'io\\.javalin|api/web|ReactWebServer|WebController|WebConfiguration|LayMonitorWebServer|WebRevisions|react-web|firebase|Firebase|web\\.toml' LayMonitor --exclude-dir=.gradle --exclude-dir=build; then
             echo "Residual web/Firebase integration found."
             exit 1
           fi
-          test -f LayMonitor/src/main/java/art/arcane/laymonitor/LayMonitor.java
-          test -f LayMonitor/src/main/resources/plugin.yml
+          if grep -R -n -E '(^|[^[:alnum:]_])React([^[:alnum:]_]|$)|art\\.arcane\\.react|VolmitSoftware/React' README.md LayMonitor; then
+            echo "Residual legacy project identity found."
+            exit 1
+          fi
 
       - name: Build and test
         working-directory: LayMonitor
         run: ./gradlew clean build --no-daemon
 
       - name: Package source and plugin
+        shell: bash
         run: |
           set -euo pipefail
           PLUGIN_JAR="$(find LayMonitor/build/libs -maxdepth 1 -type f -name '*CraftBukkit*.jar' -print -quit)"
           test -n "$PLUGIN_JAR"
           cp "$PLUGIN_JAR" LayMonitor-1.0.0.jar
-          zip -qr LayMonitor-1.0.0-src.zip README.md LICENSE.md LayMonitor .github/scripts/laymonitor_migrate.py \
+          zip -qr LayMonitor-1.0.0-src.zip README.md LICENSE.md LayMonitor .github/workflows/laymonitor-build.yml \
             -x '*/build/*' '*/.gradle/*' '*/.idea/*' '*/.vscode/*'
           sha256sum LayMonitor-1.0.0.jar LayMonitor-1.0.0-src.zip
 
