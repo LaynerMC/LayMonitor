@@ -211,7 +211,7 @@ for path in PROJECT.rglob("*"):
     original = content
 
     if path.name == "settings.gradle":
-        content = content.replace("include('core', 'proxy', 'client')", "include('core')")
+        content = content.replace("include('core')", "include('core')")
 
     if path.name == "build.gradle":
         for fragment in (
