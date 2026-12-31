@@ -284,13 +284,6 @@ players = "가상 플레이어 수"
 target = "대상 월드 또는 플레이어. 기본값은 명령 실행자의 현재 상황을 따릅니다"
 value = "청크 단위 거리. 설정 상속을 지원하는 경우 -1을 사용하세요"
 
-[command.parameter.web]
-expires = "사용하지 않을 때 페어링이 유지되는 기간, 예: 7d"
-id = "토큰 ID 또는 all"
-label = "이 토큰을 식별하기 위한 읽기 쉬운 레이블"
-role = "이 토큰의 역할: viewer, operator 또는 admin"
-scopes = "역할 대신 쓸 권한, 예: read,op:execute"
-
 [command.parameter.snapshot]
 label = "스냅샷 라벨"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} {period} ms마다 | {rate}/s | �
 status = "&b클라이언트 링크&r {state} | 세션 {count}개 | {rate}/s | 요청 {requests}개"
 
 [command.runtime.debug]
+uploaded_as = "LaynerMC - {plugin} - v{version}(으)로 업로드했습니다."
 crowding = "&b혼잡도:&r {value}"
 nearest_player = "&b가장 가까운 플레이어:&r {value}"
 priority = "&b우선 순위:&r {value}"

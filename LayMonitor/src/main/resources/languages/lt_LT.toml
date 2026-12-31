@@ -284,13 +284,6 @@ players = "Sintetinių žaidėjų skaičius"
 target = "Tikslinis pasaulis arba žaidėjas; numatyta reikšmė priklauso nuo komandos siuntėjo aplinkos"
 value = "Atstumas pasaulio segmentais; naudokite -1, kai galima paveldėti nustatymą"
 
-[command.parameter.web]
-expires = "Kiek susiejimas galioja nenaudojamas, pvz., 7d"
-id = "Žetono ID arba all"
-label = "Žmogui suprantama šio žetono žyma"
-role = "Šio žetono vaidmuo: viewer, operator arba admin"
-scopes = "Teisės vietoje vaidmens, pvz., read,op:execute"
-
 [command.parameter.snapshot]
 label = "Momentinės kopijos žymė"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} kas {period} ms | {rate}/s | {re
 status = "&bKliento ryšys&r {state} | {count} sesijos | {rate}/s | {requests} užklausos"
 
 [command.runtime.debug]
+uploaded_as = "Įkelta kaip LaynerMC - {plugin} - v{version}."
 crowding = "&bTankumas:&r {value}"
 nearest_player = "&bArtimiausias žaidėjas:&r {value}"
 priority = "&bPrioritetas:&r {value}"

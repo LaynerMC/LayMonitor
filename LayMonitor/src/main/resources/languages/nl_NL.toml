@@ -284,13 +284,6 @@ players = "Aantal synthetische spelers"
 target = "Doelwereld of -speler; gebruikt standaard de context van de afzender van het commando"
 value = "Afstand in chunks; gebruik -1 waar overnemen van de instelling wordt ondersteund"
 
-[command.parameter.web]
-expires = "Hoe lang de koppeling zonder gebruik geldt, zoals 7d"
-id = "Token-ID, of all"
-label = "Menselijk leesbaar label voor dit token"
-role = "Rol voor dit token: viewer, operator of admin"
-scopes = "Rechten in plaats van een rol, zoals read,op:execute"
-
 [command.parameter.snapshot]
 label = "Label voor de snapshot"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} elke {period} ms | {rate}/s | {r
 status = "&bClientkoppeling&r {state} | {count} sessies | {rate}/s | {requests} verzoeken"
 
 [command.runtime.debug]
+uploaded_as = "Geüpload als LaynerMC - {plugin} - v{version}."
 crowding = "&bOpeenhoping:&r {value}"
 nearest_player = "&bDichtstbijzijnde speler:&r {value}"
 priority = "&bPrioriteit:&r {value}"

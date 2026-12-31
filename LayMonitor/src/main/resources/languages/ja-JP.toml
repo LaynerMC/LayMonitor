@@ -284,13 +284,6 @@ players = "模擬プレイヤー数"
 target = "対象のワールドまたはプレイヤー。既定ではコマンド実行者の状況を使用"
 value = "チャンク単位の距離。設定の継承に対応している場合は -1 を指定"
 
-[command.parameter.web]
-expires = "使われない状態でペアリングが続く期間 (例: 7d)"
-id = "トークン ID、または all"
-label = "このトークンの分かりやすいラベル"
-role = "このトークンのロール: viewer、operator、admin"
-scopes = "ロールの代わりの権限 (例: read,op:execute)"
-
 [command.parameter.snapshot]
 label = "スナップショットのラベル"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} {period} ms ごと | {rate}/s | 
 status = "&bクライアントリンク&r {state} | セッション {count} 件 | {rate}/s | リクエスト {requests} 件"
 
 [command.runtime.debug]
+uploaded_as = "LaynerMC - {plugin} - v{version} としてアップロードしました。"
 crowding = "&b密集度:&r {value}"
 nearest_player = "&b最寄りのプレイヤー:&r {value}"
 priority = "&b優先順位:&r {value}"
