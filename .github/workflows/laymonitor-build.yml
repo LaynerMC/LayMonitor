@@ -106,7 +106,7 @@ jobs:
 
       - name: Build and test
         working-directory: LayMonitor
-        run: ./gradlew clean build --no-daemon
+        run: ./gradlew clean build --no-daemon --stacktrace
 
       - name: Package source and plugin
         shell: bash

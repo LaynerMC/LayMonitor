@@ -422,8 +422,9 @@ pluginPackaging {
             prunePrefixes = ['art/arcane/laymonitor/util/arcane/volmlib/']
             keepPrefixes = ['art/arcane/laymonitor/util/arcane/volmlib/util/matter/slices/', 'art/arcane/laymonitor/util/arcane/volmlib/nativelib/']
             shrinkRules = [file('packaging/shrink.pro')]
+            shrinkLibraries.from(configurations.compileClasspath.filter { File library -> library.isFile() })
             shrinkLibraries.from(project(':core').configurations.compileClasspath.filter { File library -> library.isFile() })
-            shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.MethodHandle']
+            shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.**', 'java.lang.foreign.**']
             shrinkRelocations = [
                 'net.bytebuddy': "${lib}.bytebuddy",
                 'org.bstats': "${lib}.bstats",
