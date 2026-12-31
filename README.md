@@ -6,7 +6,7 @@ Paper monitoring plugin for Minecraft 26.3, maintained by LaynerMC.
 
 - Paper-compatible servers running Minecraft 26.3.
 - Java 25 runtime.
-- Standalone plugin; no browser dashboard, embedded HTTP server, Firebase integration, or companion client application.
+- Standalone plugin; no browser dashboard, embedded HTTP server, or Firebase integration.
 
 ## Build
 

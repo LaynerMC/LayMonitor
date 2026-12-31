@@ -40,8 +40,8 @@ apply plugin: 'art.arcane.volmit-packaging'
 
 
 version = providers.gradleProperty('projectVersion').get()
-ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1.2-26.3')
-def apiVersion = '26.1'
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.3')
+def apiVersion = '26.3'
 def spigotApiVersion = '26.2-R0.1-SNAPSHOT'
 def pluginName = rootProject.name // Defined in settings.gradle.kts
 String mainClass = 'art.arcane.laymonitor.LayMonitor'
@@ -110,9 +110,9 @@ dependencies {
     // Provided or Classpath
     compileOnly('org.projectlombok:lombok:1.18.44')
     annotationProcessor('org.projectlombok:lombok:1.18.44')
-    compileOnly('io.papermc.paper:paper-api:26.1.2.build.74-stable')
+    compileOnly('io.papermc.paper:paper-api:26.3.build.278-stable')
     compileOnly('io.papermc:paperlib:1.0.7')
-    testImplementation('io.papermc.paper:paper-api:26.1.2.build.74-stable')
+    testImplementation('io.papermc.paper:paper-api:26.3.build.278-stable')
     spigotCompatibility("org.spigotmc:spigot-api:${spigotApiVersion}")
 
     api(project(':core'))
