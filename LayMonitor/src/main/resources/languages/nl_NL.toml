@@ -23,7 +23,6 @@
 #
 # === Variabelen ===
 # Behoud de namen van variabelen en gebruik alleen de variabelen die bij het bericht horen.
-#   {access}  Rol of rechten van een LayMonitor Web-koppeling
 #   {action}  Actienaam of richting van de kleuraanpassing
 #   {actionbar}  Of een speler met de LayMonitor-client de actiebalkmonitor nog ziet: aan of uit
 #   {actions}  Aantal acties in de wachtrij of lijst met uitgesloten actienamen
@@ -44,7 +43,6 @@
 #   {before}  Configuratiewaarde, taalbericht of heapgebruik vóór een wijziging
 #   {checked}  Aantal gecontroleerde samplers
 #   {chunks}  Aantal chunks waarop een actie van invloed is
-#   {client}  Browsernaam waarvandaan een LayMonitor Web-koppeling is gemaakt
 #   {command}  Commandopad
 #   {count}  Aantal vermeldingen, modules, wijzigingen of testbevindingen
 #   {current}  Huidig paginanummer
@@ -60,7 +58,6 @@
 #   {entities}  Aantal entiteiten waarop een actie van invloed is
 #   {entry}  Vermelding in de integratietijdlijn
 #   {exceptions}  LayMonitor-excepties die tijdens een belastingtestronde zijn vastgelegd
-#   {expires}  Wanneer een LayMonitor Web-koppeling zonder gebruik eindigt
 #   {fail}  Aantal mislukte controles
 #   {file}  Bestandsnaam van een configuratie, taal of plugin-API
 #   {fingerprint}  Vingerafdruk van de server of het webtoken
@@ -89,12 +86,8 @@
 #   {kept}  Lokale bewerkingen behouden door een taalupdate
 #   {key}  Commandoparametersleutel, configuratiesleutel of ID van een taalbericht
 #   {label}  Label van een benchmark, meetwaarde, instelling, commando of webtoken
-#   {lifetime}  Hoe lang een LayMonitor Web-koppeling zonder gebruik geldt
 #   {line}  Nummer van de regel die wordt bewerkt in een bericht met meerdere regels
 #   {lines}  Aantal doorzochte regels in het serverlogboek
-#   {link}  LayMonitor Web-koppellink
-#   {links}  Aantal nog niet geopende LayMonitor Web-koppellinks
-#   {listener}  Adres waaraan de LayMonitor Web-listener is gebonden
 #   {loaded}  Aantal chunks dat tijdens het voorladen nieuw is geladen
 #   {locale}  Taalcode die wordt weergegeven, geselecteerd of bewerkt
 #   {matched}  Werelden waarvan de automatische opslagstatus overeenkomt met de testreferentie
@@ -138,7 +131,6 @@
 #   {laymonitor_errors}  Aantal LayMonitor-foutregels dat in het serverlogboek is gevonden
 #   {reason}  Uitleg van een fout, afwijzing of onbeschikbare toestand
 #   {registered}  Aantal geregistreerde modules
-#   {relay}  Status van de LayMonitor Web-relay
 #   {remaining}  Resterende tijd tot de volgende taalcontrole
 #   {removed_first}  Of de eerste deactivering een functie uit het actieve register heeft verwijderd
 #   {removed_second}  Of herhaalde deactivering een functie uit het actieve register heeft verwijderd
@@ -149,7 +141,6 @@
 #   {sampler}  Naam of identificatie van de sampler
 #   {samplers}  Lijst met integratiesamplers of falende samplers
 #   {scope}  Toepassingsgebied van de kaart of afstandsinstelling
-#   {scopes}  Rechten van een LayMonitor Web-koppeling
 #   {score}  Score van de benchmark
 #   {seconds}  Afteltijd of duur van de belastingtest in seconden
 #   {section}  Configuratieonderdeel of onderdeel van de taaleditor
@@ -158,7 +149,6 @@
 #   {since_run}  Fouten die sinds het begin van de huidige test zijn gemeld
 #   {size}  Maximale of actieve afmetingen van de kaartenwand
 #   {skip}  Aantal overgeslagen controles
-#   {sockets}  Aantal open LayMonitor Web-sockets
 #   {spawn_y}  Hoogte waarop het blok voor de zwaartekrachttest is geplaatst
 #   {state}  Status van de actie of het plugin-API-pakket
 #   {status}  Label voor de integratiestatus of configuratietoestand
@@ -173,7 +163,6 @@
 #   {tier}  Ernstniveau van het incidentdraaiboek
 #   {timing}  Callbacktijd voor vaardigheden in milliseconden per minuut
 #   {to}  Nummer van de laatste vermelding op de huidige pagina
-#   {tokens}  Aantal gekoppelde LayMonitor Web-browsers
 #   {total}  Totaal aan vermeldingen, modules, werelden, controles of geheugen in het bericht
 #   {type}  Type commandoparameter, configuratiewaarde, kaart of afstand
 #   {unavailable}  Aantal niet-beschikbare NMS-brugverwijzingen
@@ -243,16 +232,7 @@ test = "LayMonitor-validatie- en belastingtests uitvoeren"
 "test.load" = "Een synthetische belastingtest met twee rondes uitvoeren"
 "test.run" = "De LayMonitor-validatiesuite uitvoeren"
 distance = "Stel de zicht-, simulatie- of verzendafstand in voor de server, een wereld of een speler"
-web = "LayMonitor WebUI-toegangstokens beheren"
-"web.pair" = "Een eenmalige LayMonitor Web-koppellink maken"
-"web.revoke" = "Een token intrekken of een nog niet geopende link annuleren"
-"web.status" = "De listener, relay en vingerafdruk tonen"
-"web.tokens" = "Gekoppelde browsers weergeven"
 language = "Kies je eigen taal of de servertaal"
-network = "Toont het proxynetwerk en de plaats van deze server daarin"
-"network.join" = "Toont wat een backend in web.toml zet om bij deze proxy aan te sluiten"
-"network.list" = "Toont alle servers achter de proxy"
-"network.status" = "Toont het netwerkoverzicht of de verbinding van deze server met zijn proxy"
 feature = "LayMonitor-functies tonen, inschakelen en uitschakelen"
 "feature.list" = "Alle functies tonen en of ze actief zijn"
 "feature.enable" = "Een functie inschakelen en in de configuratie opslaan"
@@ -374,23 +354,6 @@ schedule_failed = "&cDe afstandswijziging kon niet op de vereiste serverthread w
 set = "&aAfstand &b{type}&a voor &f{scope} {target}&a ingesteld op &f{distance}&a.&r"
 unavailable = "&cDeze server ondersteunt het instellen van de afstand &f{scope} {type}&c niet.&r"
 
-[command.runtime.network]
-join = "&bNetwerk&r Stel op elke backend in web.toml in: networkProxyUrl = \"{url}\" en networkSecret = \"{value}\""
-join_console_only = "&7Voer &f/laymonitor network join&7 uit in de proxyconsole om de netwerksleutel te zien.&r"
-link = "&bNetwerk&r proxy {url} | {state}"
-link_connecting = "verbinden"
-link_refused = "geweigerd: {reason}"
-link_registered = "geregistreerd als {name}"
-link_unreachable = "onbereikbaar: {reason}"
-no_secret = "&cDe proxy heeft nog geen networkSecret; herstart de proxy of stel er een in web.toml in.&r"
-no_servers = "&7De proxy toont geen servers.&r"
-not_joined = "&7Deze server zit in geen enkel netwerk. Stel &fnetworkProxyUrl&7 en &fnetworkSecret&7 in web.toml in om bij een proxy aan te sluiten.&r"
-proxy = "&bNetwerk&r {server} | {players} spelers | {count}/{total} servers online | {registered} met LayMonitor"
-proxy_only = "&7Alleen een Velocity- of BungeeCord-proxy toont een netwerk.&r"
-server = "&f{name}&7 {address}&r | {status} | {players} spelers | ping {duration} | {detail}"
-server_no_laymonitor = "&7geen LayMonitor&r"
-server_laymonitor = "TPS {average}, MSPT {tick}, geheugen {used}"
-
 [command.runtime.mod_api]
 header = "&bMod-API-pakketten ({count})&r"
 not_ready = "&cDe mod-API-pakketten zijn nog niet gereed.&r"
@@ -423,43 +386,6 @@ summary_fail = "&bLayMonitor test:&r &cFAIL&r &7pass={pass} fail={fail} warn={wa
 summary_pass = "&bLayMonitor test:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia met regiothreads)"
 threading_standard = ""
-
-[command.runtime.web]
-fingerprint_copy_hover = "De vingerafdruk kopiëren"
-invalid_expires = "&cexpires= neemt een getal met d, h of m, van 1m tot 365d, zoals 7d.&r"
-invalid_label = "&cEen label heeft hoogstens 64 tekens.&r"
-invalid_role = "&cOngeldige rol: &f{role}&c. Verwacht: viewer, operator of admin.&r"
-invalid_scope = "&cOnbekend recht &f{scope}&c. Rechten zijn {scopes}.&r"
-link_copy = "&b&n[Kopiëren]&r"
-link_copy_hover = "De link kopiëren"
-link_details = "&7Rechten {scopes}; eindigt na {lifetime} zonder gebruik; token {id}&r"
-link_open = "&b&n[LayMonitor Web openen]&r"
-link_open_hover = "In je browser openen"
-link_ready = "&aLink klaar. Open hem binnen 10 minuten&r"
-link_ready_console = "&aLink klaar. Open hem binnen 10 minuten:&r {link}"
-link_revoke = "&c&n[Intrekken]&r"
-link_revoke_hover = "Deze link annuleren, of de koppeling beëindigen die hij maakte"
-mutation_notice = "&eWebwijziging door &f{actor}&e: &b{target}&e — &f{detail}&e.&r"
-never = "nooit"
-no_tokens = "&bGeen actieve tokens.&r"
-off = "uit"
-pair_refused = "&e{label} kon niet koppelen: &f{reason}&r"
-pair_unavailable = "&cWebkoppeling is niet beschikbaar: &f{reason}&r"
-refused_expired = "de link is verlopen; maak een nieuwe"
-refused_origin = "oorsprong {origin} staat niet in allowedOrigins in web.toml"
-relay_connecting = "{url} verbindt"
-relay_registered = "{url} geregistreerd"
-relay_waiting = "wacht op de eerste koppeling"
-revoked = "&bIngetrokken token:&r {id}"
-role_and_scopes = "&cGebruik role= of scopes=, niet allebei.&r"
-scopes_need_read = "&cscopes= moet read bevatten.&r"
-state_ready = "klaar"
-status = "&bLayMonitor Web&r {state} | listener {listener} | relay {relay} | {tokens} tokens, {links} open links | {sockets} sockets"
-status_fingerprint = "&7Vingerafdruk&r {fingerprint}"
-token_entry = "&7  {id} | {label} | {access} | verloopt {expires} | laatst gebruikt {used} | {client} | {sockets} sockets&r"
-token_header = "&bActieve tokens ({count}):&r"
-token_not_found = "&cToken niet gevonden: &f{id}&r"
-update_failed = "&cBijwerken van de tokenopslag is mislukt: &f{reason}&r"
 
 [command.runtime.snapshot]
 empty = "&7Geen snapshots opgeslagen.&r"
@@ -669,112 +595,6 @@ impact = "Hogere waarden verversen zeer grote kaartenwanden sneller; lagere waar
 [config.documentation.annotation.art.arcane.laymonitor.api.tweak.laymonitortweak.field.enabled]
 impact = "Zet dit op false om te voorkomen dat deze tweak wordt geactiveerd; het configuratiebestand blijft behouden."
 summary = "In- of uitschakelen van deze tweak."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration]
-description = "Configuratie van de ingebouwde HTTP/WebSocket-beheer-API van LayMonitor. Wijzigingen worden automatisch toegepast wanneer web.toml wordt opgeslagen."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.advertisedurl]
-impact = "Stel de HTTPS-URL van een reverse proxy in als de listener buiten localhost bereikbaar is. De ingebouwde listener van LayMonitor blijft uitsluitend HTTP ondersteunen. Wijzigingen worden automatisch toegepast wanneer web.toml wordt opgeslagen."
-summary = "Openbare basis-URL die aan rechtstreekse API-clients wordt doorgegeven."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.allowedorigins]
-impact = "Elke vermelding is een oorsprong: schema, host en poort, zonder pad; gewone http alleen op loopback. Een pagina van een andere oorsprong wordt geweigerd met origin_not_allowed. Verzoeken zonder Origin, zoals die van de relay, veranderen niet."
-summary = "Browseroorsprongen die de directe listener mogen gebruiken."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.appurl]
-impact = "Wijzig het naar een LayMonitor Web die je zelf host en voeg de oorsprong ervan toe aan allowedOrigins."
-summary = "Adres van LayMonitor Web dat koppellinks openen."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenaddress]
-impact = "Het standaardadres :: accepteert IPv6- en IPv4-gemapt verkeer voor toegang via LAN, containers en poortdoorsturing. Gebruik een loopbackadres alleen achter een reverse proxy of relay op dezelfde host."
-summary = "IP-adres waaraan de weblistener wordt gebonden."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.listenerenabled]
-impact = "LayMonitor opent standaard de API met authenticatie. Stel false in om geen HTTP- of WebSocket-listener te openen."
-summary = "Schakelt de ingebouwde weblistener in."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkproxyurl]
-impact = "Met networkSecret ingesteld registreert deze server zich elke 15 seconden bij de proxy, zodat het LayMonitor Web van de proxy zijn volledige dashboard toont. De proxy moet de weblistener van deze server kunnen bereiken. Leeg houdt de server buiten het netwerk."
-summary = "Op een backendserver: het LayMonitor Web-adres van je Velocity- of BungeeCord-proxy, zoals http://10.0.0.5:9696."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networksecret]
-impact = "LayMonitor op de proxy schrijft bij de eerste start een nieuwe sleutel hierheen; kopieer die naar networkSecret op elke backend. Registraties worden ermee versleuteld en ondertekend. Wijzig hem op de proxy en elke backend om oude kopieën buiten te sluiten."
-summary = "De netwerksleutel die de proxy en zijn backends delen."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.networkservername]
-impact = "Leeg herkent deze server aan zijn spelpoort, wat genoeg is tenzij twee backends op verschillende hosts dezelfde poort delen."
-summary = "Op een backendserver: zijn naam in de serverlijst van de proxy."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.port]
-impact = "Als deze poort bezet is, probeert LayMonitor de volgende 99 poorten in volgorde en gebruikt het de daadwerkelijk gebonden poort voor de relay-loopback en gegenereerde directe URL's wanneer advertisedUrl leeg is. Het opslaan van web.toml herstart de listener automatisch."
-summary = "Voorkeurs-TCP-poort voor de webserver."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayenabled]
-impact = "LayMonitor verbindt met relayUrl bij de eerste /laymonitor web pair en bij elke start zolang er een koppeling is. Koppellinks bevatten dan ook het relay-adres."
-summary = "Schakelt de uitgaande relay-client in zodat browsers deze server zonder open poort bereiken."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.relayurl]
-impact = "Wordt alleen gelezen wanneer relayEnabled waar is. Laat leeg wanneer de relay is uitgeschakeld."
-summary = "Basis-WSS-URL van de relaybroker, bijv. wss://relay.arcane.art; het pad /agent wordt automatisch toegevoegd."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.requiretokenforreads]
-impact = "Wanneer waar, worden niet-geverifieerde GET-verzoeken met 401 afgewezen. Zet dit alleen op false in volledig vertrouwde netwerkomgevingen."
-summary = "Vereist een geldig authenticatietoken voor alleen-lezen HTTP-eindpunten."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.servername]
-impact = "Leeg gebruikt de eerste regel van de MOTD, of de naam van de servermap als de MOTD de vanilla-standaard is."
-summary = "Naam die LayMonitor Web voor deze server toont."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.tokendays]
-impact = "Elk gebruik start de tijd opnieuw. /laymonitor web pair expires= overschrijft dit voor één link. 1 tot 365."
-summary = "Dagen dat een koppeling zonder gebruik geldt."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.snapshotretention]
-impact = "1 tot 1000. Een snapshot boven de limiet verwijdert de oudste."
-summary = "Profiel- en heatmap-snapshots die in de map snapshots bewaard blijven."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilermaxseconds]
-impact = "1 tot 3600. De profiler draait nooit langer dan een uur."
-summary = "Seconden waarna een actieve profiler zelf stopt als een start geen limiet kiest."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.profilerintervalms]
-impact = "1 tot 1000. Lagere waarden vangen kortere aanroepen, maar kosten de serverthread meer."
-summary = "Milliseconden tussen profiler-samples als een start er geen kiest."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration.field.client]
-impact = "Spelers zonder de mod zien de gewone actiebalkmonitor, wat hier ook staat."
-summary = "De LayMonitor-clientmod: de HUD en de panelen in het spel voor spelers die hem hebben."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client]
-description = "Spelers met de LayMonitor-clientmod geïnstalleerd."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.enabled]
-impact = "Met false wordt geen client geaccepteerd en houdt elke speler de actiebalkmonitor."
-summary = "Laat spelers met de LayMonitor-clientmod verbinden met deze server."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.hud]
-impact = "Met false krijgen clients geen HUD; hun actiebalkmonitor blijft aan."
-summary = "Stuurt monitorwaarden naar de HUD van de client."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mapsmaxbytespersecond]
-impact = "4096 tot 4194304. Daarboven worden open kaartweergaven minder vaak bijgewerkt."
-summary = "Kaartweergavebytes per seconde die één speler mag ontvangen."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.maxbytespersecond]
-impact = "256 tot 1048576. Daarboven vertragen de updates van de speler tot ze weer passen."
-summary = "HUD-bytes per seconde die één speler mag ontvangen, gemiddeld over 10 seconden."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.minhudperiodms]
-impact = "50 tot 10000. Een client die om snellere updates vraagt, krijgt deze waarde."
-summary = "Kortste tijd tussen twee HUD-updates naar één speler, in milliseconden."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.mutations]
-impact = "Met false blijven de panelen alleen-lezen voor iedereen, ook voor operators en beheerders."
-summary = "Laat de panelen van de client dingen wijzigen: schakelaars, acties, de profiler en snapshots."
-
-[config.documentation.annotation.art.arcane.laymonitor.telemetry.webconfiguration_client.field.panels]
-impact = "Met false worden de panelen gesloten. Spelers hebben laymonitor.use nodig; laymonitor.client.operator en laymonitor.client.admin ontgrendelen meer."
-summary = "Laat de client de panelen van LayMonitor openen, die dezelfde API lezen als LayMonitor Web."
 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actioncollectgarbage]
 description = "Configuratie voor de actie Collect Garbage. Vraagt JVM-garbagecollection aan en meldt het direct vrijgemaakte heapgeheugen."
