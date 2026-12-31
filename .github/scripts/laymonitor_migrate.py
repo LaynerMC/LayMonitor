@@ -216,6 +216,19 @@ for path in PROJECT.rglob("*"):
         content = content.replace("import java.util.Optional;\n", "")
         content = re.sub(r"\n  public static Optional<LayMonitorWebServer> webServer\(\) \{.*?\n  \}\n", "\n", content, flags=re.S)
 
+    if path.name in {"LayMonitorDirector.java", "DebugDump.java"}:
+        content = content.replace(
+            "DirectorMiniMenu.Theme.laymonitorBlue()",
+            'new DirectorMiniMenu.Theme("#1b64a8", "#14B8A6", "#123f6b", "#1b64a8", "#b8e9e3", "#ff6666", "#a7c9d8", "#818a89")'
+        )
+
+    if path.name == "RuntimeTelemetry.java":
+        content = re.sub(
+            r"\\n                @Override\\n                public boolean webAvailable\\(\\) \\{\\n                    return sources.webAvailable\\(\\);\\n                \\}\\n\\n                @Override\\n                public int activeWebSocketSessions\\(\\) \\{\\n                    return sources.activeWebSocketSessions\\(\\);\\n                \\}\\n",
+            "\\n",
+            content
+        )
+
     if path.name == "PluginApiPacks.java":
         content = content.replace("import art.arcane.laymonitor.telemetry.WebRevisions;\n", "")
         content = content.replace("    WebRevisions.bump(WebRevisions.Kind.PACKS);\n", "")
