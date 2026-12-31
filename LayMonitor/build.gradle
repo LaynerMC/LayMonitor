@@ -385,7 +385,36 @@ pluginPackaging {
     }
     artifacts {
         create('distribution') {
-            policyName = 'LayMonitor'
+            // Custom LayMonitor profile: VolmLib only ships named profiles for upstream plugins.
+            maximumBytes = 7_500_000
+            forbiddenPrefixes = [
+                'org/bukkit/', 'io/papermc/', 'net/minecraft/', 'net/bytebuddy/',
+                'it/unimi/dsi/fastutil/', 'com/google/gson/', 'art/arcane/volmit/packaging/', 'org/gradle/',
+                'com/velocitypowered/', 'net/md_5/bungee/', 'com/google/inject/'
+            ]
+            requiredEntries = [
+                'plugin.yml',
+                'art/arcane/laymonitor/LayMonitor.class',
+                'slimjar.dat',
+                'slimjar-resolutions.dat',
+                'art/arcane/laymonitor/util/arcane/slimjar/app/builder/SpigotApplicationBuilder.class',
+                'velocity-plugin.json',
+                'bungee.yml',
+                'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',
+                'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'
+            ]
+            shrinkKeep = [
+                '-keep class art.arcane.laymonitor.nms.** { *; }',
+                '-keep class art.arcane.laymonitor.core.bridge.** { *; }',
+                '-keep class art.arcane.laymonitor.core.controller.** { *; }',
+                '-keep class art.arcane.laymonitor.content.action.** { *; }',
+                '-keep class art.arcane.laymonitor.content.feature.** { *; }',
+                '-keep class art.arcane.laymonitor.content.sampler.** { *; }',
+                '-keep class art.arcane.laymonitor.content.tweak.** { *; }',
+                '-keep class art.arcane.laymonitor.util.project.config.** { *; }',
+                '-keep class art.arcane.laymonitor.model.PlayerSettings** { *; }',
+                '-keep class art.arcane.laymonitor.util.project.value.MaterialValue** { *; }'
+            ]
             packed = true
             packedMaximumBootstrapClasses = 125
             packedJarAccessors = ['art/arcane/laymonitor/LayMonitor#jar']
@@ -394,13 +423,6 @@ pluginPackaging {
             keepPrefixes = ['art/arcane/laymonitor/util/arcane/volmlib/util/matter/slices/', 'art/arcane/laymonitor/util/arcane/volmlib/nativelib/']
             shrinkRules = [file('packaging/shrink.pro')]
             shrinkLibraries.from(project(':proxy').configurations.compileClasspath.filter { File library -> library.isFile() })
-            forbiddenPrefixes = forbiddenPrefixes + ['com/velocitypowered/', 'net/md_5/bungee/', 'com/google/inject/']
-            requiredEntries = requiredEntries + [
-                'velocity-plugin.json',
-                'bungee.yml',
-                'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',
-                'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'
-            ]
             shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.MethodHandle']
             shrinkRelocations = [
                 'net.bytebuddy': "${lib}.bytebuddy",
