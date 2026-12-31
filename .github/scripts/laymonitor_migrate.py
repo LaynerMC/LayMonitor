@@ -201,6 +201,25 @@ for path in PROJECT.rglob("*"):
         continue
     original = content
 
+    if path.name == "settings.gradle":
+        content = content.replace("include('core', 'proxy', 'client')", "include('core', 'client')")
+
+    if path.name == "build.gradle":
+        for line in (
+            "    implementation(project(':proxy'))\\n",
+            "        exclude(project(':proxy'))\\n",
+            "evaluationDependsOn(':proxy')\\n",
+            "                'velocity-plugin.json',\\n",
+            "                'bungee.yml',\\n",
+            "                'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',\\n",
+            "                'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'\\n"
+        ):
+            content = content.replace(line, "")
+        content = content.replace(
+            "shrinkLibraries.from(project(':proxy').configurations.compileClasspath.filter { File library -> library.isFile() })",
+            "shrinkLibraries.from(project(':core').configurations.compileClasspath.filter { File library -> library.isFile() })"
+        )
+
     if path.name == "CommandLayMonitor.java":
         for field in (
             "  private CommandWeb web;\n",
