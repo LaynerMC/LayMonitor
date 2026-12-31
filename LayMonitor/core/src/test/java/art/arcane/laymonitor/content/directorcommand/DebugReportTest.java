@@ -62,13 +62,13 @@ class DebugReportTest {
 
   @Test
   void configurationFilesAreTopLevelConfigsSortedByName() throws IOException {
-    Files.writeString(data.resolve("web.toml"), "a");
+    Files.writeString(data.resolve("extra.toml"), "a");
     Files.writeString(data.resolve("LayMonitor.toml"), "b");
     Files.writeString(data.resolve("notes.txt"), "c");
     Files.createDirectories(data.resolve("debug"));
     Files.writeString(data.resolve("debug").resolve("nested.toml"), "d");
 
-    Assertions.assertEquals(List.of(Path.of("LayMonitor.toml"), Path.of("web.toml")), DebugReport.configurationFiles(data));
+    Assertions.assertEquals(List.of(Path.of("LayMonitor.toml"), Path.of("extra.toml")), DebugReport.configurationFiles(data));
   }
 
   @Test
