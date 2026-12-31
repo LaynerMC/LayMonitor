@@ -27,9 +27,7 @@
 #   {actionbar}  Czy gracz z klientem LayMonitor nadal widzi monitor paska działania: wł. lub wył.
 #   {actions}  Liczba działań w kolejce lub lista nazw pominiętych działań
 #   {active}  Liczba aktywnych funkcji lub usprawnień
-#   {actor}  Użytkownik panelu WWW, który wprowadził zmianę
 #   {added}  Czy funkcja wróciła do rejestru aktywnych funkcji po włączeniu; liczba komunikatów dodanych przez aktualizację języka
-#   {address}  Host i port serwera za proxy
 #   {after}  Wartość ustawienia, wiadomość językowa lub użycie sterty po zmianie
 #   {age}  Wiek danych integracji w sekundach
 #   {amount}  Liczba przedmiotów do przekazania
@@ -60,7 +58,6 @@
 #   {exceptions}  Wyjątki LayMonitor zarejestrowane w przebiegu testu obciążenia
 #   {fail}  Liczba nieudanych kontroli
 #   {file}  Nazwa pliku konfiguracji, języka lub API wtyczki
-#   {fingerprint}  Odcisk serwera lub tokenu panelu WWW
 #   {finite}  Liczba próbników zwracających wartości skończone
 #   {frames}  Liczba ramek na przedmioty w aktywnej ścianie map
 #   {free}  Wolna pamięć fizyczna lub wirtualna
@@ -105,7 +102,6 @@
 #   {offenders}  Liczba próbników zwracających wartości nieskończone lub NaN
 #   {options}  Dozwolone wartości ustawienia
 #   {p95}  95. percentyl czasu taktu w teście obciążenia, w ms
-#   {origin}  Pochodzenie przeglądarki, z którego przyszło żądanie
 #   {parameter}  Nazwa parametru polecenia
 #   {parameters}  Pominięte parametry polecenia
 #   {pass}  Liczba udanych kontroli

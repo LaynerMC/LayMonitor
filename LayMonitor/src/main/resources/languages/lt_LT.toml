@@ -27,9 +27,7 @@
 #   {actionbar}  Ar žaidėjas su LayMonitor klientu vis dar mato veiksmų juostos monitorių: įjungtas arba išjungtas
 #   {actions}  Eilėje esančių veiksmų skaičius arba praleistų veiksmų pavadinimai
 #   {active}  Aktyvių funkcijų arba patobulinimų skaičius
-#   {actor}  Pakeitimą atlikęs žiniatinklio naudotojas
 #   {added}  Ar po aktyvinimo funkcija grįžo į aktyvų registrą; kalbos atnaujinimo pridėtų pranešimų skaičius
-#   {address}  Už tarpinio serverio esančio serverio mazgas ir prievadas
 #   {after}  Nustatymo reikšmė, kalbos pranešimas arba kaupo atmintis po pakeitimo
 #   {age}  Integracijos duomenų amžius sekundėmis
 #   {amount}  Duodamų daiktų skaičius
@@ -60,7 +58,6 @@
 #   {exceptions}  Apkrovos testo etape užregistruotos LayMonitor išimtys
 #   {fail}  Nepavykusių patikrų skaičius
 #   {file}  Nustatymų, kalbos arba įskiepio API failo pavadinimas
-#   {fingerprint}  Serverio arba žiniatinklio žetono kontrolinis atspaudas
 #   {finite}  Baigtines reikšmes grąžinančių matuoklių skaičius
 #   {frames}  Daiktų rėmelių skaičius aktyvioje žemėlapių sienoje
 #   {free}  Laisva fizinė arba virtualioji atmintis
@@ -105,7 +102,6 @@
 #   {offenders}  Nebaigtines reikšmes grąžinančių matuoklių skaičius
 #   {options}  Leidžiamos nustatymo reikšmės
 #   {p95}  Žaidimo ciklo trukmės 95-asis procentilis apkrovos teste, ms
-#   {origin}  Užklausos naršyklės kilmė
 #   {parameter}  Komandos parametro pavadinimas
 #   {parameters}  Praleisti komandos parametrai
 #   {pass}  Sėkmingų patikrų skaičius

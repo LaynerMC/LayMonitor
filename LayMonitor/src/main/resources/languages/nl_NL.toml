@@ -27,9 +27,7 @@
 #   {actionbar}  Of een speler met de LayMonitor-client de actiebalkmonitor nog ziet: aan of uit
 #   {actions}  Aantal acties in de wachtrij of lijst met uitgesloten actienamen
 #   {active}  Aantal actieve functies of aanpassingen
-#   {actor}  Webgebruiker die een wijziging heeft aangebracht
 #   {added}  Of een functie na activering weer in het actieve register staat; Berichten toegevoegd door een taalupdate
-#   {address}  Host en poort van een server achter de proxy
 #   {after}  Configuratiewaarde, taalbericht of heapgebruik na een wijziging
 #   {age}  Leeftijd van integratiegegevens in seconden
 #   {amount}  Aantal te geven voorwerpen
@@ -60,7 +58,6 @@
 #   {exceptions}  LayMonitor-excepties die tijdens een belastingtestronde zijn vastgelegd
 #   {fail}  Aantal mislukte controles
 #   {file}  Bestandsnaam van een configuratie, taal of plugin-API
-#   {fingerprint}  Vingerafdruk van de server of het webtoken
 #   {finite}  Aantal samplers dat eindige waarden teruggeeft
 #   {frames}  Aantal voorwerplijsten in de actieve kaartenwand
 #   {free}  Vrij fysiek of virtueel geheugen
@@ -105,7 +102,6 @@
 #   {offenders}  Aantal samplers dat niet-eindige waarden teruggeeft
 #   {options}  Geaccepteerde configuratiewaarden
 #   {p95}  95e percentiel van de ticktijd tijdens een belastingtest, in ms
-#   {origin}  Browseroorsprong van een verzoek
 #   {parameter}  Naam van de commandoparameter
 #   {parameters}  Genegeerde commandoparameters
 #   {pass}  Aantal geslaagde controles

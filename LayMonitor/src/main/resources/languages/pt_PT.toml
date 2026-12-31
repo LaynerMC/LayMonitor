@@ -27,9 +27,7 @@
 #   {actionbar}  Se um jogador com o cliente LayMonitor ainda vê o monitor da barra de ação: ligada ou desligada
 #   {actions}  Número de ações em fila ou lista dos nomes de ações excluídas
 #   {active}  Número de funcionalidades ou ajustes ativos
-#   {actor}  Utilizador web que efetuou uma alteração
 #   {added}  Indica se uma funcionalidade regressou ao registo ativo após a ativação; Mensagens adicionadas por uma atualização de idioma
-#   {address}  Host e porta de um servidor atrás do proxy
 #   {after}  Valor de configuração, mensagem de idioma ou utilização da memória heap após uma alteração
 #   {age}  Idade dos dados de integração em segundos
 #   {amount}  Número de objetos a dar
@@ -60,7 +58,6 @@
 #   {exceptions}  Exceções do LayMonitor registadas durante uma passagem do teste de carga
 #   {fail}  Número de verificações falhadas
 #   {file}  Nome do ficheiro de configuração, idioma ou API de plugins
-#   {fingerprint}  Impressão digital do servidor ou do token web
 #   {finite}  Número de amostradores que devolvem valores finitos
 #   {frames}  Número de molduras na parede de mapas ativa
 #   {free}  Memória física ou virtual livre
@@ -105,7 +102,6 @@
 #   {offenders}  Número de amostradores que devolvem valores não finitos
 #   {options}  Valores de configuração aceites
 #   {p95}  Percentil 95 do tempo dos ticks durante um teste de carga, em ms
-#   {origin}  Origem do navegador de um pedido
 #   {parameter}  Nome do parâmetro de comando
 #   {parameters}  Parâmetros de comando ignorados
 #   {pass}  Número de verificações aprovadas
