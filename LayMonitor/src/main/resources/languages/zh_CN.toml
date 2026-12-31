@@ -813,62 +813,62 @@ summary = "按年龄优先级清理实体操作的世界名称过滤器。"
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "未知操作的配置。操作解析失败时用作保护的已禁用占位符。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "激活范围调控器功能的配置。服务器在持续承压时，临时缩小各世界的实体激活范围，使服务器自身停用远处实体，而不是逐个处理其游戏刻。与动态激活范围（逐个采样并暂停实体）不同，这些范围由服务器每游戏刻读取，并立即应用于所有实体。服务器恢复后，范围和村民游戏刻处理会恢复。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "值越低，压力窗口期间远处动物越早停用。"
 summary = "启用期间应用于动物激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "值越低，激活范围缩小得越早；值越高，仅在负载较重时才缩小。"
 summary = "调控器介入前所需的平均游戏刻毫秒数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "值越低，压力窗口期间远处的幻翼和恶魂越早停用。"
 summary = "启用期间应用于飞行怪物激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "值越高，对范围缩小幅度的限制越严；值越低，允许削减得越深。"
 summary = "缩放后的最小激活范围（方块）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "值越低，远处的物品、弹射物和环境实体越早停用。"
 summary = "启用期间应用于杂项实体激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "值越低，远处怪物越早停用；生物会明显冻结，直到有玩家靠近。"
 summary = "启用期间应用于怪物激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "值越低，越能减轻袭击者 AI 的开销，但可能拖慢进行中的袭击；默认保持保守。"
 summary = "启用期间应用于袭击者激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "值越低，为保持稳定而维持缩减的时间越长；值越高，越早恢复完整范围。"
 summary = "服务器须保持在其以下才会解除调控的平均游戏刻毫秒数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "启用后，压力窗口期间停止处理不活跃村民的补货和大脑游戏刻；禁用则仅缩放范围。"
 summary = "启用期间同时暂停不活跃村民的刻处理。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "值越高，越能忽略短暂峰值；值越低，介入越快。"
 summary = "介入前所需的持续压力时长（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "值越高，越能避免状态来回切换；值越低，越早恢复范围。"
 summary = "释放前所需的持续恢复时长（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "值越低，响应越快但消耗更多 CPU；值越高，开销越低但响应越晚。"
 summary = "激活范围调控器的主要评估间隔（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "值越低，越能减轻村民大脑和 POI 的开销（开销最高的实体类别）；远处的村民会闲置，直到有玩家靠近。"
 summary = "启用期间应用于村民激活范围的缩放系数。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "值越低，压力窗口期间远处水生生物越早停用。"
 summary = "启用期间应用于水生生物激活范围的缩放系数。"
 

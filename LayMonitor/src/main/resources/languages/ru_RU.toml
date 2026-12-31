@@ -813,62 +813,62 @@ summary = "Фильтр по названию мира для операций �
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Конфигурация неизвестного действия. Отключённая заглушка, используемая как защита, когда не удаётся определить действие."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Конфигурация функции «Регулятор диапазона активации». Временно уменьшает диапазоны активации сущностей в каждом мире, пока сервер находится под устойчивой нагрузкой, так что сам сервер отключает далёкие сущности вместо того, чтобы обрабатывать их тики. В отличие от dynamic-activation-range (которая измеряет и приостанавливает сущности по одной), эти диапазоны считываются сервером каждый тик и применяются ко всем сущностям сразу. Диапазоны и тики жителей восстанавливаются, когда сервер приходит в норму."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Более низкие значения раньше отключают далёких животных во время периодов нагрузки."
 summary = "Коэффициент масштабирования диапазона активации животных в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Более низкие значения раньше уменьшают диапазоны активации; более высокие значения оставляют это для более высокой нагрузки."
 summary = "Среднее время тика в миллисекундах, необходимое для включения регулятора."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Более низкие значения раньше отключают далёких фантомов и гастов во время периодов нагрузки."
 summary = "Коэффициент масштабирования диапазона активации летающих монстров в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Более высокие значения ограничивают степень сжатия диапазонов; более низкие значения допускают более сильное сокращение."
 summary = "Минимальный диапазон активации в блоках после масштабирования."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Более низкие значения раньше отключают далёкие предметы, снаряды и фоновые сущности."
 summary = "Коэффициент масштабирования диапазона активации прочих сущностей в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Более низкие значения раньше отключают далёких монстров; мобы заметно замирают, пока к ним не приблизятся."
 summary = "Коэффициент масштабирования диапазона активации монстров в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Более низкие значения снижают затраты на ИИ рейдеров, но могут замедлить активные рейды; по умолчанию значение консервативное."
 summary = "Коэффициент масштабирования диапазона активации рейдеров в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Более низкие значения дольше удерживают снижение для стабильности; более высокие значения быстрее восстанавливают полные диапазоны."
 summary = "Среднее время тика в миллисекундах, ниже которого сервер должен оставаться перед отключением регулятора."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Включите, чтобы останавливать пополнение запасов и работу мозга неактивных жителей во время периодов нагрузки; отключите, чтобы только масштабировать диапазоны."
 summary = "Также приостанавливает тики неактивных жителей в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Более высокие значения игнорируют короткие всплески; более низкие значения вступают в действие быстрее."
 summary = "Длительность устойчивой нагрузки, необходимая перед включением (миллисекунды)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Более высокие значения предотвращают дребезг между состояниями; более низкие значения раньше восстанавливают диапазоны."
 summary = "Длительность устойчивого восстановления, необходимая перед отключением (миллисекунды)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Более низкие значения реагируют быстрее, но потребляют больше CPU; более высокие значения снижают накладные расходы, но реагируют позже."
 summary = "Основной интервал оценки для «Регулятор диапазона активации» в миллисекундах."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Более низкие значения снижают затраты на мозг жителей и POI — самый дорогой класс сущностей; далёкие жители простаивают, пока к ним не приблизятся."
 summary = "Коэффициент масштабирования диапазона активации жителей в активном режиме."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Более низкие значения раньше отключают далёких водных мобов во время периодов нагрузки."
 summary = "Коэффициент масштабирования диапазона активации водных мобов в активном режиме."
 

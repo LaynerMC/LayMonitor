@@ -813,62 +813,62 @@ summary = "Filtr nazwy świata dla operacji trim entities by age priority."
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Konfiguracja nieznanego działania. Wyłączony element zastępczy używany jako zabezpieczenie, gdy nie uda się rozpoznać działania."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Konfiguracja funkcji Activation Range Governor. Tymczasowo zmniejsza zakresy aktywacji bytów w poszczególnych światach, gdy serwer jest pod stałym obciążeniem, dzięki czemu sam serwer dezaktywuje odległe byty zamiast je taktować. W przeciwieństwie do dynamic-activation-range (który próbkuje i wstrzymuje byty pojedynczo), te zakresy są odczytywane przez serwer w każdym takcie i dotyczą wszystkich bytów natychmiast. Zakresy i taktowanie wieśniaków są przywracane po powrocie serwera do normy."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Niższe wartości dezaktywują odległe zwierzęta wcześniej w oknach obciążenia."
 summary = "Współczynnik skali zakresu aktywacji zwierząt, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Niższe wartości zmniejszają zakresy aktywacji wcześniej; wyższe zachowują to na większe obciążenie."
 summary = "Średni czas taktu w milisekundach wymagany przed włączeniem regulatora."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Niższe wartości dezaktywują odległe fantomy i ghasty wcześniej w oknach obciążenia."
 summary = "Współczynnik skali zakresu aktywacji latających potworów, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Wyższe wartości ograniczają, jak agresywnie zakresy się kurczą; niższe pozwalają na głębsze cięcia."
 summary = "Minimalny zakres aktywacji w blokach po skalowaniu."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Niższe wartości dezaktywują odległe przedmioty, pociski i byty otoczenia wcześniej."
 summary = "Współczynnik skali zakresu aktywacji bytów różnych, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Niższe wartości dezaktywują odległe potwory wcześniej; moby widocznie zastygają, dopóki ktoś się nie zbliży."
 summary = "Współczynnik skali zakresu aktywacji potworów, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Niższe wartości zmniejszają koszt AI najeźdźców, ale mogą spowolnić aktywne najazdy; domyślnie ustawione zachowawczo."
 summary = "Współczynnik skali zakresu aktywacji najeźdźców, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Niższe wartości utrzymują redukcję dłużej dla stabilności; wyższe wartości szybciej przywracają pełne zakresy."
 summary = "Średni czas taktu w milisekundach, poniżej którego serwer musi pozostać, zanim regulator zwolni."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Włącz, aby zatrzymać taktowanie uzupełniania zapasów i mózgu nieaktywnych wieśniaków w oknach obciążenia; wyłącz, aby tylko skalować zakresy."
 summary = "Wstrzymuje też taktowanie nieaktywnych wieśniaków, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Wyższe wartości ignorują krótkie skoki; niższe włączają się szybciej."
 summary = "Czas utrzymującego się obciążenia wymagany przed włączeniem (milisekundy)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Wyższe wartości zapobiegają przełączaniu tam i z powrotem między stanami; niższe szybciej przywracają zakresy."
 summary = "Czas utrzymującego się powrotu do normy wymagany przed zwolnieniem (milisekundy)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Niższe wartości reagują szybciej, ale zużywają więcej CPU; wyższe wartości redukują koszty ogólne, ale reagują później."
 summary = "Główny odstęp oceny regulatora zakresu aktywacji w milisekundach."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Niższe wartości zmniejszają koszt mózgu wieśniaków i POI, najdroższej klasy bytów; odlegli wieśniacy pozostają bezczynni, dopóki ktoś się nie zbliży."
 summary = "Współczynnik skali zakresu aktywacji wieśniaków, gdy mechanizm jest włączony."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Niższe wartości dezaktywują odległe moby wodne wcześniej w oknach obciążenia."
 summary = "Współczynnik skali zakresu aktywacji mobów wodnych, gdy mechanizm jest włączony."
 

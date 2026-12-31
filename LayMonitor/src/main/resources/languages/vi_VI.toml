@@ -813,62 +813,62 @@ summary = "Bộ lọc tên thế giới cho các thao tác cắt giảm thực t
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Cấu hình cho hành động không rõ. Bộ giữ chỗ bị tắt khi việc giải quyết hành động bị lỗi."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Cấu hình tính năng Activation Range Governor. Tạm thời giảm phạm vi kích hoạt thực thể ở từng thế giới khi máy chủ chịu tải cao kéo dài, để máy chủ tự vô hiệu hóa các thực thể ở xa thay vì cập nhật chúng mỗi tick. Khác với dynamic-activation-range (lấy mẫu và tạm dừng từng thực thể), máy chủ đọc các phạm vi này mỗi tick và áp dụng ngay cho mọi thực thể. Các phạm vi và việc cập nhật dân làng được khôi phục khi máy chủ hết quá tải."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Giá trị thấp hơn vô hiệu hóa động vật ở xa sớm hơn trong các khoảng thời gian chịu áp lực."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của động vật khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Giá trị thấp hơn thu hẹp phạm vi kích hoạt sớm hơn; giá trị cao hơn chỉ dành cho tải nặng hơn."
 summary = "Số mili giây trung bình mỗi tick cần đạt trước khi bộ điều tiết bắt đầu hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Giá trị thấp hơn vô hiệu hóa phantom và ghast ở xa sớm hơn trong các khoảng thời gian chịu áp lực."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của quái bay khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Giá trị cao hơn giới hạn mức thu hẹp phạm vi mạnh đến đâu; giá trị thấp hơn cho phép cắt sâu hơn."
 summary = "Phạm vi kích hoạt tối thiểu, tính bằng khối, sau khi co giãn."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Giá trị thấp hơn vô hiệu hóa vật phẩm, đạn bay và thực thể môi trường ở xa sớm hơn."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của các thực thể khác khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Giá trị thấp hơn vô hiệu hóa quái vật ở xa sớm hơn; mob sẽ đứng yên thấy rõ cho đến khi có người đến gần."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của quái vật khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Giá trị thấp hơn giảm chi phí AI của raider nhưng có thể làm chậm các cuộc đột kích đang diễn ra; mặc định được giữ ở mức thận trọng."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của raider khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Giá trị thấp hơn giữ mức giảm lâu hơn để ổn định; giá trị cao hơn khôi phục đầy đủ phạm vi sớm hơn."
 summary = "Số mili giây trung bình mỗi tick mà máy chủ phải duy trì dưới mức này trước khi bộ điều tiết nhả ra."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Bật để dừng việc cập nhật nhập hàng/bộ não của dân làng không hoạt động trong các khoảng thời gian chịu áp lực; tắt để chỉ co giãn phạm vi."
 summary = "Đồng thời tạm dừng việc cập nhật tick của dân làng không hoạt động khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Giá trị cao hơn bỏ qua các đỉnh ngắn; giá trị thấp hơn kích hoạt nhanh hơn."
 summary = "Thời gian áp lực kéo dài cần có trước khi kích hoạt (mili giây)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Các giá trị cao hơn tránh xung đột giữa các quốc gia; giá trị thấp hơn phục hồi tầm mức sớm hơn."
 summary = "Thời gian phục hồi kéo dài cần có trước khi nhả ra (mili giây)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Giá trị thấp hơn phản ứng nhanh hơn nhưng tốn nhiều CPU hơn; giá trị cao hơn giảm chi phí nhưng phản ứng chậm hơn."
 summary = "Khoảng thời gian đánh giá chính của bộ điều tiết phạm vi kích hoạt, tính bằng mili giây."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Giá trị thấp hơn giảm chi phí bộ não và POI của dân làng, loại thực thể tốn kém nhất; dân làng ở xa sẽ đứng yên cho đến khi có người đến gần."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của dân làng khi cơ chế đang hoạt động."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Giá trị thấp hơn vô hiệu hóa mob dưới nước ở xa sớm hơn trong các khoảng thời gian chịu áp lực."
 summary = "Hệ số co giãn áp dụng cho phạm vi kích hoạt của mob dưới nước khi cơ chế đang hoạt động."
 

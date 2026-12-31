@@ -813,62 +813,62 @@ summary = "Yaş önceliğine göre varlık kırpma işlemleri için dünya adı 
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "Bilinmeyen eylem için yapılandırma. Eylem çözümlemesi başarısız olduğunda koruma olarak kullanılan devre dışı yer tutucu."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "Etkinleştirme Aralığı Yöneticisi özelliği için yapılandırma. Sunucu sürekli baskı altındayken dünya başına varlık etkinleştirme aralıklarını geçici olarak küçültür; böylece sunucunun kendisi uzaktaki varlıkları tek tek işlemek yerine devre dışı bırakır. Varlıkları tek tek örnekleyip duraklatan dynamic-activation-range özelliğinden farklı olarak, bu aralıkları sunucu her tikte okur ve tüm varlıklara anında uygular. Sunucu toparlandığında aralıklar ve köylü tikleri geri yüklenir."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "Düşük değerler baskı pencerelerinde uzaktaki hayvanları daha erken devre dışı bırakır."
 summary = "Devredeyken hayvan etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "Düşük değerler etkinleştirme aralıklarını daha erken küçültür; yüksek değerler bunu daha ağır yüke ayırır."
 summary = "Yönetici devreye girmeden önce gereken ortalama tik milisaniyesi."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "Düşük değerler baskı pencerelerinde uzaktaki phantom ve ghast'ları daha erken devre dışı bırakır."
 summary = "Devredeyken uçan canavar etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "Yüksek değerler aralıkların ne kadar agresif daralacağını sınırlar; düşük değerler daha derin kesintilere izin verir."
 summary = "Ölçeklemeden sonra blok cinsinden asgari etkinleştirme aralığı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "Düşük değerler uzaktaki eşyaları, mermileri ve ortam varlıklarını daha erken devre dışı bırakır."
 summary = "Devredeyken çeşitli varlıkların etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "Düşük değerler uzaktaki canavarları daha erken devre dışı bırakır; yaklaşılana kadar mob'lar gözle görülür şekilde donar."
 summary = "Devredeyken canavar etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "Düşük değerler yağmacı yapay zekâ maliyetini düşürür ancak etkin baskınları yavaşlatabilir; varsayılan olarak temkinli tutulur."
 summary = "Devredeyken yağmacı etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "Düşük değerler azaltmayı kararlılık için daha uzun tutar; yüksek değerler tam aralıkları daha erken geri yükler."
 summary = "Yönetici bırakmadan önce sunucunun altında kalması gereken ortalama tik milisaniyesi."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "Baskı pencerelerinde etkin olmayan köylülerin ikmal/beyin tikini durdurmak için etkinleştirin; yalnızca aralıkları ölçeklemek için kapatın."
 summary = "Devredeyken etkin olmayan köylülerin tiklenmesini de askıya alır."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "Yüksek değerler kısa ani artışları yok sayar; düşük değerler daha hızlı devreye girer."
 summary = "Devreye girmeden önce gereken kesintisiz baskı süresi (milisaniye)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "Yüksek değerler durumlar arasında gidip gelmeyi önler; düşük değerler aralıkları daha erken geri yükler."
 summary = "Bırakmadan önce gereken kesintisiz toparlanma süresi (milisaniye)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "Düşük değerler daha hızlı tepki verir ama daha fazla CPU tüketir; yüksek değerler yükü azaltır ama daha geç tepki verir."
 summary = "Etkinleştirme aralığı yöneticisi için milisaniye cinsinden ana değerlendirme aralığı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "Düşük değerler en pahalı varlık sınıfı olan köylü beyni ve POI maliyetini düşürür; uzaktaki köylüler yaklaşılana kadar boşta kalır."
 summary = "Devredeyken köylü etkinleştirme aralığına uygulanan ölçek çarpanı."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "Düşük değerler baskı pencerelerinde uzaktaki su mob'larını daha erken devre dışı bırakır."
 summary = "Devredeyken su mob'u etkinleştirme aralığına uygulanan ölçek çarpanı."
 

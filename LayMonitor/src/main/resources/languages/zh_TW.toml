@@ -813,62 +813,62 @@ summary = "依年齡優先順序清理實體操作的世界名稱篩選條件。
 [config.documentation.annotation.art.arcane.laymonitor.content.action.actionunknown]
 description = "未知動作的設定。動作解析失敗時，作為防護用的停用佔位項。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor]
 description = "啟用範圍調節器功能的設定。在伺服器承受持續壓力時，暫時縮小每個世界的實體啟用範圍，讓伺服器本身停用遠處的實體，而不是逐一運算它們。與動態啟用範圍（逐一取樣並暫停實體）不同，伺服器每個遊戲刻都會讀取這些範圍，並立即套用到所有實體。伺服器恢復後，範圍與村民運算會一併還原。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.animalrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.animalrangefactor]
 impact = "數值越低，在壓力時段內越早停用遠處的動物。"
 summary = "啟動期間套用於動物啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.engageticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.engageticktimems]
 impact = "數值越低，啟用範圍縮減越早；數值越高，則保留給較重的負載。"
 summary = "調節器啟動前所需的平均遊戲刻毫秒數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.flyingmonsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.flyingmonsterrangefactor]
 impact = "數值越低，在壓力時段內越早停用遠處的幻翼與惡魂。"
 summary = "啟動期間套用於飛行怪物啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.minimumrangeblocks]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.minimumrangeblocks]
 impact = "數值越高，範圍縮減的幅度上限越小；數值越低，允許更深的縮減。"
 summary = "縮放後的最小啟用範圍（方塊）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.miscrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.miscrangefactor]
 impact = "數值越低，越早停用遠處的物品、彈射物與環境實體。"
 summary = "啟動期間套用於雜項實體啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.monsterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.monsterrangefactor]
 impact = "數值越低，越早停用遠處的怪物；生物會明顯靜止，直到有人靠近。"
 summary = "啟動期間套用於怪物啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.raiderrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.raiderrangefactor]
 impact = "數值越低，可削減突襲者 AI 的成本，但可能拖慢進行中的突襲；預設保持保守。"
 summary = "啟動期間套用於突襲者啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.releaseticktimems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.releaseticktimems]
 impact = "數值越低，縮減狀態維持越久以保持穩定；數值越高，越早恢復完整範圍。"
 summary = "調節器解除前，伺服器必須維持低於此值的平均遊戲刻毫秒數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.suspendinactivevillagerticking]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.suspendinactivevillagerticking]
 impact = "啟用以在壓力時段內停止未活動村民的補貨與大腦運算；停用則僅縮放範圍。"
 summary = "啟動期間同時暫停未活動村民的運算。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainengagems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainengagems]
 impact = "數值越高，越會忽略短暫尖峰；數值越低，啟動越快。"
 summary = "啟動前所需的持續壓力時間（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.sustainreleasems]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.sustainreleasems]
 impact = "數值越高，越能避免狀態來回切換；數值越低，越早恢復範圍。"
 summary = "解除前所需的持續恢復時間（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.tickintervalms]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.tickintervalms]
 impact = "數值越低，反應越快，但會消耗更多 CPU；數值越高，額外負擔越小，但反應較慢。"
 summary = "啟用範圍調節器的主要評估間隔（毫秒）。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.villagerrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.villagerrangefactor]
 impact = "數值越低，越能削減村民大腦與 POI 的成本，這是最耗資源的實體類別；遠處的村民會閒置，直到有人靠近。"
 summary = "啟動期間套用於村民啟用範圍的縮放係數。"
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featulaymonitorivationrangegovernor.field.waterrangefactor]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featureactivationrangegovernor.field.waterrangefactor]
 impact = "數值越低，在壓力時段內越早停用遠處的水中生物。"
 summary = "啟動期間套用於水生生物啟用範圍的縮放係數。"
 
