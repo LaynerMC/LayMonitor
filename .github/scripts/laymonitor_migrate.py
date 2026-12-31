@@ -205,16 +205,16 @@ for path in PROJECT.rglob("*"):
         content = content.replace("include('core', 'proxy', 'client')", "include('core', 'client')")
 
     if path.name == "build.gradle":
-        for line in (
-            "    implementation(project(':proxy'))\\n",
-            "        exclude(project(':proxy'))\\n",
-            "evaluationDependsOn(':proxy')\\n",
-            "                'velocity-plugin.json',\\n",
-            "                'bungee.yml',\\n",
-            "                'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',\\n",
-            "                'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'\\n"
+        for fragment in (
+            "    implementation(project(':proxy'))",
+            "        exclude(project(':proxy'))",
+            "evaluationDependsOn(':proxy')",
+            "'velocity-plugin.json',",
+            "'bungee.yml',",
+            "'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',",
+            "'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'"
         ):
-            content = content.replace(line, "")
+            content = content.replace(fragment, "")
         content = content.replace(
             "shrinkLibraries.from(project(':proxy').configurations.compileClasspath.filter { File library -> library.isFile() })",
             "shrinkLibraries.from(project(':core').configurations.compileClasspath.filter { File library -> library.isFile() })"
