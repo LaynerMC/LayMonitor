@@ -23,8 +23,11 @@ for path in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=True)
     web_path = (
         "/api/web/" in "/" + rel.lower()
         or "/web/" in "/" + rel.lower()
+        or "/client/server/" in "/" + rel.lower()
+        or "/telemetry/ws/" in "/" + rel.lower()
         or name in {"web.toml", "web.json", "web.yml", "web.yaml"}
-        or any(token in name for token in ("webcontroller", "webhost", "webmetrics", "webmetric", "commandweb", "modwebhost", "proxywebhost"))
+        or "web" in name
+        or name in {"apitunnel.java", "apiresponse.java", "clientcontroller.java", "bukkitclientlink.java"}
     )
     firebase_path = "firebase" in rel.lower() or "react-web" in rel.lower()
     if web_path or firebase_path:
@@ -49,6 +52,17 @@ for path in PROJECT.rglob("*.gradle"):
     if filtered != lines:
         path.write_text("".join(filtered), encoding="utf-8")
 
+# Remove stale web-only logging policy and shading metadata.
+for path in PROJECT.rglob("*"):
+    if not path.is_file():
+        continue
+    if path.name == "logging-policy-allowlist.txt":
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        path.write_text("".join(line for line in lines if "RingLogHandler" not in line), encoding="utf-8")
+    elif path.suffix.lower() in {".gradle", ".kts"}:
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        path.write_text("".join(line for line in lines if "io.javalin" not in line), encoding="utf-8")
+
 # Rename project identity in source, resources, build logic and documentation.
 text_extensions = {
     ".java", ".kt", ".gradle", ".kts", ".properties", ".yml", ".yaml",
@@ -70,6 +84,7 @@ for path in list(PROJECT.rglob("*")):
             continue
         line = line.replace("art.arcane.react", "art.arcane.laymonitor")
         line = line.replace("art/arcane/react", "art/arcane/laymonitor")
+        line = line.replace("art.arcane.laymonitor.api.web.", "art.arcane.laymonitor.telemetry.")
         line = line.replace("React", "LayMonitor")
         line = line.replace("react", "laymonitor")
         out.append(line)
@@ -98,6 +113,73 @@ if plugin_yml.exists():
     content = content.replace("aliases: [ re ]", "aliases: [ lm ]")
     content = content.replace("website: VolmitSoftware.com", "website: https://layzone.net")
     plugin_yml.write_text(content, encoding="utf-8")
+
+# Disconnect the optional client UI transport, which depended on the removed web server.
+import re
+for path in PROJECT.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in text_extensions:
+        continue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    original = content
+
+    if path.name == "BukkitComponentHost.java":
+        content = content.replace("import art.arcane.laymonitor.core.controller.WebController;\n",
+                                  "import art.arcane.laymonitor.core.gui.LayMonitorConfigGUI;\n")
+        content = content.replace("WebController.applyConfigValueOnServerThread(path, value)",
+                                  "LayMonitorConfigGUI.applyAndSave(null, path, value)")
+
+    if path.name == "LayMonitorPlatform.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.LayMonitorWebServer;\n", "")
+        content = re.sub(r"\n  // LayMonitor Web\n.*?\n  // Sampler hosts\n", "\n  // Sampler hosts\n", content, flags=re.S)
+
+    if path.name in {"BukkitLayMonitorPlatform.java", "ModLayMonitorPlatform.java", "ProxyLayMonitorPlatform.java"}:
+        content = content.replace("import art.arcane.laymonitor.telemetry.LayMonitorWebServer;\n", "")
+        content = content.replace("import art.arcane.laymonitor.core.controller.WebController;\n", "")
+        content = re.sub(r"\n  @Override\n  public Optional<LayMonitorWebServer> webServer\(\) \{.*?\n  \}\n", "\n", content, flags=re.S)
+
+    if path.name == "TelemetryController.java":
+        content = re.sub(r"\n      @Override\n      public boolean webAvailable\(\) \{.*?\n      \}\n\n      @Override\n      public PublishedMetricStore publishedStore\(\)", 
+                         "\n      @Override\n      public PublishedMetricStore publishedStore()", content, flags=re.S)
+
+    if path.name == "SelfTelemetry.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.ws.CoalescingWsChannel;\n", "")
+        content = content.replace("history, sampler, publishing, web socket and player activity samplers",
+                                  "history, sampler, publishing and player activity samplers")
+        content = re.sub(r"\n    boolean webAvailable\(\);\n\n    int activeWebSocketSessions\(\);\n", "\n", content)
+        content = re.sub(r"\n    register\(controller, options\(\"laymonitor-websocket-sessions\".*?\n        CoalescingWsChannel::coalescedFrames.*?\n", "\n", content, flags=re.S)
+
+    if path.name == "HotloadController.java":
+        content = content.replace("import art.arcane.laymonitor.telemetry.WebConfiguration;\n", "")
+        content = content.replace("  private transient File webToml;\n", "")
+        content = re.sub(r"\n    if \(webToml == null\) \{\n      webToml = LayMonitor.instance.getDataFile\(\"web.toml\"\);\n    \}\n", "\n", content)
+        content = content.replace("    watchedFiles.add(webToml);\n", "")
+        content = content.replace("    addIfConfig(files, added, webToml);\n", "")
+        content = content.replace(" || \"web.toml\".equals(relative)", "")
+        content = re.sub(r"\n        if \(sameFile\(change.file\(\), webToml\)\) \{\n          applied.add\(applyPreparedChange\(runtime, change\)\);\n        \} else \{\n          globalChanges.add\(change\);\n        \}", "\n        globalChanges.add(change);", content)
+        content = re.sub(r"\n    if \(sameFile\(file, webToml\)\) \{\n      WebController controller = LayMonitor.controller\(WebController.class\);.*?\n    \}\n", "\n", content, flags=re.S)
+        content = re.sub(r"\n    if \(sameFile\(file, webToml\)\) \{\n      return WebConfiguration.class;\n    \}\n", "\n", content)
+
+    content = "\n".join(
+        line for line in content.splitlines()
+        if not ("import " in line and any(token in line for token in (
+            ".WebController;", ".WebConfiguration;", ".LayMonitorWebServer;"
+        )))
+    ) + ("\n" if content.endswith("\n") else "")
+    if content != original:
+        path.write_text(content, encoding="utf-8")
+
+# Keep the client-side profiler fixture but remove stale class names from the deleted server package.
+for path in PROJECT.rglob("*.json"):
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    content = content.replace("art.arcane.laymonitor.api.web.", "art.arcane.laymonitor.telemetry.")
+    content = content.replace("io.javalin.", "org.eclipse.jetty.")
+    path.write_text(content, encoding="utf-8")
 
 # Remove inherited Firebase Actions workflows and stale web frontend references.
 for path in list((ROOT / ".github").rglob("*")) if (ROOT / ".github").exists() else []:
