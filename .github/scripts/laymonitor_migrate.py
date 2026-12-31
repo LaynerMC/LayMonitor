@@ -225,7 +225,7 @@ for path in PROJECT.rglob("*"):
     if path.name == "RuntimeTelemetry.java":
         content = re.sub(
             r"\n                @Override\n                public boolean webAvailable\(\) \{\n                    return sources.webAvailable\(\);\n                \}\n\n                @Override\n                public int activeWebSocketSessions\(\) \{\n                    return sources.activeWebSocketSessions\(\);\n                \}\n",
-            "\\n",
+            "\n",
             content
         )
 
