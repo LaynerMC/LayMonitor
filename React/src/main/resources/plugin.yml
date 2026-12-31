@@ -2,7 +2,7 @@ name: ${name}
 main: art.arcane.react.React
 version: ${version}
 folia-supported: true
-authors: [ NextdoorPsycho, Cyberpwn ]
+authors: [ LaynerMC ]
 website: VolmitSoftware.com
 api-version: ${apiversion}
 softdepend:
