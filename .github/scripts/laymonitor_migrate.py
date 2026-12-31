@@ -224,6 +224,8 @@ for path in PROJECT.rglob("*"):
             "shrinkLibraries.from(project(':proxy').configurations.compileClasspath.filter { File library -> library.isFile() })",
             "shrinkLibraries.from(project(':core').configurations.compileClasspath.filter { File library -> library.isFile() })"
         )
+        content = content.replace("pluginPackaging {", """evaluationDependsOn(':core')
+pluginPackaging {""")
 
     if path.name == "CommandLayMonitor.java":
         for field in (
