@@ -26,7 +26,7 @@ import java.util.logging.Logger;
 final class ModLanguageHost implements LanguageHost {
     static final String SOURCE_TAG = "main-config";
     private static final Logger LOGGER = Logger.getLogger(LayMonitorModRuntime.NAME);
-    private static final List<Class<?>> DOCUMENTED_TYPES = List.of(MapSettings.class, WebConfiguration.class, MonitoringSettings.class);
+    private static final List<Class<?>> DOCUMENTED_TYPES = List.of(MapSettings.class, MonitoringSettings.class);
     private final File settingsFile;
     private volatile Settings settings = new Settings();
     private volatile BiConsumer<File, String> selfWrites;

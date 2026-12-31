@@ -7,12 +7,9 @@ import art.arcane.laymonitor.api.rendering.RendererIrisMetrics;
 import art.arcane.laymonitor.api.rendering.RendererIrisWorldMetrics;
 import art.arcane.laymonitor.api.rendering.RendererLayMonitorMetrics;
 import art.arcane.laymonitor.api.sampler.SamplerHosts;
-import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
-import art.arcane.laymonitor.telemetry.heatmap.HeatmapChunkSampler;
 import art.arcane.laymonitor.api.rendering.MapTheme;
 import art.arcane.laymonitor.content.feature.OwnerCostKindRenderer;
 import art.arcane.laymonitor.content.feature.OwnerSharePieRenderer;
-import art.arcane.laymonitor.content.feature.ProfilerOwnerShare;
 import art.arcane.laymonitor.localization.catalog.RendererMessages;
 import art.arcane.laymonitor.mod.cost.CostKind;
 import art.arcane.laymonitor.core.controller.FeatureController;
@@ -72,7 +69,6 @@ public final class ModDashboardMaps {
     static List<LayMonitorRenderer> sharePies(ModLayMonitorPlatform platform) {
         ModOwnerCost cost = platform.ownerCost();
         ModOwnerGauges gauges = platform.ownerGauges();
-        ProfilerOwnerShare profiler = new ProfilerOwnerShare(() -> platform.webServer().map(LayMonitorWebServer::profiler));
         return List.of(
                 new OwnerSharePieRenderer("event-mod-pie-map", RendererMessages.TITLE_MOD_EVENT_SHARE, MapTheme.INFO,
                         OwnerSharePieRenderer.Unit.MS_PER_SECOND, () -> cost.kindShare(CostKind.EVENT), RendererMessages.PIE_NO_DATA),
@@ -83,9 +79,7 @@ public final class ModDashboardMaps {
                 new OwnerSharePieRenderer("chunk-loader-mod-pie-map", RendererMessages.TITLE_MOD_CHUNK_LOADER_SHARE, MapTheme.ACCENT_TEAL,
                         OwnerSharePieRenderer.Unit.CHUNKS, gauges::chunkLoaderShare, RendererMessages.PIE_NO_DATA),
                 new OwnerSharePieRenderer("network-mod-pie-map", RendererMessages.TITLE_MOD_NETWORK_SHARE, MapTheme.ACCENT_MAGENTA,
-                        OwnerSharePieRenderer.Unit.BYTES_PER_SECOND, gauges::networkShare, RendererMessages.PIE_NO_DATA),
-                new OwnerSharePieRenderer("profiler-mod-pie-map", RendererMessages.TITLE_MOD_PROFILER_SHARE, MapTheme.ACCENT_PINK,
-                        OwnerSharePieRenderer.Unit.SAMPLES, profiler, RendererMessages.PIE_PROFILER_STOPPED));
+                        OwnerSharePieRenderer.Unit.BYTES_PER_SECOND, gauges::networkShare, RendererMessages.PIE_NO_DATA));
     }
 
     /** True for a renderer of an integration mod that is not installed, which Bukkit leaves off its map list too. */
@@ -103,19 +97,6 @@ public final class ModDashboardMaps {
         return renderers;
     }
 
-    List<ChunkGridExporter> heatmapExporters() {
-        List<ChunkGridExporter> exporters = new ArrayList<>();
-        for (LayMonitorRenderer renderer : renderers) {
-            if (renderer instanceof ChunkGridExporter) {
-                exporters.add((ChunkGridExporter) renderer);
-            }
-        }
-        return exporters;
-    }
-
-    HeatmapChunkSampler heatmapSampler() {
-        return data.heatmaps();
-    }
 
     public void registerInto(MapRendererRegistry registry) {
         for (LayMonitorRenderer renderer : renderers) {

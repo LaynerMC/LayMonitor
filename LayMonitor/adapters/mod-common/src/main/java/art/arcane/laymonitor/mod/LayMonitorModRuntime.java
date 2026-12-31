@@ -4,11 +4,6 @@ import art.arcane.laymonitor.api.metric.internal.PublishedMetricStore;
 import art.arcane.laymonitor.core.telemetry.TickerDiagnostics;
 import art.arcane.laymonitor.api.entity.EntityPriority;
 import art.arcane.laymonitor.api.monitor.MonitoringSettings;
-import art.arcane.laymonitor.telemetry.HistoryWebMetricsSource;
-import art.arcane.laymonitor.telemetry.MetricsSerializer;
-import art.arcane.laymonitor.telemetry.WebConfigWatcher;
-import art.arcane.laymonitor.client.server.ClientUiService;
-import art.arcane.laymonitor.client.server.PlatformClientHost;
 import art.arcane.laymonitor.core.controller.ActionController;
 import art.arcane.laymonitor.core.controller.FeatureController;
 import art.arcane.laymonitor.core.controller.SampleController;
@@ -50,7 +45,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * LayMonitor on a mod server, dedicated or the integrated server of a singleplayer world. Each loader forwards server start,
  * end of server tick, server stop and command registration here. Start binds the mod platform, runs every core sampler
- * with LayMonitor's telemetry and starts LayMonitor Web. Stop releases all of it, so a client can open and close worlds repeatedly.
+ * with LayMonitor's telemetry. Stop releases all of it, so a server can start and stop cleanly.
  */
 public final class LayMonitorModRuntime {
     public static final String ID = "laymonitor";
@@ -67,9 +62,8 @@ public final class LayMonitorModRuntime {
     private volatile Running running;
 
     private record Running(ModLayMonitorPlatform platform, ModTicks ticks, ExecutorService async, SampleController samples,
-                           LayMonitorWebServer web, ModMaps maps, RuntimeTelemetry telemetry, Components components,
-                           WebConfigWatcher webConfig, ModSettings settings, ModConfigHotload hotload,
-                           ClientUiService client) {
+                           ModMaps maps, RuntimeTelemetry telemetry, Components components, ModSettings settings,
+                           ModConfigHotload hotload) {
     }
 
     /** LayMonitor's optimisation layer: features, tweaks and actions, started after the samplers they read. */
@@ -100,7 +94,7 @@ public final class LayMonitorModRuntime {
         quietBundledLibraries();
     }
 
-    /** Loaders log every logger at DEBUG to debug.log, and the bundled web server logs each websocket frame there. */
+    /** Keep bundled library diagnostics quiet; LayMonitor reports actionable warnings through its own logger. */
     private static void quietBundledLibraries() {
         try {
             Class<?> configurator = Class.forName("org.apache.logging.log4j.core.config.Configurator");
@@ -129,19 +123,7 @@ public final class LayMonitorModRuntime {
         ExecutorService async = Executors.newCachedThreadPool(daemonThreads());
         List<Runnable> startupTasks = new ArrayList<>();
         SampleController samples = new SampleController();
-        LayMonitorWebServer[] web = new LayMonitorWebServer[1];
         RuntimeTelemetry telemetry = new RuntimeTelemetry(dataFolder, new RuntimeTelemetry.ServerSources() {
-            @Override
-            public boolean webAvailable() {
-                return web[0] != null;
-            }
-
-            @Override
-            public int activeWebSocketSessions() {
-                LayMonitorWebServer server = web[0];
-                return server == null ? 0 : server.activeWebSocketSessions();
-            }
-
             @Override
             public PublishedMetricStore publishedStore() {
                 return pluginApis.publishedStore();
@@ -152,29 +134,21 @@ public final class LayMonitorModRuntime {
                 return ticks.diagnostics();
             }
         });
-        HistoryWebMetricsSource metrics = new HistoryWebMetricsSource(() -> samples, telemetry::history, new MetricsSerializer());
         ModMaps maps = new ModMaps(server, dataFolder, ticks, () -> samples);
         ModLayMonitorPlatform modPlatform = new ModLayMonitorPlatform(platform, server, dataFolder, LOGGER, ticks, async, startupTasks,
-                languageHost, costProbe, () -> samples, () -> web[0], maps, telemetry);
+                languageHost, costProbe, () -> samples, maps, telemetry);
         LayMonitorPlatforms.bind(modPlatform);
         Components components;
         List<IController> coreControllers;
         try {
             languageHost.load();
             EntityPriority.bind(languageHost::priority);
-            ModWebHost webHost = new ModWebHost(server, dataFolder, platform, metrics, maps, LOGGER::info, () -> samples, telemetry.host(),
-                    languageHost::settings);
-            web[0] = new LayMonitorWebServer(webHost);
-            WebConfigWatcher webConfig = new WebConfigWatcher(new File(dataFolder, "web.toml"), webHost, web[0]);
             components = new Components(new FeatureController(), new TweakController(), new ActionController());
             coreControllers = List.of(components.features(), components.tweaks(), components.actions(), samples,
                     telemetry.jobs(), telemetry.history(), telemetry.jfr());
             ModSettings settings = new ModSettings(server, dataFolder, languageHost, maps, () -> samples, ticks, coreControllers);
             ModConfigHotload hotload = new ModConfigHotload(server, dataFolder, languageHost, maps, () -> samples, modPlatform, ticks);
-            ClientUiService client = new ClientUiService(new PlatformClientHost(web[0], ModPlayerMonitors::monitor,
-                    ModCommandHost.laymonitorVersion()));
-            running = new Running(modPlatform, ticks, async, samples, web[0], maps, telemetry, components, webConfig, settings, hotload,
-                    client);
+            running = new Running(modPlatform, ticks, async, samples, maps, telemetry, components, settings, hotload);
         } catch (IOException | RuntimeException failure) {
             EntityPriority.bind(null);
             LayMonitorPlatforms.unbind();
@@ -183,7 +157,6 @@ public final class LayMonitorModRuntime {
             LOGGER.error("{} could not load its configuration and did not start", NAME, failure);
             return;
         }
-        WebConfigWatcher webConfig = running.webConfig();
         ModSettings settings = running.settings();
         ModConfigHotload hotload = running.hotload();
         costProbe.start(server, ticks::later);
@@ -220,10 +193,6 @@ public final class LayMonitorModRuntime {
             modPlatform.ownerGauges().start();
             modPlatform.worldTimings().start();
             modPlatform.modScheduler().markReady();
-            web[0].start();
-            web[0].postStart();
-            webConfig.start();
-            running.client().start();
             ModClientLink.LINK.start();
             pluginApis.start(modPlatform, dataFolder, ticks);
             int[] untilCapture = {CAPTURE_INTERVAL_TICKS};
@@ -280,15 +249,12 @@ public final class LayMonitorModRuntime {
             quietly("LayMonitor entity cleanup", active.platform().entityKiller()::stopAll);
             quietly("LayMonitor server hooks", LayMonitorModRuntime::clearHosts);
             quietly("LayMonitor scheduler", active.platform().modScheduler()::deactivate);
-            quietly("LayMonitor Web configuration", active.webConfig()::stop);
             quietly("LayMonitor owner costs", active.platform().ownerCost()::stop);
             quietly("LayMonitor owner gauges", active.platform().ownerGauges()::stop);
             quietly("LayMonitor world timings", active.platform().worldTimings()::stop);
             quietly("LayMonitor cost probe", costProbe::stop);
             quietly("LayMonitor maps", active.maps()::stop);
-            quietly("LayMonitor client", active.client()::stop);
             quietly("LayMonitor client link", ModClientLink.LINK::stop);
-            quietly("LayMonitor Web", active.web()::stop);
             quietly("LayMonitor API packs", pluginApis::stop);
             ModPathfinding.bind(null);
             quietly("LayMonitor telemetry", () -> active.telemetry().stop(active.samples()));

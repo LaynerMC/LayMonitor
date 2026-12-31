@@ -81,7 +81,6 @@ public final class ModLayMonitorPlatform implements LayMonitorPlatform {
     private final ModOwnerCost ownerCost;
     private final ModOwnerGauges ownerGauges;
     private final ModWorldTimings worldTimings;
-    private final Supplier<LayMonitorWebServer> webServer;
     private final ModComponentHost componentHost;
     private final ModEntityKiller entityKiller = new ModEntityKiller();
     private final ModEntityTicker entityTicker;
@@ -115,14 +114,13 @@ public final class ModLayMonitorPlatform implements LayMonitorPlatform {
 
     ModLayMonitorPlatform(String loader, MinecraftServer server, File dataFolder, Logger logger, ModTicks ticks, ExecutorService async,
                      List<Runnable> startupTasks, LanguageHost languageHost, ModCostProbe costProbe, Supplier<SampleController> samples,
-                     Supplier<LayMonitorWebServer> webServer, ModMaps maps, RuntimeTelemetry telemetry) {
+                     ModMaps maps, RuntimeTelemetry telemetry) {
         this.loader = loader;
         this.server = server;
         this.dataFolder = dataFolder;
         this.logger = logger;
         this.ticks = ticks;
         this.async = async;
-        this.webServer = webServer;
         this.languageHost = languageHost;
         this.costProbe = costProbe;
         this.commandHost = new ModCommandHost(server, maps, new ModLanguageCommand(ticks::later));
@@ -461,13 +459,6 @@ public final class ModLayMonitorPlatform implements LayMonitorPlatform {
     @Override
     public Optional<ProfilerHost> profilerHost() {
         return Optional.of(profilerHost);
-    }
-
-    // LayMonitor Web
-
-    @Override
-    public Optional<LayMonitorWebServer> webServer() {
-        return Optional.ofNullable(webServer.get());
     }
 
     // Sampler hosts

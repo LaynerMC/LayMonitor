@@ -2,8 +2,6 @@ package art.arcane.laymonitor.mod;
 
 import art.arcane.laymonitor.client.server.screens.NativeScreens;
 import art.arcane.laymonitor.platform.MapHubScreenHost;
-import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
-import art.arcane.laymonitor.telemetry.heatmap.HeatmapChunkSampler;
 import art.arcane.laymonitor.api.rendering.MapHubModel;
 import art.arcane.laymonitor.api.rendering.MapRendererRegistry;
 import art.arcane.laymonitor.api.rendering.MapRuntime;
@@ -95,17 +93,6 @@ final class ModMaps implements MapRuntimeConfig {
     MapRuntime.FrameAnchor frameAnchor(int mapId) {
         MapRuntime<ItemStack> active = runtime;
         return active == null ? null : active.frameAnchor(mapId);
-    }
-
-    /** The dashboard heatmaps LayMonitor Web lists, empty while maps are stopped. */
-    List<ChunkGridExporter> heatmapExporters() {
-        ModDashboardMaps active = dashboards;
-        return active == null ? List.of() : active.heatmapExporters();
-    }
-
-    Optional<HeatmapChunkSampler> heatmapSampler() {
-        ModDashboardMaps active = dashboards;
-        return active == null ? Optional.empty() : Optional.of(active.heatmapSampler());
     }
 
     void tick() {

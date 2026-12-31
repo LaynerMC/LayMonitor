@@ -1,7 +1,6 @@
 package art.arcane.laymonitor.mod;
 
 import art.arcane.laymonitor.api.sampler.Sampler;
-import art.arcane.laymonitor.telemetry.WebRevisions;
 import art.arcane.laymonitor.core.controller.ComponentConfigEditor;
 import art.arcane.laymonitor.core.controller.LayMonitorComponents;
 import art.arcane.laymonitor.core.controller.SampleController;
@@ -26,7 +25,7 @@ import java.util.function.Supplier;
 /**
  * Applies operator edits to LayMonitor's config files while the server runs, as LayMonitor's hotload does on Bukkit:
  * {@code laymonitor.toml}, language files, {@code core/map.toml} and every feature, tweak, action and sampler config.
- * Operators see one chat line per changed key. {@code web.toml} is left to LayMonitor Web.
+ * Operators see one chat line per changed key.
  */
 final class ModConfigHotload {
     private static final String[] COMPONENT_CATEGORIES = {"feature", "tweak", "action", "sampler"};
@@ -212,7 +211,6 @@ final class ModConfigHotload {
         if (!ok) {
             return Applied.REJECTED;
         }
-        WebRevisions.bumpForConfigFile(category, id);
         return new Applied(true, target.getClass());
     }
 
