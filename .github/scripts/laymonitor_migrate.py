@@ -41,27 +41,30 @@ for directory in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=
         except OSError:
             pass
 
-# Remove the web-server runtime dependency from every Gradle script.
-for path in PROJECT.rglob("*.gradle"):
-    try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        continue
-    lines = text.splitlines(keepends=True)
-    filtered = [line for line in lines if "io.javalin:javalin" not in line]
-    if filtered != lines:
-        path.write_text("".join(filtered), encoding="utf-8")
+# Remove Javalin dependencies without deleting surrounding multiline dependency declarations.
+import re
+def remove_javalin_dependencies(source):
+    source = re.sub(r"(?m)^\\s*(?:compileOnly|implementation|testImplementation|slim)\\('io\\.javalin:javalin:[^']+'\\)\\s*\\n", "", source)
+    source = re.sub(r"(?m)^\\s*'io\\.javalin:javalin:[^']+',\\s*\\n", "", source)
+    source = source.replace("'io.javalin:javalin:6.4.0', ", "")
+    source = source.replace("'io.javalin:javalin:6.4.0'", "")
+    source = re.sub(r"(?m)^\\s*'io\\.javalin':\\s*'javalin',?\\s*\\n", "", source)
+    return source
 
-# Remove stale web-only logging policy and shading metadata.
 for path in PROJECT.rglob("*"):
-    if not path.is_file():
-        continue
-    if path.name == "logging-policy-allowlist.txt":
-        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-        path.write_text("".join(line for line in lines if "RingLogHandler" not in line), encoding="utf-8")
-    elif path.suffix.lower() in {".gradle", ".kts"}:
-        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-        path.write_text("".join(line for line in lines if "io.javalin" not in line), encoding="utf-8")
+    if path.is_file() and path.suffix.lower() in {".gradle", ".kts"}:
+        try:
+            original = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        updated = remove_javalin_dependencies(original)
+        if updated != original:
+            path.write_text(updated, encoding="utf-8")
+
+# Remove stale web-only logging policy entries.
+for path in PROJECT.rglob("logging-policy-allowlist.txt"):
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    path.write_text("".join(line for line in lines if "RingLogHandler" not in line), encoding="utf-8")
 
 # Rename project identity in source, resources, build logic and documentation.
 text_extensions = {
