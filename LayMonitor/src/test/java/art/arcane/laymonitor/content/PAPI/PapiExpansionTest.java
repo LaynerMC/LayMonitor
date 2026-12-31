@@ -1,0 +1,170 @@
+package art.arcane.laymonitor.content.PAPI;
+
+import org.bukkit.OfflinePlayer;
+import org.junit.jupiter.api.Test;
+import org.yaml.snakeyaml.Yaml;
+
+import java.io.InputStream;
+import java.lang.reflect.Proxy;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.logging.Logger;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class PapiExpansionTest {
+  private static final Path PLUGIN_METADATA = Path.of("src/main/resources/plugin.yml");
+  private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-0000000000aa");
+
+  private static final class FakeSamplers implements LayMonitorPlaceholderSource.SamplerReader {
+    @Override
+    public Set<String> ids() {
+      return Set.of("ticks-per-second", "tick-time", "entities", "wormholes-portals");
+    }
+
+    @Override
+    public double sample(String samplerId) {
+      return switch (samplerId) {
+        case "ticks-per-second" -> 19.5D;
+        case "tick-time" -> 42.0D;
+        case "entities" -> 900.0D;
+        case "wormholes-portals" -> 3.0D;
+        default -> Double.NaN;
+      };
+    }
+  }
+
+  private static OfflinePlayer player(UUID id) {
+    return (OfflinePlayer) Proxy.newProxyInstance(
+        PapiExpansionTest.class.getClassLoader(),
+        new Class<?>[]{OfflinePlayer.class},
+        (proxy, method, args) -> {
+          if ("getUniqueId".equals(method.getName())) {
+            return id;
+          }
+
+          throw new UnsupportedOperationException("placeholder resolution touched " + method.getName());
+        }
+    );
+  }
+
+  private static LayMonitorPlaceholderSource warmedSource(String... paths) {
+    LayMonitorPlaceholderSource source = new LayMonitorPlaceholderSource();
+    FakeSamplers samplers = new FakeSamplers();
+    source.publish(samplers, Map.of());
+
+    for (String path : paths) {
+      source.registry().resolve(PLAYER, path);
+    }
+
+    source.publish(samplers, Map.of());
+    return source;
+  }
+
+  private static PapiExpansion expansion(LayMonitorPlaceholderSource source) {
+    return new PapiExpansion(source, Logger.getLogger("laymonitor-papi-test"));
+  }
+
+  @Test
+  void shouldExposeStableMetadataWithoutTouchingThePluginInstance() {
+    PapiExpansion expansion = expansion(new LayMonitorPlaceholderSource());
+
+    assertEquals("laymonitor", expansion.getIdentifier());
+    assertEquals("Volmit Software", expansion.getAuthor());
+    assertEquals("2.0.0", expansion.getVersion());
+    assertEquals("LayMonitor", expansion.getRequiredPlugin());
+    assertTrue(expansion.persist());
+  }
+
+  @Test
+  void shouldResolveAGlobalKeyThroughTheSharedBarrier() {
+    PapiExpansion expansion = expansion(warmedSource("tps"));
+
+    assertEquals("19.50", expansion.onRequest(player(PLAYER), "tps"));
+  }
+
+  @Test
+  void shouldLowercaseTheWholeParamsStringBeforeDispatch() {
+    PapiExpansion expansion = expansion(warmedSource("tps", "sampler.wormholes-portals"));
+
+    assertEquals("19.50", expansion.onRequest(player(PLAYER), "TPS"));
+    assertEquals("3", expansion.onRequest(player(PLAYER), "Sampler.Wormholes-Portals"));
+  }
+
+  @Test
+  void shouldReturnNullForBlankOrUnknownPathsSoTheLiteralStaysVisible() {
+    PapiExpansion expansion = expansion(warmedSource("tps"));
+
+    assertNull(expansion.onRequest(player(PLAYER), ""));
+    assertNull(expansion.onRequest(player(PLAYER), " "));
+    assertNull(expansion.onRequest(player(PLAYER), "tpz"));
+    assertNull(expansion.onRequest(player(PLAYER), "stat.tps"));
+    assertNull(expansion.onRequest(player(PLAYER), "tweak.enabled"));
+    assertNull(expansion.onRequest(player(PLAYER), "feature.enabled"));
+    assertNull(expansion.onRequest(player(PLAYER), "sampler.not-a-sampler"));
+  }
+
+  @Test
+  void shouldRejectTheLegacyUnderscoreGrammarOutright() {
+    PapiExpansion expansion = expansion(warmedSource("tps", "sampler.tick-time"));
+
+    assertNull(expansion.onRequest(player(PLAYER), "sampler_tick-time"));
+    assertNull(expansion.onRequest(player(PLAYER), "stat_tps"));
+    assertNull(expansion.onRequest(player(PLAYER), "tweak_enabled_hopper"));
+  }
+
+  @Test
+  void shouldAnswerTheReservedAvailableKey() {
+    assertEquals("false", expansion(new LayMonitorPlaceholderSource()).onRequest(player(PLAYER), "available"));
+    assertEquals("true", expansion(warmedSource()).onRequest(player(PLAYER), "available"));
+  }
+
+  @Test
+  void shouldTouchNothingOnThePlayerBeyondGetUniqueId() {
+    LayMonitorPlaceholderSource source = new LayMonitorPlaceholderSource();
+    UUID world = UUID.randomUUID();
+    source.trackPlayerWorld(PLAYER, world);
+    source.publish(new FakeSamplers(), Map.of(world, 6.5D));
+    PapiExpansion expansion = expansion(source);
+
+    assertEquals("6.50", expansion.onRequest(player(PLAYER), "world.mspt"));
+    assertEquals("---", expansion.onRequest(player(UUID.randomUUID()), "world.mspt"));
+  }
+
+  @Test
+  void shouldSelfDocumentEveryKeyThroughGetPlaceholders() {
+    List<String> keys = expansion(new LayMonitorPlaceholderSource()).getPlaceholders();
+
+    assertTrue(keys.contains("available"), "the reserved availability key must be listed");
+    assertTrue(keys.contains("sampler.*"), "the generic sampler passthrough must be listed");
+    assertTrue(keys.contains("world.mspt"));
+    assertEquals(13, keys.size(), "the published key surface changed, and got: " + keys);
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void shouldOrderLayMonitorAfterPlaceholderApiWheneverRegistrationGatesOnTheEnabledState() throws Exception {
+    Map<String, Object> metadata;
+    try (InputStream stream = Files.newInputStream(PLUGIN_METADATA)) {
+      metadata = new Yaml().load(stream);
+    }
+
+    Object declared = metadata.get("softdepend");
+    assertTrue(declared instanceof List,
+        "plugin.yml must declare a softdepend list so Bukkit orders LayMonitor after PlaceholderAPI; "
+            + "an enable-time gate without a declared ordering is skipped outright on servers that "
+            + "enable LayMonitor first, and got: " + declared);
+    assertTrue(((List<Object>) declared).contains("PlaceholderAPI"),
+        "softdepend must contain PlaceholderAPI, and got: " + declared);
+    assertFalse(metadata.containsKey("depend")
+            && ((List<Object>) metadata.get("depend")).contains("PlaceholderAPI"),
+        "PlaceholderAPI must stay optional, so it may never appear under depend");
+  }
+}

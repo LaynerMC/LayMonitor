@@ -1,0 +1,130 @@
+package art.arcane.laymonitor.client.hud;
+
+import art.arcane.laymonitor.client.LayMonitorClient;
+import art.arcane.laymonitor.client.maps.MapView;
+import art.arcane.laymonitor.client.protocol.ClientCapabilities;
+import art.arcane.laymonitor.client.ui.Theme;
+import art.arcane.laymonitor.client.ui.Tokens;
+import art.arcane.laymonitor.client.ui.UiDraw;
+import art.arcane.laymonitor.client.ui.UiFont;
+import art.arcane.laymonitor.client.ui.UiSurface;
+
+import java.util.Set;
+
+/**
+ * A live server map renderer, streamed through {@link MapView}: drawn nearest-neighbour at the largest whole-pixel
+ * scale the box holds, centred, with the rest of the box letterboxed.
+ */
+public final class MapWidget extends BaseWidget {
+  private static final int NATURAL_W = 96;
+  private static final int INSET = 2;
+
+  private final int gridW;
+  private final int gridH;
+  private static final long REOPEN_MS = 5_000L;
+
+  private MapView view;
+  private long openedAtMs = Long.MIN_VALUE;
+
+  public MapWidget(HudWidgetSpec spec) {
+    super(spec);
+    int[] grid = grid(spec.variant());
+    gridW = grid[0];
+    gridH = grid[1];
+  }
+
+  /** Map widgets keep their tile grid in the variant as {@code <w>x<h>}; 1x1 when absent. */
+  static int[] grid(String variant) {
+    int split = variant.indexOf('x');
+    if (split > 0) {
+      try {
+        int w = Integer.parseInt(variant.substring(0, split));
+        int h = Integer.parseInt(variant.substring(split + 1));
+        if (w >= 1 && w <= 8 && h >= 1 && h <= 8) {
+          return new int[] {w, h};
+        }
+      } catch (NumberFormatException ignored) {
+        return new int[] {1, 1};
+      }
+    }
+    return new int[] {1, 1};
+  }
+
+  @Override
+  protected int naturalWidth(UiDraw draw, HudFrame frame) {
+    return NATURAL_W;
+  }
+
+  @Override
+  protected int naturalHeight(UiDraw draw, HudFrame frame, int width) {
+    return Math.round(width * gridH / (float) gridW);
+  }
+
+  @Override
+  public void minimum(Size out) {
+    out.set(24, 24);
+  }
+
+  /**
+   * Physical pixels per map pixel: the largest whole number that fits {@code areaW} by {@code areaH} widget units at
+   * {@code pixelScale}; below 1 a negative divisor, so the map always lands on whole pixels.
+   */
+  static int pixelsPerMapPixel(int pixelW, int pixelH, int areaW, int areaH, double pixelScale) {
+    double fit = Math.min(areaW * pixelScale / pixelW, areaH * pixelScale / pixelH);
+    return fit >= 1.0 ? (int) Math.floor(fit) : -(int) Math.ceil(1.0 / Math.max(1e-6, fit));
+  }
+
+  @Override
+  public void render(UiDraw draw, HudFrame frame, Size size) {
+    Theme theme = frame.theme();
+    int w = size.width;
+    int h = size.height;
+    frame(draw, frame, w, h, 0);
+    UiSurface surface = surface(frame.nowMs());
+    if (surface == null) {
+      if (spec.source().isEmpty() || frame.editing()) {
+        draw.text(spec.source().isEmpty() ? Tokens.MISSING : spec.source(), Tokens.PAD, Tokens.PAD, theme.dim(),
+            UiFont.CAPTION);
+      }
+      return;
+    }
+    int areaW = w - 2 * INSET;
+    int areaH = h - 2 * INSET;
+    draw.fill(INSET, INSET, INSET + areaW, INSET + areaH, frame.fade(Tokens.INK));
+    double scale = Math.max(1e-3, frame.pixelScale());
+    int level = pixelsPerMapPixel(surface.pixelWidth(), surface.pixelHeight(), areaW, areaH, scale);
+    double unit = level > 0 ? level / scale : 1.0 / (-level * scale);
+    double left = INSET + (areaW - surface.pixelWidth() * unit) / 2.0;
+    double top = INSET + (areaH - surface.pixelHeight() * unit) / 2.0;
+    draw.pushPose();
+    draw.translate((float) (Math.round(left * scale) / scale), (float) (Math.round(top * scale) / scale));
+    draw.scale((float) unit);
+    draw.blit(surface, 0, 0, surface.pixelWidth(), surface.pixelHeight(), frame.opacity());
+    draw.popPose();
+  }
+
+  @Override
+  public Set<String> samplers() {
+    return Set.of();
+  }
+
+  @Override
+  public void close() {
+    if (view != null) {
+      view.close();
+      view = null;
+    }
+  }
+
+  private UiSurface surface(long nowMs) {
+    if (spec.source().isEmpty() || !LayMonitorClient.session().has(ClientCapabilities.MAPS)) {
+      close();
+      return null;
+    }
+    if ((view == null || view.closed()) && (openedAtMs == Long.MIN_VALUE || nowMs - openedAtMs >= REOPEN_MS)) {
+      openedAtMs = nowMs;
+      view = MapView.open(spec.source(), gridW, gridH);
+    }
+    return view == null ? null : view.surface();
+  }
+}

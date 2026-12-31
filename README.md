@@ -1,11 +1,14 @@
 # LayMonitor
 
-Fork of React for Minecraft 26.3, maintained by LaynerMC. Original project: [React by Volmit Software](https://github.com/VolmitSoftware/React). The original GPL license and copyright notices are retained.
+LayMonitor is a Minecraft server monitoring plugin maintained by LaynerMC.
 
-## Status
-
-Initial fork metadata only. Web subsystem removal and build verification are pending.
+The codebase is derived from the GPL-licensed React project by Arcane Arts (Volmit Software). Original copyright notices and the GPL license are retained as required.
 
 ## Build
 
-Java 25 is required. Run the Gradle wrapper from the `React` directory.
+Requires Java 25. Run the Gradle wrapper from the `LayMonitor` directory:
+
+```bash
+cd LayMonitor
+./gradlew clean build --no-daemon
+```

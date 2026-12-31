@@ -1,0 +1,289 @@
+import art.arcane.volmit.packaging.PluginPackagingPlugin
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = uri('https://jitpack.io') }
+    }
+    dependencies {
+        classpath('com.github.VolmitSoftware.VolmLib:packaging:master-SNAPSHOT')
+    }
+}
+
+apply plugin: PluginPackagingPlugin
+
+pluginPackaging {
+    artifacts {
+        create('distribution') {
+            modded = true
+        }
+    }
+}
+
+ext.laymonitorRoot = file('../..')
+apply from: '../../gradle/identity.gradle'
+group = laymonitor.projectGroup
+version = laymonitor.projectVersion
+
+String target = laymonitor.minecraftVersion
+String loader = projectDir.name
+Map<String, Object> targetProperties = minecraftTargets[target]
+ext.targetProperties = targetProperties
+ext.hasCore = findProject(':core') != null
+layout.buildDirectory.set(layout.projectDirectory.dir("build/${target}"))
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-parameters')
+}
+// The shipped classes target the server's Java; tests run on the build JDK.
+tasks.named('compileJava', JavaCompile).configure {
+    options.release.set((int) targetProperties.javaVersion)
+}
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+repositories {
+    mavenCentral()
+    maven { url = uri('https://jitpack.io') }
+}
+
+apply from: '../../gradle/shadow.gradle'
+apply from: '../../gradle/verify-artifact.gradle'
+apply from: '../../gradle/language-source.gradle'
+
+sourceSets.main.java.srcDir('../mod-common/src/main/java')
+sourceSets.main.resources.srcDir('../mod-common/src/main/resources')
+// The client ships in every mod jar. Pure client code lives in client/, Minecraft-bound code in client-common; both load
+// only behind the loaders' client entry points.
+sourceSets.main.java.srcDir('../../client/src/main/java')
+sourceSets.main.resources.srcDir('../../client/src/main/resources')
+sourceSets.main.java.srcDir('../client-common/src/main/java')
+sourceSets.main.resources.srcDir('../client-common/src/main/resources')
+sourceSets.test.java.srcDir('../mod-common/src/test/java')
+if (targetProperties.sourceFamily != 'mapped') {
+    sourceSets.test.java.srcDir('../client-common/src/test/java')
+}
+if (hasCore) {
+    TaskProvider<Task> classIndex = tasks.register('laymonitorClassIndex') {
+        File output = layout.buildDirectory.dir('generated/laymonitor-class-index').get().asFile
+        dependsOn(':core:classes')
+        inputs.files(project.provider { project(':core').sourceSets.main.output.classesDirs })
+        outputs.dir(output)
+        doLast {
+            List<String> names = []
+            project(':core').sourceSets.main.output.classesDirs.each { File directory ->
+                if (directory.isDirectory()) {
+                    project.fileTree(directory).matching { include('**/*.class') }.visit { FileVisitDetails entry ->
+                        String path = entry.relativePath.pathString
+                        if (!entry.directory && !path.contains('$')) {
+                            names.add(path.substring(0, path.length() - '.class'.length()).replace('/', '.'))
+                        }
+                    }
+                }
+            }
+            names.sort()
+            output.mkdirs()
+            new File(output, 'laymonitor-class-index.txt').text = names.join('\n') + '\n'
+        }
+    }
+    sourceSets.main.resources.srcDir(classIndex)
+}
+dependencies {
+    testImplementation('org.junit.jupiter:junit-jupiter:5.11.4')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher:1.11.4')
+}
+for (String kind : ['java', 'resources']) {
+    org.gradle.api.file.SourceDirectorySet directories = kind == 'java' ? sourceSets.main.java : sourceSets.main.resources
+    List<File> overlays = []
+    if (targetProperties.sourceFamily != null) {
+        overlays.add(file("../mod-common/src/families/${targetProperties.sourceFamily}/${kind}"))
+        overlays.add(file("../client-common/src/families/${targetProperties.sourceFamily}/${kind}"))
+        overlays.add(file("src/families/${targetProperties.sourceFamily}/${kind}"))
+    }
+    overlays.add(file("../mod-common/src/versions/${target}/${kind}"))
+    overlays.add(file("../client-common/src/versions/${target}/${kind}"))
+    overlays.add(file("src/versions/${target}/${kind}"))
+    for (File overlay : overlays) {
+        directories.srcDir(overlay)
+    }
+    directories.exclude { FileTreeElement entry ->
+        for (int index = overlays.size() - 1; index >= 0; index--) {
+            File replacement = new File(overlays[index], entry.relativePath.pathString)
+            if (replacement.isFile()) {
+                return entry.file.canonicalFile != replacement.canonicalFile
+            }
+        }
+        false
+    }
+}
+
+// Sources a target's Minecraft lacks, such as mixins for blocks added later; their mixins leave the configs too.
+List<String> excludedSources = (List<String>) (targetProperties.excludedSources ?: [])
+sourceSets.main.java.exclude { FileTreeElement entry -> excludedSources.contains(entry.relativePath.pathString) }
+List<String> excludedMixins = excludedSources.findAll { String path -> path.contains('/mixin/') }
+    .collect { String path -> path.substring(path.lastIndexOf('/') + 1, path.length() - '.java'.length()) }
+// Mixins only a target's Minecraft needs, such as accessors for fields later versions expose.
+List<String> addedMixins = (List<String>) (targetProperties.addedMixins ?: [])
+String mixinLevel = (int) targetProperties.javaVersion >= 21 ? 'JAVA_21' : 'JAVA_17'
+ext.mixinRefmap = null
+
+Map<String, String> metadata = laymonitor + [
+    fabricLoaderVersion: targetProperties.fabricLoader,
+    forgeLoaderRange: targetProperties.forgeLoaderRange,
+    neoForgeVersion: targetProperties.neoforge ?: '',
+    javaVersion: targetProperties.javaVersion.toString(),
+    dataPackFormat: targetProperties.dataPackFormat.toString()
+]
+apply from: '../../gradle/client-lang.gradle'
+mergeLayMonitorLang(tasks.named('processResources', ProcessResources), new File(laymonitorRoot, 'client/src/main/resources/assets/laymonitor/lang/parts'))
+tasks.named('processResources').configure {
+    inputs.properties(metadata)
+    filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'pack.mcmeta', 'laymonitor.mixins.json',
+            'art/arcane/laymonitor/mod/laymonitor-mod.properties']) { expand(metadata) }
+    inputs.property('excludedMixins', excludedMixins)
+    inputs.property('addedMixins', addedMixins)
+    inputs.property('mixinLevel', mixinLevel)
+    inputs.property('stbFonts', targetProperties.stbFonts == true)
+    inputs.property('fabricModules', new TreeMap<String, Object>((Map<String, Object>) (targetProperties.fabricModules ?: [:])))
+    doLast {
+        fileTree(destinationDir) { include('*.mixins.json') }.each { File config ->
+            Map<String, Object> mixins = (Map<String, Object>) new groovy.json.JsonSlurper().parse(config)
+            mixins.compatibilityLevel = mixinLevel
+            for (String side : ['mixins', 'client', 'server']) {
+                if (mixins[side] instanceof List) {
+                    mixins[side] = ((List<String>) mixins[side]).findAll { String name -> !excludedMixins.contains(name) }
+                }
+            }
+            if (mixins.package == laymonitor.projectGroup + '.mod.mixin') {
+                mixins.mixins = ((List<String>) mixins.mixins) + addedMixins
+                if (project.ext.mixinRefmap != null) {
+                    mixins.refmap = project.ext.mixinRefmap
+                }
+            }
+            config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mixins)) + '\n'
+        }
+        // STB (1.20.1) sizes a TrueType font by ascent minus descent and puts its baseline at the ascent less 3 units;
+        // FreeType sizes by the em. Rescale each font and shift its baseline to where FreeType's lands.
+        if (targetProperties.stbFonts) {
+            fileTree(new File(destinationDir, 'assets/laymonitor/font')) { include('*.json') }.each { File font ->
+                Map<String, Object> parsed = (Map<String, Object>) new groovy.json.JsonSlurper().parse(font)
+                for (Map<String, Object> provider : (List<Map<String, Object>>) parsed.providers) {
+                    if (provider.type != 'ttf') {
+                        continue
+                    }
+                    java.nio.ByteBuffer ttf = java.nio.ByteBuffer.wrap(new File(destinationDir,
+                            'assets/laymonitor/font/' + ((String) provider.file).substring('laymonitor:'.length())).bytes)
+                    Map<String, Integer> tables = [:]
+                    for (int table = 0; table < (ttf.getShort(4) & 0xFFFF); table++) {
+                        tables[new String(Arrays.copyOfRange(ttf.array(), 12 + 16 * table, 16 + 16 * table), 'US-ASCII')] = ttf.getInt(20 + 16 * table)
+                    }
+                    double em = ttf.getShort(tables.head + 18) & 0xFFFF
+                    double ascent = ttf.getShort(tables.hhea + 4)
+                    double descent = ttf.getShort(tables.hhea + 6)
+                    double size = ((Number) provider.size).doubleValue()
+                    double oversample = ((Number) provider.oversample).doubleValue()
+                    double baseline = Math.round(size * 7.0 / 9.0)
+                    provider.size = size * (ascent - descent) / em
+                    // STB applies the vertical shift twice: once to the bitmap box and again to the bearing.
+                    provider.shift = [0.0, (Math.round((baseline + 3.0) * oversample) - size * oversample * ascent / em) / (2.0 * oversample)]
+                }
+                font.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(parsed)) + '\n'
+            }
+        }
+        // Fabric loads the nested API modules targets.json lists for this version, and only those.
+        File fabricMetadata = new File(destinationDir, 'fabric.mod.json')
+        if (fabricMetadata.isFile()) {
+            Map<String, Object> parsed = (Map<String, Object>) new groovy.json.JsonSlurper().parse(fabricMetadata, 'UTF-8')
+            parsed.jars = ((Map<String, String>) targetProperties.fabricModules).keySet().collect { String module -> [file: "META-INF/jars/${module}.jar".toString()] }
+            fabricMetadata.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(parsed)) + '\n', 'UTF-8')
+        }
+    }
+}
+tasks.named('shadowJar').configure {
+    String platform = [fabric: 'Fabric', forge: 'Forge', neoforge: 'NeoForge'][loader]
+    String loaderVersion = loader == 'fabric' ? targetProperties.fabricLoader : targetProperties[loader]
+    String displayVersion = loaderVersion.startsWith(target + '-') ? loaderVersion.substring(target.length() + 1) : loaderVersion
+    displayVersion = displayVersion.replaceFirst(/-beta$/, '')
+    archiveFileName.set("${laymonitor.projectName} v${version} [${platform}] ${target}+${displayVersion}.jar")
+}
+
+// Profiler frames on obfuscated runtimes read through a runtime-to-Mojang name map written from the build's own
+// mappings: 'tsrg' is Forge's official-to-SRG file (methods only, classes are Mojang names at runtime), 'tiny' is
+// Loom's official/intermediary/named file. ModFrameNames documents the format.
+ext.bundleFrameNames = { Object source, String format ->
+    File output = layout.buildDirectory.dir('generated/frame-names').get().asFile
+    TaskProvider<Task> frameNames = tasks.register('laymonitorFrameNames') {
+        inputs.property('format', format)
+        inputs.files(source)
+        outputs.dir(output)
+        doLast {
+            File mappings = project.files(source).singleFile
+            Map<String, String> classes = new TreeMap<>()
+            Map<Integer, String> methods = new TreeMap<>()
+            String classPrefix = ''
+            String methodPrefix
+            String methodSuffix
+            if (format == 'tsrg') {
+                methodPrefix = 'm_'
+                methodSuffix = '_'
+                java.util.regex.Pattern srg = ~/^\t(\S+) \(\S*\)\S* m_(\d+)_$/
+                mappings.eachLine('UTF-8') { String line ->
+                    java.util.regex.Matcher matcher = srg.matcher(line)
+                    if (matcher.matches()) {
+                        methods.put(Integer.parseInt(matcher.group(2)), matcher.group(1))
+                    }
+                }
+            } else if (format == 'tiny') {
+                classPrefix = 'net.minecraft.'
+                methodPrefix = 'method_'
+                methodSuffix = ''
+                int intermediary = -1
+                int named = -1
+                mappings.eachLine('UTF-8') { String line ->
+                    String[] parts = line.split('\t', -1)
+                    if (parts[0] == 'tiny') {
+                        List<String> namespaces = parts.toList().subList(3, parts.length)
+                        intermediary = namespaces.indexOf('intermediary')
+                        named = namespaces.indexOf('named')
+                    } else if (parts[0] == 'c' && parts.length > named + 1) {
+                        String runtime = parts[intermediary + 1].replace('/', '.')
+                        String readable = parts[named + 1].replace('/', '.')
+                        if (runtime != readable && runtime.startsWith(classPrefix)) {
+                            classes.put(runtime.substring(classPrefix.length()), readable)
+                        }
+                    } else if (parts.length > named + 3 && parts[0] == '' && parts[1] == 'm') {
+                        String runtime = parts[intermediary + 3]
+                        if (runtime.startsWith(methodPrefix) && runtime.substring(methodPrefix.length()).isInteger()) {
+                            // Mojang's mappings leave synthetic lambda bodies unnamed.
+                            String readable = parts[named + 3] == runtime ? 'lambda$' + runtime : parts[named + 3]
+                            methods.put(Integer.parseInt(runtime.substring(methodPrefix.length())), readable)
+                        }
+                    }
+                }
+            } else {
+                throw new GradleException("Unknown frame name format ${format}")
+            }
+            File resource = new File(output, 'art/arcane/laymonitor/mod/frame-names.gz')
+            resource.parentFile.mkdirs()
+            resource.withOutputStream { OutputStream stream ->
+                java.util.zip.GZIPOutputStream gzip = new java.util.zip.GZIPOutputStream(stream)
+                Writer writer = new OutputStreamWriter(gzip, 'UTF-8')
+                writer.write("laymonitor-frame-names 1\nclasses ${classPrefix} ${classes.size()}\n")
+                classes.each { String key, String value -> writer.write("${key} ${value}\n") }
+                writer.write("methods ${methodPrefix} ${methodSuffix} ${methods.size()}\n")
+                int previous = 0
+                methods.each { Integer id, String name ->
+                    writer.write("${id - previous} ${name}\n")
+                    previous = id
+                }
+                writer.close()
+            }
+            logger.lifecycle("Frame names: ${classes.size()} classes, ${methods.size()} methods, ${resource.length()} bytes")
+        }
+    }
+    sourceSets.main.resources.srcDir(frameNames)
+}

@@ -1,0 +1,16 @@
+package art.arcane.laymonitor.content.sampler;
+
+import art.arcane.volmlib.integration.IntegrationMetricSchema;
+
+public class SamplerHiddenoreOreRemovalRate extends RemoteIntegrationSampler {
+  public static final String ID = "hiddenore-ore-removal-rate";
+
+  public SamplerHiddenoreOreRemovalRate() {
+    super(ID, "hiddenore", IntegrationMetricSchema.HIDDENORE_ORE_REMOVAL_BLOCKS_PER_SECOND, 0, " blk/s");
+  }
+
+  @Override
+  public String getIcon() {
+    return "minecraft:smooth_stone";
+  }
+}

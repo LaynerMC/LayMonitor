@@ -1,0 +1,451 @@
+/*
+ * React is Copyright (c) 2021 Arcane Arts (Volmit Software)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import io.github.slimjar.resolver.data.Mirror
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = uri('https://jitpack.io') }
+    }
+    dependencies {
+        classpath('com.github.VolmitSoftware.VolmLib:packaging:master-SNAPSHOT')
+    }
+}
+
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'com.gradleup.shadow' version '9.0.0-rc3'
+    id 'de.crazydev22.slimjar' version '2.1.9'
+}
+
+apply plugin: 'art.arcane.volmit-packaging'
+
+
+version = providers.gradleProperty('projectVersion').get()
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1.2-26.3')
+def apiVersion = '26.1'
+def spigotApiVersion = '26.2-R0.1-SNAPSHOT'
+def pluginName = rootProject.name // Defined in settings.gradle.kts
+String mainClass = 'art.arcane.laymonitor.LayMonitor'
+String lib = 'art.arcane.laymonitor.util.arcane'
+String volmLibCoordinate = providers.gradleProperty('volmLibCoordinate')
+        .orElse('com.github.VolmitSoftware:VolmLib:master-SNAPSHOT')
+        .get()
+tasks.named('slimJar').get()
+tasks.named('slimJar') {
+    doFirst { new File(outputDirectory, 'slimjar-resolutions.dat').delete() }
+}
+apply from: 'gradle/language-source.gradle'
+
+tasks.named('jar', org.gradle.api.tasks.bundling.Jar).configure {
+    archiveClassifier.set('thin')
+}
+
+tasks.withType(org.gradle.api.tasks.bundling.Jar).configureEach {
+    exclude('languages/**')
+}
+
+/**
+ * Expand properties into plugin yml
+ */
+def pluginYmlProperties = [
+        name      : pluginName,
+        version   : version.toString(),
+        main      : mainClass,
+        apiversion: apiVersion,
+]
+
+tasks.named('processResources').configure {
+    inputs.properties(pluginYmlProperties)
+    filesMatching('**/plugin.yml') {
+        expand(pluginYmlProperties)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://www.jitpack.io')
+        content { includeGroupByRegex 'com\\.github\\..*' }
+    }
+    maven { url = uri('https://repo.papermc.io/repository/maven-public/') }
+    maven {
+        url = uri('https://hub.spigotmc.org/nexus/content/repositories/snapshots/')
+        content { includeGroup 'org.spigotmc' }
+    }
+    maven {
+        url = uri('https://repo.extendedclip.com/content/repositories/placeholderapi/')
+        content { includeGroup 'me.clip' }
+    }
+}
+
+configurations {
+    spigotCompatibility
+}
+
+configurations.configureEach {
+    resolutionStrategy.cacheChangingModulesFor(0, 'seconds')
+    resolutionStrategy.cacheDynamicVersionsFor(0, 'seconds')
+}
+
+dependencies {
+    // Provided or Classpath
+    compileOnly('org.projectlombok:lombok:1.18.44')
+    annotationProcessor('org.projectlombok:lombok:1.18.44')
+    compileOnly('io.papermc.paper:paper-api:26.1.2.build.74-stable')
+    compileOnly('io.papermc:paperlib:1.0.7')
+    testImplementation('io.papermc.paper:paper-api:26.1.2.build.74-stable')
+    spigotCompatibility("org.spigotmc:spigot-api:${spigotApiVersion}")
+
+    api(project(':core'))
+    implementation(project(':proxy'))
+    implementation('com.github.VolmitSoftware.VolmLib:native-api:master-SNAPSHOT')
+    implementation('com.github.VolmitSoftware.VolmLib:native-v1_21_R7:master-SNAPSHOT')
+    implementation('com.github.VolmitSoftware.VolmLib:native-v26_2_R1:master-SNAPSHOT')
+    implementation('com.github.VolmitSoftware.VolmLib:native-v26_3_R1:master-SNAPSHOT')
+
+    // Shaded
+    implementation('de.crazydev22.slimjar.helper:spigot:2.1.9')
+    implementation(volmLibCoordinate) {
+        changing = true
+        transitive = false
+    }
+    slim('com.moandjiezana.toml:toml4j:0.7.2')
+    slim('org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2')
+    slim('net.bytebuddy:byte-buddy:1.14.19')
+    slim('net.bytebuddy:byte-buddy-agent:1.14.19')
+    slim('org.bstats:bstats-bukkit:3.2.1')
+    // Adventure + platform bridge for plain Spigot; parent-first classloading lets Paper's own copies win there
+    slim('net.kyori:adventure-text-minimessage:4.26.1')
+    slim('net.kyori:adventure-text-serializer-legacy:4.26.1')
+    slim('net.kyori:adventure-text-serializer-plain:4.26.1')
+    slim('net.kyori:adventure-text-serializer-gson:4.26.1')
+    slim('net.kyori:adventure-platform-bukkit:4.4.1')
+    slim('com.fasterxml.jackson.core:jackson-databind:2.17.2')
+    slim('org.slf4j:slf4j-nop:2.0.16')
+    compileOnly('com.fasterxml.jackson.core:jackson-annotations:2.17.2')
+
+    // Random API's
+    compileOnly('me.clip:placeholderapi:2.11.6')
+
+    // Dynamically loaded
+    compileOnly('com.github.oshi:oshi-core:6.9.0')
+    slim('com.github.oshi:oshi-core:6.9.0')
+    compileOnly('com.googlecode.concurrentlinkedhashmap:concurrentlinkedhashmap-lru:1.4.2')
+    slim('com.googlecode.concurrentlinkedhashmap:concurrentlinkedhashmap-lru:1.4.2')
+    compileOnly('com.github.ben-manes.caffeine:caffeine:3.0.6')
+    slim('com.github.ben-manes.caffeine:caffeine:3.0.6')
+
+    // Provided by Paper
+    compileOnly('it.unimi.dsi:fastutil:8.5.8')
+    compileOnly('org.apache.commons:commons-lang3:3.12.0')
+    compileOnly('com.google.code.gson:gson:2.10')
+    compileOnly('io.netty:netty-transport:4.1.92.Final')
+
+    testCompileOnly('com.fasterxml.jackson.core:jackson-annotations:2.17.2')
+    testImplementation('me.clip:placeholderapi:2.11.6') {
+        transitive = false
+    }
+    // Pin the whole adventure family to the paper-api 26.1.2 bom on test classpaths. The slim
+    // 5.1.1 copies (shipped for plain Spigot) leak into testRuntimeClasspath and win conflict
+    // resolution, but adventure 5.x drops MessageType, which the 26.1.2 Audience hierarchy still
+    // references — Mockito then fails to mock any Bukkit entity
+    testImplementation(enforcedPlatform('net.kyori:adventure-bom:4.26.1'))
+    testImplementation('net.kyori:adventure-text-minimessage:4.26.1')
+    testImplementation('net.kyori:adventure-text-serializer-legacy:4.26.1')
+    testImplementation('org.junit.jupiter:junit-jupiter:5.11.4')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher:1.11.4')
+    testImplementation('org.mockito:mockito-core:5.18.0')
+    testImplementation('net.bytebuddy:byte-buddy:1.17.6')
+    testImplementation('net.bytebuddy:byte-buddy-agent:1.17.6')
+    testImplementation('net.jqwik:jqwik:1.9.1')
+    testImplementation('it.unimi.dsi:fastutil:8.5.8')
+}
+
+// Included builds (a local VolmLib) rewrite their jars in place. A build of VolmLib from another
+// checkout during a test run makes the forked JVMs throw NoClassDefFoundError for classes they had
+// not loaded yet, so tests read private copies of those jars.
+Closure<Boolean> includedBuildJar = { File file ->
+    file.name.endsWith('.jar') &&
+            !file.toPath().startsWith(gradle.gradleUserHomeDir.toPath()) &&
+            !file.toPath().startsWith(projectDir.toPath())
+}
+TaskProvider<Sync> snapshotTestLibraries = tasks.register('snapshotTestLibraries', Sync) {
+    from(sourceSets.test.runtimeClasspath.filter(includedBuildJar))
+    into(layout.buildDirectory.dir('test-library-snapshot'))
+}
+
+tasks.named('test', Test).configure {
+    classpath = sourceSets.test.runtimeClasspath.filter { File file -> !includedBuildJar(file) } +
+            fileTree(layout.buildDirectory.dir('test-library-snapshot')) { include('*.jar') }.builtBy(snapshotTestLibraries)
+    useJUnitPlatform {
+        includeEngines('junit-jupiter', 'jqwik')
+    }
+    maxParallelForks = Math.max(1, (int) (Runtime.runtime.availableProcessors() / 2))
+    systemProperty('net.bytebuddy.experimental', 'true')
+    jvmArgs('-XX:+EnableDynamicAgentLoading')
+    FileCollection spigotClasspath = configurations.spigotCompatibility
+    inputs.files(spigotClasspath).withPropertyName('spigotCompatibilityClasspath').withNormalizer(ClasspathNormalizer)
+    jvmArgumentProviders.add({ ["-Dlaymonitor.spigotApiClasspath=${spigotClasspath.asPath}".toString()] } as CommandLineArgumentProvider)
+    testLogging {
+        events('skipped', 'failed')
+    }
+}
+
+slimJar {
+    mirrors = [
+            new Mirror(
+                    URI.create('https://maven-central.storage-download.googleapis.com/maven2').toURL(),
+                    URI.create('https://repo.maven.apache.org/maven2/').toURL()
+            )
+    ]
+    relocate('net.bytebuddy', "${lib}.bytebuddy")
+    // bStats refuses to enable unless its classes are relocated out of org.bstats
+    relocate('org.bstats', "${lib}.bstats")
+    relocate('org.slf4j', "${lib}.slf4j")
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.named('compileJava', JavaCompile).configure {
+    options.encoding = 'UTF-8'
+    options.release.set(25)
+}
+
+tasks.named('shadowJar', ShadowJar).configure {
+    exclude('com/fren_gor/**')
+    exclude { FileTreeElement entry ->
+        String nativePrefix = 'art/arcane/volmlib/nativelib/'
+        if (entry.isDirectory() || !entry.path.startsWith(nativePrefix)) {
+            return false
+        }
+        String relative = entry.path.substring(nativePrefix.length())
+        return relative.contains('/') && !relative.startsWith('monitor/')
+                && !(relative ==~ /v[^\/]+\/monitor\/.*/)
+    }
+
+    // Configure LayMonitor for shading
+    minimize {
+        // slimjar bootstraps itself reflectively before any static reference exists, and its
+        // ByteBuddy agent factory names byte-buddy types only as strings.
+        exclude(dependency('de.crazydev22.slimjar.helper:.*:.*'))
+        exclude(dependency('io.github.slimjar:.*:.*'))
+        exclude(dependency('com.github.VolmitSoftware.VolmLib:.*:.*'))
+        exclude(project(':core'))
+        exclude(project(':proxy'))
+    }
+    dependsOn(tasks.named('processResources'))
+    from(sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveClassifier.set('')
+    archiveFileName.set("LayMonitor v${project.version} [CraftBukkit] ${bukkitMinecraftRange}.jar")
+    relocate('io.github.slimjar', "${lib}.slimjar")
+    relocate('art.arcane.volmlib', "${lib}.volmlib")
+    relocate('net.bytebuddy', "${lib}.bytebuddy")
+    // Rewrites LayMonitor's own org.bstats references to match the slimjar runtime relocation
+    relocate('org.bstats', "${lib}.bstats")
+}
+
+tasks.named('build').configure {
+    dependsOn('shadowJar')
+}
+
+tasks.register('verifyLanguageArtifact') {
+    dependsOn(tasks.named('shadowJar'))
+    inputs.file(tasks.named('shadowJar').flatMap { it.archiveFile })
+    doLast {
+        File artifact = tasks.named('shadowJar').get().archiveFile.get().asFile
+        java.util.zip.ZipFile archive = new java.util.zip.ZipFile(artifact)
+        Set<String> bundledLanguages = new TreeSet<>()
+        Properties languageManifest = null
+        try {
+            Enumeration<? extends java.util.zip.ZipEntry> entries = archive.entries()
+            while (entries.hasMoreElements()) {
+                java.util.zip.ZipEntry entry = entries.nextElement()
+                String path = entry.name
+                if (!entry.directory && path.startsWith('languages/') && path.endsWith('.toml')) {
+                    bundledLanguages.add(path.substring('languages/'.length(), path.length() - '.toml'.length()))
+                }
+                if (!entry.directory && path == languageSourceManifestName) {
+                    languageManifest = new Properties()
+                    archive.getInputStream(entry).withCloseable { InputStream input -> languageManifest.load(input) }
+                }
+            }
+        } finally {
+            archive.close()
+        }
+        if (!bundledLanguages.isEmpty()) {
+            throw new GradleException("Runtime artifact contains language resources: ${bundledLanguages}")
+        }
+        if (languageManifest == null) {
+            throw new GradleException("Runtime artifact is missing ${languageSourceManifestName}")
+        }
+        if (languageManifest.getProperty('repository') != languageSourceRepository
+                || languageManifest.getProperty('branch') != languageSourceBranch
+                || languageManifest.getProperty('path') != languageSourcePath
+                || languageManifest.getProperty('extension') != '.toml'
+                || languageManifest.getProperty('locales') != languageSourceLocales.join(',')) {
+            throw new GradleException('Runtime language source manifest does not match the build source set')
+        }
+        if (languageManifest.stringPropertyNames().any { String key ->
+            key == 'revision' || key == 'mode' || key.startsWith('sha256.')
+        }) {
+            throw new GradleException('Runtime language source manifest must track the repository branch, not a pinned revision')
+        }
+    }
+}
+
+tasks.register('compileSpigotCompatibility', JavaCompile) {
+    source = fileTree('src/main/java') {
+        include 'art/arcane/laymonitor/content/feature/**'
+        exclude 'art/arcane/laymonitor/content/feature/Paper*.java'
+        include 'art/arcane/laymonitor/content/sampler/EntityCensusTracker.java'
+        include 'art/arcane/laymonitor/content/sampler/BukkitEntityTracker.java'
+        include 'art/arcane/laymonitor/core/controller/ObserverController.java'
+    }
+    classpath = sourceSets.main.output.classesDirs + files(sourceSets.main.compileClasspath.filter { File dependency ->
+        !dependency.name.startsWith('paper-api-')
+    }) + configurations.spigotCompatibility
+    destinationDirectory.set(layout.buildDirectory.dir('classes/java/spigotCompatibility'))
+    options.annotationProcessorPath = configurations.annotationProcessor
+    options.compilerArgs.addAll(['-parameters', '-implicit:none'])
+    options.encoding = 'UTF-8'
+    options.debugOptions.debugLevel = 'none'
+    options.release.set(25)
+}
+
+tasks.named('check').configure {
+    dependsOn(tasks.named('compileSpigotCompatibility'))
+    dependsOn(tasks.named('verifyLanguageArtifact'))
+}
+
+sourceSets {
+    runtimeProbe {
+        java.srcDir('src/test/runtime/java')
+        resources.srcDir('src/test/runtime/resources')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+tasks.register('runtimeProbeJar', ShadowJar) {
+    configurations = []
+    archiveClassifier.set('')
+    relocate('art.arcane.volmlib', "${lib}.volmlib")
+    dependsOn(tasks.named('runtimeProbeClasses'))
+    archiveBaseName.set('LayMonitorRuntimeProbe')
+    archiveVersion.set('')
+    from(sourceSets.runtimeProbe.output)
+}
+
+if (!JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_25)) {
+    System.err.println()
+    System.err.println('=========================================================================================================')
+    System.err.println("You must run gradle on Java 25 or newer. You are using ${JavaVersion.current()}")
+    System.err.println()
+    System.err.println('=== For IDEs ===')
+    System.err.println('1. Configure the project for Java 25')
+    System.err.println('2. Configure the bundled gradle to use Java 25 in settings')
+    System.err.println()
+    System.err.println('=== For Command Line (gradlew) ===')
+    System.err.println('1. Install JDK 25 from https://adoptium.net/temurin/releases/?version=25')
+    System.err.println('2. Set JAVA_HOME environment variable to the new jdk installation folder such as C:/Program Files/Java/jdk-25')
+    System.err.println('3. Open a new command prompt window to get the new environment variables if need be.')
+    System.err.println('=========================================================================================================')
+    System.err.println()
+    System.exit(69)
+}
+
+evaluationDependsOn(':proxy')
+
+pluginPackaging {
+    loggingPolicy {
+        sourceDirectories = [file('src/main/java'), file('core/src/main/java')]
+    }
+    artifacts {
+        create('distribution') {
+            policyName = 'LayMonitor'
+            packed = true
+            packedMaximumBootstrapClasses = 125
+            packedJarAccessors = ['art/arcane/laymonitor/LayMonitor#jar']
+            packedPayloadOnlyPrefixes = ['art/arcane/laymonitor/api/rendering/map-font.txt']
+            prunePrefixes = ['art/arcane/laymonitor/util/arcane/volmlib/']
+            keepPrefixes = ['art/arcane/laymonitor/util/arcane/volmlib/util/matter/slices/', 'art/arcane/laymonitor/util/arcane/volmlib/nativelib/']
+            shrinkRules = [file('packaging/shrink.pro')]
+            shrinkLibraries.from(project(':proxy').configurations.compileClasspath.filter { File library -> library.isFile() })
+            forbiddenPrefixes = forbiddenPrefixes + ['com/velocitypowered/', 'net/md_5/bungee/', 'com/google/inject/']
+            requiredEntries = requiredEntries + [
+                'velocity-plugin.json',
+                'bungee.yml',
+                'art/arcane/laymonitor/proxy/velocity/LayMonitorVelocityPlugin.class',
+                'art/arcane/laymonitor/proxy/bungee/LayMonitorBungeePlugin.class'
+            ]
+            shrinkDontwarn = ['net.minecraft.**', 'org.bukkit.craftbukkit.**', 'org.spigotmc.SpigotWorldConfig', 'ca.spottedleaf.**', 'java.lang.invoke.MethodHandle']
+            shrinkRelocations = [
+                'net.bytebuddy': "${lib}.bytebuddy",
+                'org.bstats': "${lib}.bstats",
+                'org.slf4j': "${lib}.slf4j"
+            ]
+        }
+    }
+}
+
+sourceSets {
+    gameplayObserver {
+        java.srcDir('src/test/gameplay/fixture/java')
+        resources.srcDir('src/test/gameplay/fixture/resources')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+tasks.register('gameplayObserverJar', ShadowJar) {
+    configurations = []
+    archiveClassifier.set('')
+    archiveBaseName.set('LayMonitorGameplayObserver')
+    archiveVersion.set('')
+    relocate('art.arcane.volmlib', "${lib}.volmlib")
+    dependsOn(tasks.named('gameplayObserverClasses'))
+    from(sourceSets.gameplayObserver.output)
+}
+
+tasks.register('gameplayContractTest', Exec) {
+    commandLine('node', '--test', 'src/test/gameplay/metrics.test.mjs')
+}
+
+tasks.named('check').configure {
+    dependsOn('gameplayObserverJar', 'gameplayContractTest')
+}
+
+tasks.register('buildSwiftSwamp', Copy) {
+    group = 'development'
+    description = 'Builds, verifies, and stages LayMonitor in the workspace BUILDS directory.'
+    dependsOn('check', 'shadowJar')
+    outputs.upToDateWhen { false }
+    from(tasks.named('shadowJar', ShadowJar).flatMap { ShadowJar archive -> archive.archiveFile })
+    into(providers.gradleProperty('buildsDirectory').orElse('../../BUILDS'))
+    rename { String ignored -> 'LayMonitor.jar' }
+}
+
+apply from: 'gradle/mod-lanes.gradle'
+apply from: 'gradle/multiplexor.gradle'

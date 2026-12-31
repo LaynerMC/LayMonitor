@@ -1,0 +1,16 @@
+package art.arcane.laymonitor.content.sampler;
+
+import art.arcane.volmlib.integration.IntegrationMetricSchema;
+
+public class SamplerHiddenoreDropRules extends RemoteIntegrationSampler {
+  public static final String ID = "hiddenore-drop-rules";
+
+  public SamplerHiddenoreDropRules() {
+    super(ID, "hiddenore", IntegrationMetricSchema.HIDDENORE_DROP_RULES, 0, " rules");
+  }
+
+  @Override
+  public String getIcon() {
+    return "minecraft:book";
+  }
+}

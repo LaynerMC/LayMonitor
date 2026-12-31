@@ -1,0 +1,9 @@
+{
+  "id": "laymonitor",
+  "name": "LayMonitor",
+  "version": "${version}",
+  "description": "Monitors the proxy and every server behind it",
+  "url": "https://laymonitor.volmitsoftware.com",
+  "authors": ["Volmit Software"],
+  "main": "art.arcane.laymonitor.proxy.velocity.LayMonitorVelocityPlugin"
+}

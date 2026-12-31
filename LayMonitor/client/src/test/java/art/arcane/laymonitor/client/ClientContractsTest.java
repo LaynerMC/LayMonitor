@@ -1,0 +1,233 @@
+package art.arcane.laymonitor.client;
+
+import art.arcane.laymonitor.client.data.ClientSession;
+import art.arcane.laymonitor.client.data.FloatRing;
+import art.arcane.laymonitor.client.protocol.ClientFrame;
+import art.arcane.laymonitor.client.protocol.ClientProtocol;
+import art.arcane.laymonitor.client.protocol.ClientProtocolException;
+import art.arcane.laymonitor.client.protocol.ClientRole;
+import art.arcane.laymonitor.client.protocol.FrameCodec;
+import art.arcane.laymonitor.client.protocol.FrameFragments;
+import art.arcane.laymonitor.client.protocol.ServerFrame;
+import art.arcane.laymonitor.client.screen.Place;
+import art.arcane.laymonitor.client.screen.Places;
+import art.arcane.laymonitor.client.ui.ClientLook;
+import art.arcane.laymonitor.client.ui.Theme;
+import art.arcane.laymonitor.client.ui.Tokens;
+import art.arcane.laymonitor.client.ui.UiHost;
+import art.arcane.laymonitor.client.ui.UiScreen;
+import art.arcane.laymonitor.client.ui.UiSurfaces;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Supplier;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class ClientContractsTest {
+  @TempDir
+  Path settings;
+
+  @Test
+  void placesAreListedInOrderWithTitles() {
+    List<String> ids = new ArrayList<>();
+    Map<String, String> strings = Lang.bundledStrings();
+    for (Supplier<Place> factory : Places.ALL) {
+      Place place = factory.get();
+      ids.add(place.id());
+      assertTrue(strings.containsKey(place.titleKey()), place.titleKey());
+      place.dispose();
+    }
+    assertEquals(List.of("health", "load", "maps", "controls"), ids);
+  }
+
+  @Test
+  void keybindsHaveNames() {
+    Map<String, String> strings = Lang.bundledStrings();
+    assertTrue(strings.containsKey(ClientKeyBind.CATEGORY));
+    for (ClientKeyBind bind : ClientKeyBind.values()) {
+      assertTrue(strings.containsKey(bind.translationKey()), bind.translationKey());
+    }
+    assertEquals("Overview", Lang.get("laymonitor.client.tab.overview"));
+  }
+
+  @Test
+  void langParserReadsEscapes() {
+    assertEquals(Map.of("a", "x\"y", "b", "é\n"), Lang.parse("{ \"a\" : \"x\\\"y\", \"b\":\"\\u00e9\\n\" }"));
+    assertEquals(Map.of(), Lang.parse(" {} "));
+  }
+
+  @Test
+  void floatRingKeepsTheNewest() {
+    FloatRing ring = new FloatRing(3);
+    assertTrue(Float.isNaN(ring.latest()));
+    for (int value = 1; value <= 5; value++) {
+      ring.push(value);
+    }
+    assertEquals(3, ring.size());
+    assertEquals(3.0F, ring.get(0));
+    assertEquals(5.0F, ring.latest());
+    assertEquals(3.0F, ring.min());
+    assertEquals(5.0F, ring.max());
+    assertEquals(5L, ring.revision());
+  }
+
+  @Test
+  void handshakeNegotiatesAndDispatches() throws ClientProtocolException {
+    FakePlatform platform = new FakePlatform(settings);
+    LayMonitorClient.init(platform);
+    List<ServerFrame.Hud> huds = new ArrayList<>();
+    Set<ClientSession.State> states = new HashSet<>();
+    LayMonitorClient.listen(ServerFrame.Hud.class, huds::add);
+    LayMonitorClient.onSession((ClientSession session) -> states.add(session.state()));
+
+    LayMonitorClient.joined();
+    ClientFrame.Hello hello = assertInstanceOf(ClientFrame.Hello.class, platform.last());
+    assertEquals(ClientProtocol.VERSION, hello.version());
+    assertEquals(LayMonitorClient.CLIENT_MASK, hello.mask());
+
+    platform.sent.clear();
+    LayMonitorClient.received(FrameCodec.encode(new ServerFrame.Offer(1, 63)));
+    assertInstanceOf(ClientFrame.Hello.class, platform.last());
+    assertEquals(ClientSession.State.OFFERED, LayMonitorClient.session().state());
+
+    LayMonitorClient.received(FrameCodec.encode(new ServerFrame.Accept(1, 7, "Lobby", "fabric", "Mod", "4.0.0", ClientRole.VIEWER)));
+    assertEquals(ClientSession.State.READY, LayMonitorClient.session().state());
+    assertEquals("Mod", LayMonitorClient.session().ownerNoun());
+    assertTrue(LayMonitorClient.session().has(1));
+    assertFalse(LayMonitorClient.session().has(8));
+
+    List<ServerFrame.HudEntry> entries = new ArrayList<>();
+    for (int index = 0; index < 400; index++) {
+      entries.add(new ServerFrame.HudEntry(index, index, "value " + index, "ms", true));
+    }
+    for (byte[] payload : new FrameFragments().split(FrameCodec.encode(new ServerFrame.Hud(1, 5L, 1, entries)), 2048)) {
+      LayMonitorClient.received(payload);
+    }
+    assertEquals(1, huds.size());
+    assertEquals(400, huds.get(0).entries().size());
+
+    LayMonitorClient.received(new byte[] {0x33});
+    assertEquals(1, platform.warnings.size());
+
+    LayMonitorClient.received(FrameCodec.encode(new ServerFrame.Reset("bye")));
+    assertEquals(ClientSession.State.OFFLINE, LayMonitorClient.session().state());
+    assertTrue(states.containsAll(Set.of(ClientSession.State.OFFERED, ClientSession.State.READY, ClientSession.State.OFFLINE)));
+
+    platform.open = false;
+    assertFalse(LayMonitorClient.send(new ClientFrame.MapList()));
+    platform.keys = 2;
+    LayMonitorClient.tick(0L);
+    assertEquals(0, platform.keys);
+    assertEquals(Theme.CYAN, Tokens.current().theme());
+    Tokens.look(ClientLook.DEFAULT);
+  }
+
+  private static final class FakePlatform implements ClientPlatform, ClientTransport {
+    private final List<byte[]> sent = new ArrayList<>();
+    private final List<String> warnings = new ArrayList<>();
+    private final Path directory;
+    private boolean open = true;
+    private int keys;
+
+    FakePlatform(Path directory) {
+      this.directory = directory;
+    }
+
+    ClientFrame last() throws ClientProtocolException {
+      return FrameCodec.decodeClient(sent.get(sent.size() - 1));
+    }
+
+    @Override
+    public UiHost host() {
+      return new UiHost() {
+        @Override
+        public void open(UiScreen screen) {
+        }
+
+        @Override
+        public void close() {
+        }
+
+        @Override
+        public Path configDirectory() {
+          return directory;
+        }
+
+        @Override
+        public void clipboard(String text) {
+        }
+
+        @Override
+        public String clipboard() {
+          return "";
+        }
+
+        @Override
+        public String translate(String key, Object... args) {
+          return key;
+        }
+
+        @Override
+        public boolean command(String commandWithoutSlash) {
+          return false;
+        }
+      };
+    }
+
+    @Override
+    public ClientTransport transport() {
+      return this;
+    }
+
+    @Override
+    public UiSurfaces surfaces() {
+      return UiSurfaces.ARRAY;
+    }
+
+    @Override
+    public ClientKey registerKey(ClientKeyBind bind) {
+      return () -> {
+        if (bind == ClientKeyBind.THEME && keys > 0) {
+          keys--;
+          return true;
+        }
+        return false;
+      };
+    }
+
+    @Override
+    public String loader() {
+      return "test";
+    }
+
+    @Override
+    public String minecraftVersion() {
+      return "26.3";
+    }
+
+    @Override
+    public void warn(String message) {
+      warnings.add(message);
+    }
+
+    @Override
+    public boolean open() {
+      return open;
+    }
+
+    @Override
+    public void send(byte[] payload) {
+      sent.add(payload);
+    }
+  }
+}

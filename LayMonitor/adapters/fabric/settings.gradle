@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        maven { url = uri('https://maven.fabricmc.net/') }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'laymonitor-fabric'
+ext.laymonitorRoot = file('../..')
+apply from: '../../gradle/adapter.settings.gradle'

@@ -1,0 +1,75 @@
+name: ${name}
+main: art.arcane.laymonitor.LayMonitor
+version: ${version}
+folia-supported: true
+authors: [ LaynerMC ]
+website: https://layzone.net
+api-version: ${apiversion}
+softdepend:
+  - PlaceholderAPI
+  - Gloss
+commands:
+  laymonitor:
+    aliases: [ lm ]
+permissions:
+  laymonitor.update:
+    description: Allows viewing LayMonitor updates in VolmLib's combined update reports.
+    default: op
+  laymonitor.debugdump:
+    description: Allows creating and optionally uploading diagnostic reports.
+    default: op
+  laymonitor.language.self:
+    description: Allows choosing your own language for this plugin.
+    default: true
+  laymonitor.use:
+    description: Allows using the /laymonitor command root.
+    default: op
+  laymonitor.client.operator:
+    description: Lets the LayMonitor client mod run diagnostics and controls.
+    default: op
+  laymonitor.client.admin:
+    description: Lets the LayMonitor client mod change configuration, the profiler and snapshots.
+    default: op
+  laymonitor.*:
+    description: Allows using all /laymonitor commands.
+    default: op
+    children:
+      laymonitor.update: true
+      laymonitor.debugdump: true
+      laymonitor.language.self: true
+      laymonitor.use: true
+      laymonitor.client.operator: true
+      laymonitor.client.admin: true
+      laymonitor.shorthands.*: true
+  laymonitor.shorthands.*:
+    description: Allows using all enabled LayMonitor shorthand commands.
+    default: op
+    children:
+      laymonitor.shorthands.gms: true
+      laymonitor.shorthands.gmsp: true
+      laymonitor.shorthands.gmc: true
+      laymonitor.shorthands.give: true
+      laymonitor.shorthands.more: true
+      laymonitor.shorthands.rl: true
+      laymonitor.shorthands.custom: true
+  laymonitor.shorthands.gms:
+    description: Allows using /gms when LayMonitor Shorthands is enabled.
+    default: op
+  laymonitor.shorthands.gmsp:
+    description: Allows using /gmsp when LayMonitor Shorthands is enabled.
+    default: op
+  laymonitor.shorthands.gmc:
+    description: Allows using /gmc when LayMonitor Shorthands is enabled.
+    default: op
+  laymonitor.shorthands.give:
+    description: Allows using the LayMonitor /give shorthand when enabled.
+    default: op
+  laymonitor.shorthands.more:
+    description: Allows using /more when LayMonitor Shorthands is enabled.
+    default: op
+  laymonitor.shorthands.rl:
+    description: Allows using /rl when LayMonitor Shorthands is enabled.
+    default: op
+  laymonitor.shorthands.custom:
+    description: Allows using operator-configured LayMonitor shorthand commands.
+    default: op

@@ -1,0 +1,5 @@
+name: LayMonitorRuntimeProbe
+version: '1.0'
+main: art.arcane.laymonitor.test.RuntimeProbe
+api-version: '26.1'
+depend: [LayMonitor]

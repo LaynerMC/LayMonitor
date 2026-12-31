@@ -1,0 +1,16 @@
+package art.arcane.laymonitor.content.sampler;
+
+import art.arcane.volmlib.integration.IntegrationMetricSchema;
+
+public class SamplerAdaptFxPackets extends RemoteIntegrationSampler {
+  public static final String ID = "adapt-fx-packets";
+
+  public SamplerAdaptFxPackets() {
+    super(ID, "adapt", IntegrationMetricSchema.ADAPT_FX_PACKETS_USED, 1, " pkts");
+  }
+
+  @Override
+  public String getIcon() {
+    return "minecraft:firework_star";
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "laymonitor.client.maps.categories": "Categories",
+  "laymonitor.client.maps.pick": "Pick",
+  "laymonitor.client.maps.none": "No maps",
+  "laymonitor.client.maps.closed.unavailable": "Maps unavailable",
+  "laymonitor.client.maps.closed.unknown": "Map not found",
+  "laymonitor.client.maps.closed.limit": "Too many open maps",
+  "laymonitor.client.maps.closed.grid": "Grid too large",
+  "laymonitor.client.maps.closed.stopped": "Maps stopped",
+  "laymonitor.client.maps.create": "Get map",
+  "laymonitor.client.maps.to_inventory": "To inventory",
+  "laymonitor.client.maps.pin": "Pin",
+  "laymonitor.client.maps.use": "Use",
+  "laymonitor.client.maps.created": "Sent",
+  "laymonitor.client.maps.pin_refused": "HUD map widgets unavailable",
+  "laymonitor.client.maps.no_selection": "No map selected",
+  "laymonitor.client.maps.wall": "Wall",
+  "laymonitor.client.maps.zoom": "Zoom",
+  "laymonitor.client.maps.grid": "%s x %s",
+  "laymonitor.client.maps.state.live": "Live",
+  "laymonitor.client.maps.state.loading": "Loading"
+}

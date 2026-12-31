@@ -1,0 +1,16 @@
+package art.arcane.laymonitor.content.sampler;
+
+import art.arcane.volmlib.integration.IntegrationMetricSchema;
+
+public class SamplerHiddenoreOreRemoval extends RemoteIntegrationSampler {
+  public static final String ID = "hiddenore-ore-removal";
+
+  public SamplerHiddenoreOreRemoval() {
+    super(ID, "hiddenore", IntegrationMetricSchema.HIDDENORE_ORE_REMOVAL_ENABLED, 0, "");
+  }
+
+  @Override
+  public String getIcon() {
+    return "minecraft:tnt";
+  }
+}

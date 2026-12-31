@@ -1,6 +1,0 @@
-{
-  "react.client.ui.cancel": "Cancel",
-  "react.client.ui.confirm": "Confirm",
-  "react.client.ui.not_connected": "Not connected",
-  "react.client.ui.no_answer": "The server did not answer"
-}

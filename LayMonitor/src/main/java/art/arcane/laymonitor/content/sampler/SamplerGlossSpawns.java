@@ -1,0 +1,16 @@
+package art.arcane.laymonitor.content.sampler;
+
+import art.arcane.volmlib.integration.IntegrationMetricSchema;
+
+public class SamplerGlossSpawns extends RemoteIntegrationSampler {
+  public static final String ID = "gloss-spawns";
+
+  public SamplerGlossSpawns() {
+    super(ID, "gloss", IntegrationMetricSchema.GLOSS_SPAWNS_PER_SECOND, 1, "/s");
+  }
+
+  @Override
+  public String getIcon() {
+    return "minecraft:egg";
+  }
+}

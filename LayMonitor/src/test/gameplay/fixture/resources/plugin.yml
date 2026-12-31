@@ -1,0 +1,12 @@
+name: LayMonitorGameplayObserver
+version: '1.0'
+main: art.arcane.laymonitor.test.GameplayObserver
+api-version: '26.1'
+folia-supported: true
+depend: [LayMonitor]
+commands:
+  laymonitorqa:
+    permission: laymonitorqa.admin
+permissions:
+  laymonitorqa.admin:
+    default: op

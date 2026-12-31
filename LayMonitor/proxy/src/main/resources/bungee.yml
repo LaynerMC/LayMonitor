@@ -1,0 +1,5 @@
+name: LayMonitor
+main: art.arcane.laymonitor.proxy.bungee.LayMonitorBungeePlugin
+version: ${version}
+author: Volmit Software
+description: Monitors the proxy and every server behind it
