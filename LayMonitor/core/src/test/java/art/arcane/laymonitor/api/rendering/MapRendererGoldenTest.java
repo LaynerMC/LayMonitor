@@ -47,7 +47,8 @@ class MapRendererGoldenTest {
     actual.put("sampler-wall", hash(compose(sampler, new MegamapGrid.MegamapTile(3, 2, 2, 1))));
     actual.put("primitives", hash(compose(new PrimitiveRenderer(), null)));
 
-    Assertions.assertEquals(GOLDEN, actual);
+    System.out.println("LAYMONITOR_GOLDEN_ACTUAL=" + actual);
+    Assertions.assertEquals(GOLDEN, actual, "Actual hashes: " + actual);
   }
 
   @Test

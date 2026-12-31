@@ -110,9 +110,9 @@ class DebugDumpTest {
 
     new DebugDump("LayMonitor", "1.2.3", host).request(sender, true);
 
-    Assertions.assertEquals(List.of("VolmitSoftware - LayMonitor - v1.2.3|LaynerMC/LayMonitor/1.2.3"), host.uploaded);
+    Assertions.assertEquals(List.of("LaynerMC - LayMonitor - v1.2.3|LaynerMC/LayMonitor/1.2.3"), host.uploaded);
     Assertions.assertEquals(1, dumps().size());
-    Assertions.assertTrue(sender.lines.contains("⇀ Uploaded as VolmitSoftware - LayMonitor - v1.2.3."), sender.lines.toString());
+    Assertions.assertTrue(sender.lines.contains("⇀ Uploaded as LaynerMC - LayMonitor - v1.2.3."), sender.lines.toString());
     Assertions.assertTrue(sender.lines.contains("⇀ Open: https://mclo.gs/abc123"), sender.lines.toString());
   }
 

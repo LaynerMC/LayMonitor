@@ -92,5 +92,7 @@ tasks.named('test', Test).configure {
     jvmArgs('-XX:+EnableDynamicAgentLoading')
     testLogging {
         events('skipped', 'failed')
+        exceptionFormat = 'full'
+        showStandardStreams = true
     }
 }

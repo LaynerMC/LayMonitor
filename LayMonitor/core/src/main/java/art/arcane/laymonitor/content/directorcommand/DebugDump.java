@@ -145,7 +145,7 @@ public final class DebugDump {
     }
     Result result;
     try {
-      URI url = host.upload(report, "VolmitSoftware - " + name + " - v" + version, "VolmitSoftware/" + name + "/" + version);
+      URI url = host.upload(report, "LaynerMC - " + name + " - v" + version, "LaynerMC/" + name + "/" + version);
       host.info("Debug dump uploaded: " + url);
       result = new Result(path, url.toString(), ComponentText.empty(), ComponentText.empty());
     } catch (InterruptedException interrupted) {

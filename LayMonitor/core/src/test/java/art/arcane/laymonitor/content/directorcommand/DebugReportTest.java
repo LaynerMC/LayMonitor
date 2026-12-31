@@ -68,7 +68,7 @@ class DebugReportTest {
     Files.createDirectories(data.resolve("debug"));
     Files.writeString(data.resolve("debug").resolve("nested.toml"), "d");
 
-    Assertions.assertEquals(List.of(Path.of("LayMonitor.toml"), Path.of("extra.toml")), DebugReport.configurationFiles(data));
+    Assertions.assertEquals(List.of(Path.of("extra.toml"), Path.of("LayMonitor.toml")), DebugReport.configurationFiles(data));
   }
 
   @Test

@@ -102,7 +102,8 @@ class DashboardRenderersParityTest {
     FixedEvents idle = new FixedEvents(Map.of(), Map.of(), Map.of());
     actual.put("plugin-event-impact-list-map-empty", hash(new OwnerEventImpactListRenderer(framed, () -> idle, () -> 0, () -> 6), held, null));
 
-    Assertions.assertEquals(BUKKIT_GOLDEN, actual);
+    System.out.println("LAYMONITOR_BUKKIT_GOLDEN_ACTUAL=" + actual);
+    Assertions.assertEquals(BUKKIT_GOLDEN, actual, "Actual hashes: " + actual);
   }
 
   @Test
