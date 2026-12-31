@@ -27,7 +27,9 @@ for path in sorted(PROJECT.rglob("*"), key=lambda p: len(p.parts), reverse=True)
         or "/telemetry/ws/" in "/" + rel.lower()
         or name in {"web.toml", "web.json", "web.yml", "web.yaml"}
         or "web" in name
-        or name in {"apitunnel.java", "apiresponse.java", "clientcontroller.java", "bukkitclientlink.java"}
+        or name in {"apitunnel.java", "apiresponse.java", "clientcontroller.java", "bukkitclientlink.java",
+                    "commandprofiler.java", "commandnetwork.java", "commandclient.java", "commandsnapshot.java",
+                    "profilerownershare.java"}
     )
     firebase_path = "firebase" in rel.lower() or "react-web" in rel.lower()
     if web_path or firebase_path:
@@ -140,7 +142,7 @@ for path in PROJECT.rglob("*"):
                                   "LayMonitorConfigGUI.applyAndSave(null, path, value)")
 
     if path.name == "LayMonitorPlatform.java":
-        content = content.replace("import art.arcane.laymonitor.telemetry.LayMonitorWebServer;\n", "")
+        content = content.replace("", "")
         content = re.sub(r"\n  // LayMonitor Web\n.*?\n  // Sampler hosts\n", "\n  // Sampler hosts\n", content, flags=re.S)
 
     if path.name in {"BukkitLayMonitorPlatform.java", "ModLayMonitorPlatform.java", "ProxyLayMonitorPlatform.java"}:
