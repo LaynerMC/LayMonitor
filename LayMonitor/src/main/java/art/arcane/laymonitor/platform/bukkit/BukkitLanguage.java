@@ -19,7 +19,7 @@ public final class BukkitLanguage {
     boolean loaded = LayMonitorLanguage.initialize();
     languageSwitcher = BukkitLanguageSwitcher.register(LayMonitor.instance, LayMonitorLanguage.selections(),
         new BukkitLanguageSwitcher.Options("laymonitor", "laymonitor.use",
-            DirectorMiniMenu.Theme.laymonitorBlue(), LayMonitorLanguage.directorResolver(), LayMonitorLanguage.editorOptions(), null,
+            new DirectorMiniMenu.Theme("#1b64a8", "#14B8A6", "#123f6b", "#1b64a8", "#b8e9e3", "#ff6666", "#a7c9d8", "#818a89"), LayMonitorLanguage.directorResolver(), LayMonitorLanguage.editorOptions(), null,
             LayMonitorLanguage.updateAction(), LayMonitorLanguage.displayNames()));
     return loaded;
   }

@@ -103,7 +103,6 @@ public class HotloadController extends TickedObject implements IController {
     stopWorker();
     dataFolder = LayMonitor.instance.getDataFolder();
     laymonitorToml = LayMonitor.instance.getDataFile("laymonitor.toml");
-    webToml = LayMonitor.instance.getDataFile("web.toml");
     localeFolder = LayMonitorLanguage.languageFolder();
     HotloadTaskExecutor worker = new HotloadTaskExecutor(
         "LayMonitor-Hotload-IO",
@@ -224,7 +223,7 @@ public class HotloadController extends TickedObject implements IController {
         watchedFiles,
         watchedDirectories
     );
-    LayMonitor.verbose("Config hotload watcher enabled for laymonitor.toml, web.toml, language files and managed component configs.");
+    LayMonitor.verbose("Config hotload watcher enabled for laymonitor.toml, language files and managed component configs.");
   }
 
   public void refreshAfterConfigReload() {

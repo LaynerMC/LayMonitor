@@ -250,12 +250,12 @@ final class LayMonitorLifecycle {
     BukkitLanguage.initialize();
     updateNotificationsEnabled = LayMonitorConfiguration.get().isUpdateNotifications();
     updates = BukkitUpdateService.register(plugin, new BukkitUpdateService.Options(
-        "VolmitSoftware", "LayMonitor", "laymonitor.update", () -> updateNotificationsEnabled));
+        "LaynerMC", "LayMonitor", "laymonitor.update", () -> updateNotificationsEnabled));
     debugDump = BukkitDebugDump.create(plugin, new BukkitDebugDump.Options(
         () -> true,
         this::captureDebugState,
         new BukkitDebugDump.Presentation(
-            "/laymonitor debug dump", "/laymonitor", DirectorMiniMenu.Theme.laymonitorBlue(),
+            "/laymonitor debug dump", "/laymonitor", new DirectorMiniMenu.Theme("#1b64a8", "#14B8A6", "#123f6b", "#1b64a8", "#b8e9e3", "#ff6666", "#a7c9d8", "#818a89"),
             (key, arguments) -> ComponentText.literal(LayMonitorLanguage.directorResolver().resolve(key, arguments)))
     ));
     startupTasks.clear();

@@ -112,7 +112,6 @@ public class PluginCostController implements IController, Listener {
   @EventHandler
   public void on(PluginDisableEvent event) {
     unregisterFor(event.getPlugin());
-    WebRevisions.bump(WebRevisions.Kind.OWNERS);
   }
 
   private void registerFor(Plugin plugin) {

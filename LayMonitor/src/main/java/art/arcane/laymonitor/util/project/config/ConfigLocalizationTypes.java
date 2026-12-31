@@ -118,7 +118,6 @@ public final class ConfigLocalizationTypes {
         LayMonitorAction.class,
         LayMonitorFeature.class,
         LayMonitorTweak.class,
-        WebConfiguration.class,
         RuntimeTelemetryController.class,
         JfrTelemetryController.class,
         ActionCaptureProfile.class,
