@@ -1720,7 +1720,7 @@ summary = "Próg wyzwalania włączenia rozliczania łączenia zamiast biernego 
 impact = "Wyższe wartości opóźniają aktywację; niższe wartości ułatwiają przekroczenie tego progu."
 summary = "Próg czasu taktu dla włączenia rozliczania łączenia (milisekundy)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Włączenie faktycznie łączy transfery źródło-głowa -> odbiorca-ogon; wyłączenie pozostawia tryb wyłącznie pomiarowy."
 summary = "Pomija przetwarzanie pośrednich taktów lejów, gdy łańcuchy kwalifikują się do szybkiej ścieżki (tryb act)."
 

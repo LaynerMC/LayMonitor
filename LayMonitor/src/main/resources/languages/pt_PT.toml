@@ -1720,7 +1720,7 @@ summary = "Limiar de ativação da contabilização da fusão, em vez da deteç�
 impact = "Valores mais elevados atrasam a ativação; valores mais baixos facilitam a passagem desse limiar."
 summary = "Limiar de tempo por tick para ativar a contabilização da fusão (milissegundos)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Ativar funde de facto as transferências da origem da cabeça para o destinatário da cauda; desativar mantém o modo apenas de medição."
 summary = "Ignora o processamento intermédio de ticks de funis quando as cadeias são elegíveis para o caminho rápido (modo de atuação)."
 

@@ -1720,7 +1720,7 @@ summary = "Порог срабатывания для включения учё�
 impact = "Более высокие значения задерживают активацию; более низкие значения облегчают пересечение этого порога."
 summary = "Порог времени тика для включения учёта объединения (миллисекунды)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Включение действительно объединяет передачи от головного источника к хвостовому получателю; отключение оставляет режим только измерений."
 summary = "Пропускает промежуточную обработку тиков воронок, когда цепочки подходят для быстрого пути (режим действия)."
 

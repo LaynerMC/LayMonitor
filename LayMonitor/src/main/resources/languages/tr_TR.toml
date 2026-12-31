@@ -1720,7 +1720,7 @@ summary = "Pasif algılama yerine birleştirme muhasebesinin devreye girmesi iç
 impact = "Yüksek değerler etkinleşmeyi geciktirir; düşük değerler bu eşiğin aşılmasını kolaylaştırır."
 summary = "Birleştirme muhasebesinin devreye girmesi için tik süresi eşiği (milisaniye)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Etkinleştirmek baştaki kaynak->sondaki alıcı aktarımlarını gerçekten birleştirir; kapatmak yalnızca ölçüm moduna bağlı kalır."
 summary = "Zincirler hızlı yola uygun olduğunda ara huni tik işlemeyi atlar (eylem modu)."
 

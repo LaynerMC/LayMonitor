@@ -1720,7 +1720,7 @@ summary = "Ngưỡng kích hoạt để bật tính toán hợp nhất thay vì 
 impact = "Giá trị cao hơn trì hoãn hoạt động; giá trị thấp hơn làm cho ngưỡng này dễ dàng vượt qua hơn."
 summary = "Ngưỡng thời gian tick để bật tính toán hợp nhất (mili giây)."
 
-[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featulaymonitormode]
+[config.documentation.annotation.art.arcane.laymonitor.content.feature.featurehopperchaincoalescing.field.featureactmode]
 impact = "Bật sẽ thực sự hợp nhất các lần chuyển từ phễu đầu nguồn sang phễu nhận ở đuôi; tắt giữ chế độ chỉ đo lường."
 summary = "Bỏ qua việc xử lý tick phễu trung gian khi chuỗi đủ điều kiện đi đường nhanh (chế độ act)."
 
