@@ -1,36 +1,23 @@
-
+# Local development and IDE files
 .idea/
 .DS_Store
+.claude/
+AGENTS.md
 
-React/libs/
-React/AGENTS.md
+# Gradle and build outputs
+.gradle/
+**/.gradle/
+**/build/
+LayMonitor/.jqwik-database
+LayMonitor/core/.jqwik-database
 
+# Test and profiling output
 .codegraph/
 .perf/
 .release-gate/
+LayMonitor/nms/*/logs/
 
-React/.jqwik-database
-React/core/.jqwik-database
-React/nms/*/logs/
-React/adapters/*/logs/
-
-# Dart/Jaspr and local web tooling
-**/.dart_tool/
-**/build/
-react-web/.deps/
-react-web/service-account.json
-react-web/.firebase/
-react-web/firebase-debug.log
-react-web/relay/.dart_tool/
-react-web/.qa/
-
-# Local build tooling, not part of the project
+# Local build tooling
 build-lt.sh
 BUILDS/
 .run/
-
-AGENTS.md
-
-React/bin/
-
-.claude/
