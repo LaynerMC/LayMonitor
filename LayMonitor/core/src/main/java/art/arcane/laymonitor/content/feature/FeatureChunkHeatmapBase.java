@@ -20,9 +20,7 @@
 package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.api.feature.LayMonitorFeature;
-import art.arcane.laymonitor.api.rendering.MegamapGrid;
 import art.arcane.laymonitor.api.rendering.LayMonitorRenderer;
-import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
 import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.content.feature.ChunkHeatmapRenderer.Pixel;
 import art.arcane.laymonitor.content.feature.ChunkHeatmapRenderer.ProjectionAnchor;
@@ -38,7 +36,7 @@ import java.util.Map;
  * {@link #createRenderer}; integration overlays keep the default, which draws through the hook methods below.
  */
 @art.arcane.laymonitor.util.project.config.ConfigDescription("Configuration for Chunk Heatmap Base feature. This feature continuously monitors server behavior and applies guardrails during runtime.")
-abstract class FeatureChunkHeatmapBase extends LayMonitorFeature implements LayMonitorRenderer, ChunkGridExporter, ChunkHeatmapRenderer.Settings {
+abstract class FeatureChunkHeatmapBase extends LayMonitorFeature implements LayMonitorRenderer, ChunkHeatmapRenderer.Settings {
   @art.arcane.laymonitor.util.project.config.ConfigDoc(value = "Pixel scale used when chunk heatmap base draws each chunk on the map.", impact = "Higher values make chunks larger and reduce visible radius; lower values show more area with finer detail.")
   private int chunkPixelSize = 5;
   @art.arcane.laymonitor.util.project.config.ConfigDoc(value = "Map chunks radius used by chunk heatmap base (chunks).", impact = "Higher values widen the search area and cost more work; lower values narrow scope and run cheaper.")
@@ -101,26 +99,6 @@ abstract class FeatureChunkHeatmapBase extends LayMonitorFeature implements LayM
   @Override
   public void onDeactivate() {
     renderer().clearCache();
-  }
-
-  @Override
-  public String heatmapId() {
-    return getId();
-  }
-
-  @Override
-  public String heatmapLabel() {
-    return renderer().heatmapLabel();
-  }
-
-  @Override
-  public double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
-    return renderer().scoreChunk(world, chunkX, chunkZ);
-  }
-
-  @Override
-  public MegamapGrid.MegamapCapability megamapCapability() {
-    return renderer().megamapCapability();
   }
 
   @Override

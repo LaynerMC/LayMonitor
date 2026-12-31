@@ -20,11 +20,9 @@
 package art.arcane.laymonitor.content.feature;
 
 import art.arcane.laymonitor.api.rendering.MapTheme;
-import art.arcane.laymonitor.api.rendering.MegamapGrid;
 import art.arcane.laymonitor.api.rendering.LayMonitorRenderer;
 import art.arcane.laymonitor.api.rendering.Region;
 import art.arcane.laymonitor.api.rendering.RendererLayout;
-import art.arcane.laymonitor.telemetry.heatmap.ChunkGridExporter;
 import art.arcane.laymonitor.telemetry.heatmap.HeatmapWorldRef;
 import art.arcane.laymonitor.core.controller.LoadedChunkCoordinate;
 import art.arcane.laymonitor.core.telemetry.ObservationMetrics;
@@ -49,7 +47,7 @@ import java.util.UUID;
  * A chunk grid around the map's anchor, coloured by a per-chunk score. Subclasses pick the score, palette and an
  * optional overlay; data comes from a {@link ChunkHeatmapHost} so the same map draws on every platform.
  */
-public abstract class ChunkHeatmapRenderer implements LayMonitorRenderer, ChunkGridExporter {
+public abstract class ChunkHeatmapRenderer implements LayMonitorRenderer {
   public static final Settings DEFAULT_SETTINGS = new Settings() {
   };
   private static final long SCAN_CACHE_TTL_MS = 300L;
@@ -130,25 +128,9 @@ public abstract class ChunkHeatmapRenderer implements LayMonitorRenderer, ChunkG
     }
   }
 
-  @Override
-  public String heatmapId() {
-    return getId();
-  }
-
-  @Override
-  public String heatmapLabel() {
-    return mapLabel();
-  }
-
-  @Override
   public double scoreChunk(HeatmapWorldRef world, int chunkX, int chunkZ) {
     double score = chunkScore(world, chunkX, chunkZ);
     return Double.isFinite(score) ? Math.max(0D, score) : 0D;
-  }
-
-  @Override
-  public MegamapGrid.MegamapCapability megamapCapability() {
-    return MegamapGrid.MegamapCapability.adaptiveWall();
   }
 
   @Override

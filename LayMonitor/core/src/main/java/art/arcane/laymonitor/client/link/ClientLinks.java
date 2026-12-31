@@ -6,7 +6,6 @@ import java.util.Objects;
 public final class ClientLinks {
   private static volatile ClientLink link = ClientLink.NONE;
   private static volatile ClientInbound inbound = ClientInbound.NONE;
-  private static volatile ApiTunnel tunnel = ApiTunnel.NONE;
 
   private ClientLinks() {
   }
@@ -27,17 +26,9 @@ public final class ClientLinks {
     inbound = Objects.requireNonNull(value, "inbound");
   }
 
-  public static ApiTunnel tunnel() {
-    return tunnel;
-  }
-
-  public static void tunnel(ApiTunnel value) {
-    tunnel = Objects.requireNonNull(value, "tunnel");
-  }
 
   public static void reset() {
     link = ClientLink.NONE;
     inbound = ClientInbound.NONE;
-    tunnel = ApiTunnel.NONE;
   }
 }

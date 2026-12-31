@@ -29,7 +29,7 @@ import art.arcane.volmlib.util.director.annotations.Param;
 
 @Director(
     name = "laymonitor",
-    aliases = {"re"},
+    aliases = {"lm"},
     origin = DirectorOrigin.BOTH,
     description = "The root LayMonitor command",
     descriptionKey = "command.description.root"
@@ -49,11 +49,6 @@ public class CommandLayMonitor implements DirectorExecutor {
   private CommandPluginApi pluginApi;
   private CommandBridge bridge;
   private CommandTest test;
-  private CommandWeb web;
-  private CommandNetwork network;
-  private CommandProfiler profiler;
-  private CommandSnapshot snapshot;
-  private CommandClient client;
 
   @Director(
       name = "language",
