@@ -50,7 +50,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class LayMonitorModRuntime {
     public static final String ID = "laymonitor";
     public static final String NAME = "LayMonitor";
-    private static final List<String> COMMAND_LABELS = List.of("laymonitor", "re");
+    private static final List<String> COMMAND_LABELS = List.of("laymonitor", "lm");
     private static final int CAPTURE_INTERVAL_TICKS = 20;
     private static final Logger LOGGER = LoggerFactory.getLogger(NAME);
     private final String platform;
