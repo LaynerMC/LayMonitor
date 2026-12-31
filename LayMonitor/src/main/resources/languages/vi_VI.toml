@@ -284,13 +284,6 @@ players = "Số người chơi mô phỏng"
 target = "Thế giới hoặc người chơi đích; mặc định theo ngữ cảnh của người gửi lệnh"
 value = "Khoảng cách tính bằng chunk; dùng -1 khi hỗ trợ kế thừa thiết lập"
 
-[command.parameter.web]
-expires = "Thời gian ghép nối kéo dài khi không dùng, ví dụ 7d"
-id = "ID token, hoặc all"
-label = "Nhãn dễ đọc cho mã truy cập này"
-role = "Vai trò của mã truy cập này: viewer, operator hoặc admin"
-scopes = "Quyền thay cho vai trò, ví dụ read,op:execute"
-
 [command.parameter.snapshot]
 label = "Nhãn cho ảnh chụp"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} mỗi {period} ms | {rate}/s | {
 status = "&bLiên kết client&r {state} | {count} phiên | {rate}/s | {requests} yêu cầu"
 
 [command.runtime.debug]
+uploaded_as = "Đã tải lên với tên LaynerMC - {plugin} - v{version}."
 crowding = "&bĐám đông:&r {value}"
 nearest_player = "&bNgười chơi gần nhất:&r {value}"
 priority = "&bƯu tiên:&r {value}"

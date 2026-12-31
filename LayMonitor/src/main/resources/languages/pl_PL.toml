@@ -284,13 +284,6 @@ players = "Liczba sztucznych graczy"
 target = "Docelowy świat lub gracz; domyślnie używa kontekstu nadawcy polecenia"
 value = "Odległość w chunkach; użyj -1 tam, gdzie obsługiwane jest dziedziczenie ustawienia"
 
-[command.parameter.web]
-expires = "Jak długo parowanie trwa bez użycia, na przykład 7d"
-id = "ID tokenu albo all"
-label = "Czytelna dla człowieka etykieta tokenu"
-role = "Rola tego tokenu: viewer, operator lub admin"
-scopes = "Uprawnienia zamiast roli, na przykład read,op:execute"
-
 [command.parameter.snapshot]
 label = "Etykieta migawki"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} co {period} ms | {rate}/s | żą
 status = "&bŁącze klienta&r {state} | sesje: {count} | {rate}/s | żądania: {requests}"
 
 [command.runtime.debug]
+uploaded_as = "Przesłano jako LaynerMC - {plugin} - v{version}."
 crowding = "&bTłum:&r {value}"
 nearest_player = "&bNajbliższy gracz:&r {value}"
 priority = "&bPriorytet:&r {value}"

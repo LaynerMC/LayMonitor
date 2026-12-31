@@ -284,13 +284,6 @@ players = "Sentetik oyuncu sayısı"
 target = "Hedef dünya veya oyuncu; varsayılan olarak komutu gönderenin bağlamı kullanılır"
 value = "Chunk cinsinden mesafe; üst ayarın devralınması destekleniyorsa -1 kullanın"
 
-[command.parameter.web]
-expires = "Eşleştirmenin kullanılmadan ne kadar süreceği, örneğin 7d"
-id = "Jeton kimliği veya all"
-label = "Bu belirteç için okunabilir etiket"
-role = "Bu belirtecin rolü: viewer, operator veya admin"
-scopes = "Rol yerine izinler, örneğin read,op:execute"
-
 [command.parameter.snapshot]
 label = "Anlık görüntünün etiketi"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} her {period} ms | {rate}/s | {re
 status = "&bİstemci bağlantısı&r {state} | {count} oturum | {rate}/s | {requests} istek"
 
 [command.runtime.debug]
+uploaded_as = "LaynerMC - {plugin} - v{version} olarak yüklendi."
 crowding = "&bKalabalık:&r {value}"
 nearest_player = "&bEn yakın oyuncu:&r {value}"
 priority = "&bÖncelik:&r {value}"

@@ -284,13 +284,6 @@ players = "Число синтетических игроков"
 target = "Целевой мир или игрок; по умолчанию используется контекст отправителя команды"
 value = "Расстояние в чанках; используйте -1 там, где поддерживается наследование настроек"
 
-[command.parameter.web]
-expires = "Сколько сопряжение действует без использования, например 7d"
-id = "ID токена или all"
-label = "Понятная человеку метка для этого токена"
-role = "Роль для этого токена: viewer, operator или admin"
-scopes = "Права вместо роли, например read,op:execute"
-
 [command.parameter.snapshot]
 label = "Метка снимка"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} каждые {period} ms | {rate
 status = "&bКлиентская связь&r {state} | сеансов: {count} | {rate}/s | запросов: {requests}"
 
 [command.runtime.debug]
+uploaded_as = "Загружено как LaynerMC - {plugin} - v{version}."
 crowding = "&bТолпа:&r {value}"
 nearest_player = "&bБлижайший игрок:&r {value}"
 priority = "&bПриоритет:&r {value}"

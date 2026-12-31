@@ -284,13 +284,6 @@ players = "Número de jogadores sintéticos"
 target = "Mundo ou jogador de destino; por predefinição, usa o contexto de quem executa o comando"
 value = "Distância em chunks; use -1 onde for suportada a herança da definição"
 
-[command.parameter.web]
-expires = "Quanto tempo o emparelhamento dura sem uso, como 7d"
-id = "ID do token, ou all"
-label = "Rótulo legível para este token"
-role = "Função deste token: viewer, operator ou admin"
-scopes = "Permissões em vez de uma função, como read,op:execute"
-
 [command.parameter.snapshot]
 label = "Etiqueta do instantâneo"
 
@@ -326,6 +319,7 @@ session = "&7  {name} | {role} | HUD {samplers} a cada {period} ms | {rate}/s | 
 status = "&bLigação do cliente&r {state} | {count} sessões | {rate}/s | {requests} pedidos"
 
 [command.runtime.debug]
+uploaded_as = "Carregado como LaynerMC - {plugin} - v{version}."
 crowding = "&bAglomeração:&r {value}"
 nearest_player = "&bJogador mais próximo:&r {value}"
 priority = "&bPrioridade:&r {value}"
