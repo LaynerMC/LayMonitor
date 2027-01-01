@@ -52,33 +52,16 @@ class LayMonitorLanguageReferenceTest {
   }
 
   @Test
-  void everyTranslationHasALocalizedCompletePlaceholderReference() throws Exception {
+  void noNonEnglishTranslationFilesAreBundled() throws Exception {
     try (Stream<Path> files = Files.list(LANGUAGE_ROOT)) {
-      List<Path> languages = files.filter(path -> path.getFileName().toString().endsWith(".toml")).toList();
-      Assertions.assertFalse(languages.isEmpty());
-      Set<String> expectedPlaceholders = catalogPlaceholders();
-      for (Path language : languages) {
-        String filename = language.getFileName().toString();
-        String locale = filename.substring(0, filename.length() - ".toml".length());
-        String content = Files.readString(language);
-        List<String> translated = content.lines().takeWhile(line -> line.startsWith("#"))
-            .map(line -> line.substring(1).strip()).toList();
-        Assertions.assertEquals("LayMonitor — " + locale, translated.getFirst(), filename);
-        Assertions.assertEquals(4, translated.stream().filter(line -> line.startsWith("=== ")).count(), filename);
-        Assertions.assertTrue(translated.contains("plugins/LayMonitor/languages/" + locale + ".toml"), filename);
-        Assertions.assertTrue(translated.contains("/laymonitor language server edit " + locale), filename);
-        assertFormattingGuidance(content, filename);
-        assertBasicFormattingUsesColorCodes(content, filename);
-        Assertions.assertTrue(content.contains("runtime.prefix"), filename);
-        Assertions.assertTrue(content.contains("renderer.*"), filename);
-        Assertions.assertTrue(content.contains("config.documentation.annotation.*"), filename);
-        Assertions.assertTrue(content.contains("test.result.*"), filename);
-        Assertions.assertFalse(translated.contains("=== File editing ==="), filename);
-        Assertions.assertTrue(content.contains("[runtime]"), filename);
-        Assertions.assertFalse(content.contains("\"runtime.prefix\" ="), filename);
-        Assertions.assertEquals(expectedPlaceholders, headerPlaceholders(content), filename);
-      }
+      Assertions.assertTrue(files.noneMatch(path -> path.getFileName().toString().endsWith(".toml")));
     }
+
+    String english = LayMonitorLanguageReference.englishCatalog();
+    Assertions.assertTrue(english.startsWith("# LayMonitor — en_US\n"));
+    assertFormattingGuidance(english, "en_US");
+    assertBasicFormattingUsesColorCodes(english, "en_US");
+    Assertions.assertEquals(catalogPlaceholders(), headerPlaceholders(english));
   }
 
   private void assertFormattingGuidance(String content, String source) {
