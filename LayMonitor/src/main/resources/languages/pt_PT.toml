@@ -271,7 +271,7 @@ renderer = "O renderizador de mapas a abrir"
 
 [command.parameter.test]
 confirm = "Tem de ser true; gera uma carga sintética pesada no mundo 0"
-duration = "Segundos por passagem, primeiro com o LayMonitor ligado e depois desligado"
+duration = "Segundos por passagem: primeiro com LayMonitor ligado e depois com LayMonitor desligado"
 full = "Executar o conjunto completo de testes aprofundados"
 json = "Escrever um ficheiro de relatório JSON"
 players = "Número de jogadores sintéticos"
