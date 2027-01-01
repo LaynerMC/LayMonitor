@@ -297,7 +297,7 @@ unavailable = "&f{command}&c אינו זמין ב-&f{platform}&c.&r"
 
 [command.runtime.action]
 audit_entry = "&7- &f{id}&7 [{state}] {summary}&r"
-audit_header = "&bביקורת פעולות LayMonitor:&r"
+audit_header = "&bLayMonitor: ביקורת פעולות:&r"
 controller_unavailable = "&cבקר הפעולות אינו זמין.&r"
 no_description = "לא סופק תיאור לפעולה."
 
@@ -371,9 +371,9 @@ load_summary_pass = "&bבדיקת עומס:&r &aPASS&r"
 report_failed = "&cכתיבת הדוח נכשלה: &f{reason}&r"
 report_not_written = "(לא נכתב)"
 report_path = "&bדוח:&r {path}"
-run_start = "&bהרצת בדיקת LayMonitor&r - platform={platform} mc={minecraft} {threading}"
-summary_fail = "&bבדיקת LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
-summary_pass = "&bבדיקת LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+run_start = "&bLayMonitor: הרצת בדיקות&r - platform={platform} mc={minecraft} {threading}"
+summary_fail = "&bLayMonitor: בדיקה&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+summary_pass = "&bLayMonitor: בדיקה&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia עם תהליכונים לפי אזור)"
 threading_standard = ""
 
@@ -425,7 +425,7 @@ completed = "נגזמו {entities} ישויות ב-{chunks} צ'אנקים תוך
 [benchmark]
 busy = "&cבדיקת ביצועים כבר רצה.&r"
 failed = "&cבדיקת הביצועים של {name} נכשלה: {reason}&r"
-header = "&8-=[ &bבדיקת ביצועים של LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor בדיקת ביצועים&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8תוך&r &7{duration}&r"
@@ -3279,7 +3279,7 @@ timing = "כוונון: ערכים נמוכים יותר פועלים לעתים
 actions = "&7- פעולות: &f{registered}&7 רשומות, &f{enabled}&7 מופעלות&r"
 excluded = "&7- מוחרגות מחבילת בדיקות הפיתוח: &f{incident}&7 (פעולת מטא רקורסיבית), &f{unknown}&r"
 features = "&7- תכונות: &f{registered}&7 רשומות, &f{enabled}&7 מופעלות, &f{active}&7 פעילות&r"
-header = "&bביקורת פיתוח של LayMonitor:&r"
+header = "&bLayMonitor: ביקורת פיתוח:&r"
 samplers = "&7- דוגמים: &f{registered}&7 רשומים&r"
 tweaks = "&7- כוונונים: &f{registered}&7 רשומים, &f{enabled}&7 מופעלים, &f{active}&7 פעילים&r"
 
@@ -3299,8 +3299,8 @@ starting = "&b[{index}/{total}] מתחיל את {action}&r"
 failed = "&c[{index}/{total}] {action} נכשלה: {detail}&r"
 
 [dev.verify]
-complete = "&bאימות LayMonitor&r &7— הושלם.&r"
-header = "&bאימות LayMonitor&r &7— בדיקות תיקוני סריקת האופטימיזציה&r"
+complete = "&bLayMonitor אימות&r &7— הושלם.&r"
+header = "&bLayMonitor אימות&r &7— בדיקות תיקוני סריקת האופטימיזציה&r"
 
 [dev.verify.bridge]
 fail = "&c[FAIL]&r &fnms-bridge&7 — {available} זמינים, {unavailable} לא זמינים&r"
