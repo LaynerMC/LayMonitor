@@ -297,7 +297,7 @@ unavailable = "&f{command}&c недоступна на &f{platform}&c.&r"
 
 [command.runtime.action]
 audit_entry = "&7- &f{id}&7 [{state}] {summary}&r"
-audit_header = "&bАудит действий LayMonitor:&r"
+audit_header = "&bLayMonitor: аудит действий:&r"
 controller_unavailable = "&cКонтроллер действий недоступен.&r"
 no_description = "Описание действия не указано."
 
@@ -371,9 +371,9 @@ load_summary_pass = "&bНагрузочный тест:&r &aPASS&r"
 report_failed = "&cНе удалось записать отчёт: &f{reason}&r"
 report_not_written = "(не записан)"
 report_path = "&bОтчёт:&r {path}"
-run_start = "&bЗапуск тестов LayMonitor&r - platform={platform} mc={minecraft} {threading}"
-summary_fail = "&bТест LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
-summary_pass = "&bТест LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+run_start = "&bLayMonitor: запуск тестов&r - platform={platform} mc={minecraft} {threading}"
+summary_fail = "&bLayMonitor: тест&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+summary_pass = "&bLayMonitor: тест&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia, потоки по регионам)"
 threading_standard = ""
 
@@ -425,7 +425,7 @@ completed = "Сокращено сущностей: {entities} в чанках: 
 [benchmark]
 busy = "&cТест производительности уже выполняется.&r"
 failed = "&cТест {name} завершился ошибкой: {reason}&r"
-header = "&8-=[ &bТест производительности LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor тест производительности&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8за&r &7{duration}&r"
@@ -3279,7 +3279,7 @@ timing = "Настройка: более низкие значения сраб�
 actions = "&7- Действия: &f{registered}&7 зарегистрировано, &f{enabled}&7 включено&r"
 excluded = "&7- Исключено из набора тестов разработчика: &f{incident}&7 (рекурсивное мета-действие), &f{unknown}&r"
 features = "&7- Функции: &f{registered}&7 зарегистрировано, &f{enabled}&7 включено, &f{active}&7 активно&r"
-header = "&bАудит разработки LayMonitor:&r"
+header = "&bLayMonitor: аудит разработки:&r"
 samplers = "&7- Измерители: &f{registered}&7 зарегистрировано&r"
 tweaks = "&7- Оптимизации: &f{registered}&7 зарегистрировано, &f{enabled}&7 включено, &f{active}&7 активно&r"
 
@@ -3299,8 +3299,8 @@ starting = "&b[{index}/{total}] Запуск: {action}&r"
 failed = "&c[{index}/{total}] Сбой {action}: {detail}&r"
 
 [dev.verify]
-complete = "&bПроверка LayMonitor&r &7— завершена.&r"
-header = "&bПроверка LayMonitor&r &7— проверки исправлений оптимизатора&r"
+complete = "&bLayMonitor проверка&r &7— завершена.&r"
+header = "&bLayMonitor проверка&r &7— проверки исправлений оптимизатора&r"
 
 [dev.verify.bridge]
 fail = "  &c[FAIL]&r &fnms-bridge&7 — доступно: {available}, недоступно: {unavailable}&r"
