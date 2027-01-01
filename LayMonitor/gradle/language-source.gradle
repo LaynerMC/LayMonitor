@@ -24,7 +24,8 @@ if (!(languageBranch ==~ /[A-Za-z0-9][A-Za-z0-9._\/-]{0,127}/) || languageBranch
 List<File> languageFiles = fileTree(new File(languageRoot, 'src/main/resources/languages')) {
     include('*.toml')
 }.files.toList().sort { File left, File right -> left.name <=> right.name }
-List<String> languageLocales = languageFiles.collect { File file -> file.name.substring(0, file.name.length() - '.toml'.length()) }
+// English is maintained by the code-owned catalog; no translated locale files are published.
+List<String> languageLocales = ['en_US']
 
 ext.languageSourceRepository = languageRepository
 ext.languageSourceBranch = languageBranch
