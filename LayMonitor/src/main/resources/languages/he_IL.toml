@@ -3285,7 +3285,7 @@ tweaks = "&7- כוונונים: &f{registered}&7 רשומים, &f{enabled}&7 מ�
 
 [dev.suite]
 actions_none = "&eאין פעולות ישירות מופעלות הזמינות לחבילת בדיקות הפיתוח.&r"
-finished = "&aחבילת בדיקות הפיתוח של LayMonitor הסתיימה.&r"
+finished = "&aLayMonitor: חבילת בדיקות הפיתוח הסתיימה.&r"
 queueing = "&7מכניס לתור &f{count}&7 פעולות ישירות ברצף. פעולות מטא רקורסיביות נשארות מוחרגות.&r"
 scope = "&7היקף חבילת הפיתוח: world=&f{world}&7, purgeRadius=&f{radius}&7 צ'אנקים.&r"
 uncovered = "&eפעולות מופעלות שחבילה זו אינה מכסה: {actions}&r"
