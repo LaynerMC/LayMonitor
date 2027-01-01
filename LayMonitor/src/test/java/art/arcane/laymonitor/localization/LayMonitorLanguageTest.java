@@ -120,7 +120,7 @@ public class LayMonitorLanguageTest {
   }
 
   @Test
-  public void everySharedNonEnglishLocaleHasOneDownloadableResource() throws Exception {
+  public void englishIsTheOnlyBundledLanguage() throws Exception {
     Set<String> bundled = new HashSet<>();
     try (Stream<Path> files = Files.list(LANGUAGE_ROOT)) {
       files.filter(path -> path.getFileName().toString().endsWith(".toml"))
@@ -128,40 +128,10 @@ public class LayMonitorLanguageTest {
           .forEach(bundled::add);
     }
 
-    Assertions.assertEquals(new HashSet<>(VolmitLocales.nonEnglish()), bundled);
-  }
-
-  @Test
-  public void everyDownloadableLocaleCoversAndValidatesTheEntireCatalog() throws Exception {
-    MessageCatalog catalog = LayMonitorMessages.catalog();
-    Map<String, EnglishFacts> englishFacts = englishFacts(catalog);
-    List<String> locales = new ArrayList<>(VolmitLocales.nonEnglish());
-    ExecutorService executor = Executors.newFixedThreadPool(
-        Math.min(locales.size(), Math.max(2, Runtime.getRuntime().availableProcessors() / 2))
-    );
-    List<Future<?>> futures = new ArrayList<>(locales.size());
-
-    try {
-      for (String locale : locales) {
-        Callable<Void> task = () -> {
-          assertLocaleCoversAndValidatesTheEntireCatalog(catalog, englishFacts, locale);
-          return null;
-        };
-        futures.add(executor.submit(task));
-      }
-      for (Future<?> future : futures) {
-        try {
-          future.get();
-        } catch (ExecutionException failure) {
-          if (failure.getCause() instanceof Error error) {
-            throw error;
-          }
-          throw failure;
-        }
-      }
-    } finally {
-      executor.shutdownNow();
-    }
+    Assertions.assertTrue(bundled.isEmpty(), "No translated locale files should ship with LayMonitor");
+    Assertions.assertEquals("en_US", LayMonitorMessages.catalog().englishLocale());
+    Assertions.assertTrue(LayMonitorMessages.catalog().keys().stream()
+        .allMatch(key -> key.englishValue() != null));
   }
 
   @Test
