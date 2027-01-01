@@ -297,7 +297,7 @@ unavailable = "&f{command}&c non è disponibile su &f{platform}&c.&r"
 
 [command.runtime.action]
 audit_entry = "&7- &f{id}&7 [{state}] {summary}&r"
-audit_header = "&bAudit delle azioni di LayMonitor:&r"
+audit_header = "&bLayMonitor: audit delle azioni:&r"
 controller_unavailable = "&cIl controller d'azione non è disponibile.&r"
 no_description = "Nessuna descrizione d'azione fornita."
 
@@ -371,9 +371,9 @@ load_summary_pass = "&bTest di carico:&r &aPASS&r"
 report_failed = "&cScrittura del rapporto non riuscita: &f{reason}&r"
 report_not_written = "(non scritto)"
 report_path = "&bRapporto:&r {path}"
-run_start = "&bEsecuzione dei test di LayMonitor&r - piattaforma={platform} mc={minecraft} {threading}"
-summary_fail = "&bTest di LayMonitor:&r &cFAIL&r &7superati={pass} falliti={fail} avvisi={warn} saltati={skip}&r"
-summary_pass = "&bTest di LayMonitor:&r &aPASS&r &7superati={pass} falliti={fail} avvisi={warn} saltati={skip}&r"
+run_start = "&bLayMonitor: esecuzione dei test&r - piattaforma={platform} mc={minecraft} {threading}"
+summary_fail = "&bLayMonitor: test&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+summary_pass = "&bLayMonitor: test&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia con thread per regione)"
 threading_standard = ""
 
@@ -425,7 +425,7 @@ completed = "Ridotte {entities} entità in {chunks} chunk in {duration}"
 [benchmark]
 busy = "&cUn benchmark è già in esecuzione.&r"
 failed = "&cIl benchmark {name} non è riuscito: {reason}&r"
-header = "&8-=[ &bBenchmark LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor benchmark&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8in&r &7{duration}&r"
@@ -3279,7 +3279,7 @@ timing = "Regolazione: valori più bassi vengono eseguiti più spesso e possono 
 actions = "&7- Azioni: &f{registered}&7 registrate, &f{enabled}&7 abilitate&r"
 excluded = "&7- Escluse dalla suite di sviluppo: &f{incident}&7 (meta-azione ricorsiva), &f{unknown}&r"
 features = "&7- Funzioni: &f{registered}&7 registrate, &f{enabled}&7 abilitate, &f{active}&7 attive&r"
-header = "&bVerifica di sviluppo LayMonitor:&r"
+header = "&bLayMonitor: verifica di sviluppo:&r"
 samplers = "&7- Campionatori: &f{registered}&7 registrati&r"
 tweaks = "&7- Tweak: &f{registered}&7 registrati, &f{enabled}&7 abilitati, &f{active}&7 attivi&r"
 
@@ -3299,8 +3299,8 @@ starting = "&b[{index}/{total}] Avvio di {action}&r"
 failed = "&c[{index}/{total}] {action} non riuscita: {detail}&r"
 
 [dev.verify]
-complete = "&bVerifica di LayMonitor&r &7— completata.&r"
-header = "&bVerifica di LayMonitor&r &7— controlli sulle correzioni del ciclo di ottimizzazione&r"
+complete = "&bLayMonitor verifica&r &7— completata.&r"
+header = "&bLayMonitor verifica&r &7— controlli sulle correzioni del ciclo di ottimizzazione&r"
 
 [dev.verify.bridge]
 fail = "  &c[FAIL]&r &fnms-bridge&7 — {available} disponibili, {unavailable} non disponibili&r"
