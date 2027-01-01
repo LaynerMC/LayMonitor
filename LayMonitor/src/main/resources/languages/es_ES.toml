@@ -371,9 +371,9 @@ load_summary_pass = "&bPrueba de carga:&r &aPASS&r"
 report_failed = "&cNo se escribió el informe: &f{reason}&r"
 report_not_written = "(no escrito)"
 report_path = "&bInforme:&r {path}"
-run_start = "&bEjecución de pruebas de LayMonitor&r - platform={platform} mc={minecraft} {threading}"
-summary_fail = "&bPrueba de LayMonitor:&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
-summary_pass = "&bPrueba de LayMonitor:&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+run_start = "&bLayMonitor: ejecución de pruebas&r - platform={platform} mc={minecraft} {threading}"
+summary_fail = "&bLayMonitor: prueba&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+summary_pass = "&bLayMonitor: prueba&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia con hilos por región)"
 threading_standard = ""
 
@@ -3279,7 +3279,7 @@ timing = "Ajuste: los valores bajos se ejecutan con más frecuencia y pueden cos
 actions = "&7- Acciones: &f{registered}&7 registradas, &f{enabled}&7 activadas&r"
 excluded = "&7- Excluidas de la suite de desarrollo: &f{incident}&7 (metaacción recursiva), &f{unknown}&r"
 features = "&7- Funciones: &f{registered}&7 registradas, &f{enabled}&7 activadas, &f{active}&7 activas&r"
-header = "&bAuditoría de desarrollo de LayMonitor:&r"
+header = "&bLayMonitor: auditoría de desarrollo:&r"
 samplers = "&7- Muestreadores: &f{registered}&7 registrados&r"
 tweaks = "&7- Ajustes: &f{registered}&7 registrados, &f{enabled}&7 activados, &f{active}&7 activos&r"
 
@@ -3299,8 +3299,8 @@ starting = "&b[{index}/{total}] Iniciando {action}&r"
 failed = "&c[{index}/{total}] Falló {action}: {detail}&r"
 
 [dev.verify]
-complete = "&bVerificación de LayMonitor&r &7— completa.&r"
-header = "&bVerificación de LayMonitor&r &7— comprobaciones de las correcciones del barrido de optimización&r"
+complete = "&bLayMonitor verificación&r &7— completa.&r"
+header = "&bLayMonitor verificación&r &7— comprobaciones de las correcciones del barrido de optimización&r"
 
 [dev.verify.bridge]
 fail = "  &c[FAIL]&r &fnms-bridge&7 — {available} disponibles, {unavailable} no disponibles&r"
