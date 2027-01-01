@@ -425,7 +425,7 @@ completed = "Se recortaron {entities} entidades en {chunks} chunks en {duration}
 [benchmark]
 busy = "&cYa se está ejecutando una prueba.&r"
 failed = "&cLa prueba {name} falló: {reason}&r"
-header = "&8-=[ &bPrueba de rendimiento de LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor Prueba de rendimiento&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8en&r &7{duration}&r"
