@@ -54,7 +54,7 @@ class LayMonitorLanguageEditorTest {
 
   @BeforeAll
   static void readBundledFrenchLocale() throws Exception {
-    frenchLocale = Files.readAllBytes(Path.of("src/main/resources/languages/fr_FR.toml"));
+    frenchLocale = LayMonitorLanguageReference.englishCatalog().replace("# LayMonitor — en_US", "# LayMonitor — fr_FR").getBytes(StandardCharsets.UTF_8);
   }
 
   @BeforeEach
@@ -150,16 +150,16 @@ class LayMonitorLanguageEditorTest {
   }
 
   @Test
-  void selectsEveryRepositoryLocaleWithoutFallingBackToEnglish() throws Exception {
+  void selectsAnAdministratorProvidedLocaleWithoutBundlingIt() throws Exception {
     UUID player = UUID.randomUUID();
-    for (String locale : VolmitLocales.nonEnglish()) {
-      Path source = Path.of("src/main/resources/languages", locale + ".toml");
-      Files.write(directory.resolve("languages").resolve(locale + ".toml"), Files.readAllBytes(source));
+    Path customLocale = directory.resolve("languages/custom_TEST.toml");
+    Files.write(customLocale, frenchLocale);
 
-      languages.selectPlayer(player, locale).get(5, TimeUnit.SECONDS);
+    languages.selectPlayer(player, "custom_TEST").get(5, TimeUnit.SECONDS);
 
-      assertEquals(locale, languages.playerLocale(player).orElseThrow(), locale);
-    }
+    assertEquals("custom_TEST", languages.playerLocale(player).orElseThrow());
+    assertEquals("en_US", languages.defaultLocale());
+    assertTrue(Files.isRegularFile(customLocale));
   }
 
   @Test
