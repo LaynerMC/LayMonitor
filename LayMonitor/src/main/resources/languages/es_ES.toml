@@ -3285,7 +3285,7 @@ tweaks = "&7- Ajustes: &f{registered}&7 registrados, &f{enabled}&7 activados, &f
 
 [dev.suite]
 actions_none = "&eNo hay acciones directas activadas disponibles para la suite de pruebas de desarrollo.&r"
-finished = "&aLa suite de pruebas de desarrollo de LayMonitor ha finalizado.&r"
+finished = "&aLayMonitor: suite de pruebas de desarrollo finalizada.&r"
 queueing = "&7Poniendo en cola &f{count}&7 acciones directas de forma secuencial. Las metaacciones recursivas siguen excluidas.&r"
 scope = "&7Alcance de la suite de desarrollo: mundo=&f{world}&7, purgeRadius=&f{radius}&7 chunks.&r"
 uncovered = "&eAcciones activadas no cubiertas por esta suite: {actions}&r"
