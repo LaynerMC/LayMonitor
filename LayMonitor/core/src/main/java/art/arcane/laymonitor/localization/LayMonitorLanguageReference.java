@@ -7,11 +7,11 @@ import art.arcane.volmlib.util.localization.LanguageReferenceRenderer;
 import java.util.List;
 import java.util.Map;
 
-final class LayMonitorLanguageReference {
+public final class LayMonitorLanguageReference {
   private LayMonitorLanguageReference() {
   }
 
-  static String englishCatalog() {
+  public static String englishCatalog() {
     return EnglishReference.CONTENT;
   }
 
