@@ -297,7 +297,7 @@ unavailable = "&f{command}&c no está disponible en &f{platform}&c.&r"
 
 [command.runtime.action]
 audit_entry = "&7- &f{id}&7 [{state}] {summary}&r"
-audit_header = "&bAuditoría de acciones de LayMonitor:&r"
+audit_header = "&bLayMonitor: auditoría de acciones:&r"
 controller_unavailable = "&cEl controlador de acción no está disponible.&r"
 no_description = "No se proporciona una descripción de la acción."
 
