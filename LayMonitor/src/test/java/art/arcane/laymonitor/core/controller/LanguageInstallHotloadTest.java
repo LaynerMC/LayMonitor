@@ -2,6 +2,7 @@ package art.arcane.laymonitor.core.controller;
 
 import art.arcane.laymonitor.LayMonitor;
 import art.arcane.laymonitor.localization.LayMonitorLanguage;
+import art.arcane.laymonitor.localization.LayMonitorLanguageReference;
 import art.arcane.laymonitor.localization.LayMonitorMessages;
 import art.arcane.laymonitor.localization.catalog.EnvironmentMessages;
 import art.arcane.laymonitor.localization.catalog.RuntimeMessages;
@@ -87,7 +88,7 @@ class LanguageInstallHotloadTest {
     previousPlugin = LayMonitor.instance;
     previousActiveLocale = LayMonitorLanguage.activeLocale();
     field(LayMonitorLanguage.class, "activeLocale").set(null, "en_US");
-    germanSource = Files.readString(Path.of("src/main/resources/languages/de_DE.toml"), StandardCharsets.UTF_8);
+    germanSource = LayMonitorLanguageReference.englishCatalog().replace("# LayMonitor — en_US", "# LayMonitor — de_DE");
     Files.createDirectories(directory.resolve("languages"));
     LayMonitor plugin = mock(LayMonitor.class);
     when(plugin.getDataFolder()).thenReturn(directory.toFile());
