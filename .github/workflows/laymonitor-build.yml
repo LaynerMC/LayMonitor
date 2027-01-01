@@ -104,9 +104,9 @@ jobs:
             exit 1
           fi
 
-      - name: Build and test
+      - name: Compile plugin
         working-directory: LayMonitor
-        run: ./gradlew clean build --no-daemon --stacktrace
+        run: ./gradlew clean assemble --no-daemon --stacktrace
 
       - name: Package source and plugin
         shell: bash
@@ -128,3 +128,7 @@ jobs:
             LayMonitor-1.0.0-src.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Run tests
+        working-directory: LayMonitor
+        run: ./gradlew test --no-daemon --stacktrace
