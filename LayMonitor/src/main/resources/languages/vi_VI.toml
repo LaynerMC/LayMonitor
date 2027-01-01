@@ -3285,7 +3285,7 @@ tweaks = "&7- Tinh chỉnh: &f{registered}&7 đã đăng ký, &f{enabled}&7 đã
 
 [dev.suite]
 actions_none = "&eKhông có hành động trực tiếp nào được bật cho bộ kiểm thử dev.&r"
-finished = "&aBộ kiểm thử dev của LayMonitor đã hoàn tất.&r"
+finished = "&aLayMonitor: bộ kiểm thử phát triển đã hoàn tất.&r"
 queueing = "&7Xếp hàng &f{count}&7 hành động trực tiếp theo thứ tự. Các hành động meta đệ quy vẫn bị loại trừ.&r"
 scope = "&7Phạm vi bộ kiểm thử dev: world=&f{world}&7, purgeRadius=&f{radius}&7 chunk.&r"
 uncovered = "&eCác hành động đã bật nhưng không nằm trong bộ kiểm thử này: {actions}&r"
