@@ -425,7 +425,7 @@ completed = "Đã cắt giảm {entities} thực thể trên {chunks} chunk tron
 [benchmark]
 busy = "&cMột bài kiểm tra đang chạy.&r"
 failed = "&cBài kiểm tra {name} thất bại: {reason}&r"
-header = "&8-=[ &bKiểm tra hiệu năng LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor kiểm tra hiệu năng&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8trong&r &7{duration}&r"
@@ -3390,7 +3390,7 @@ memory_physical = "&bBộ nhớ vật lý - Tổng: {total} Trống: {free} Đã
 memory_virtual = "&bBộ nhớ ảo - Tổng: {total} Trống: {free} Đã dùng: {used}&r"
 platform = "&bPhiên bản: {version} - Nền tảng: {platform}&r"
 power_entry = "&b {value}&r"
-laymonitor_version = "&bPhiên bản LayMonitor: {version}&r"
+laymonitor_version = "&bLayMonitor phiên bản: {version}&r"
 sensor_entry = "&b {value}&r"
 server_type = "&bLoại máy chủ: {server}&r"
 server_uptime = "&bThời gian hoạt động của máy chủ: {uptime}&r"
