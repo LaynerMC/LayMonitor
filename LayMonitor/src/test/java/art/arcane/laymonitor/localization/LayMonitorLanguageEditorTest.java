@@ -18,10 +18,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
@@ -73,7 +76,7 @@ class LayMonitorLanguageEditorTest {
     LocalizationSnapshot english = LocalizationSnapshot.create(
         LocalizationCandidate.english(LayMonitorMessages.catalog(), PluralSelector.oneOther()));
     languages = new PluginLanguageService(new PluginLanguageService.Options(
-        directory.resolve("languages/language-preferences.properties"), VolmitLocales::all, () -> "en_US", () -> english,
+        directory.resolve("languages/language-preferences.properties"), this::selectableLocales, () -> "en_US", () -> english,
         options.loader()::load, (locale, snapshot) -> {
           throw new AssertionError("Editing must not select a server language");
         }, Logger.getLogger("LayMonitorLanguageEditorTest")));
@@ -96,6 +99,25 @@ class LayMonitorLanguageEditorTest {
     activeField.set(null, previousActiveLocale);
     LayMonitorLanguage.reloadCandidate(LocalizationCandidate.english(LayMonitorMessages.catalog(), PluralSelector.oneOther()));
     LayMonitor.instance = previous;
+  }
+
+  /**
+   * Mirrors {@code LayMonitorLanguage.availableLocales()} in production: every locale installed in the
+   * language folder is selectable, so administrators can provide locales that are not bundled.
+   */
+  private Collection<String> selectableLocales() {
+    LinkedHashSet<String> locales = new LinkedHashSet<>(VolmitLocales.all());
+    try (Stream<Path> children = Files.list(directory.resolve("languages"))) {
+      for (Path child : children.toList()) {
+        String fileName = child.getFileName().toString();
+        if (fileName.endsWith(".toml")) {
+          locales.add(fileName.substring(0, fileName.length() - ".toml".length()));
+        }
+      }
+    } catch (IOException unreadable) {
+      // Bundled locales remain available.
+    }
+    return locales;
   }
 
   @Test

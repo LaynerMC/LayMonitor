@@ -173,7 +173,12 @@ class LanguageInstallHotloadTest {
     Path german = languageFile("de_DE");
     Path english = languageFile("en_US");
     assertEquals("de_DE", languages.playerLocale(player).orElseThrow());
-    assertEquals(germanSource, Files.readString(directory.resolve("languages/.upstream/de_DE.toml")));
+    // English is the only upstream-published locale; selecting any other locale installs a local
+    // catalog template instead of downloading a translation, and only English mirrors upstream.
+    assertTrue(Files.isRegularFile(german));
+    assertEquals(LayMonitorLanguageReference.englishCatalog(),
+        Files.readString(directory.resolve("languages/.upstream/en_US.toml")));
+    assertFalse(Files.exists(directory.resolve("languages/.upstream/de_DE.toml")));
     assertTrue(Files.isRegularFile(english));
     assertTrue(prepareChanges(english, german).isEmpty(),
         "Installing catalogs must not prepare <missing>-to-template operator diffs");
