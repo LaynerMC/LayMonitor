@@ -297,7 +297,7 @@ unavailable = "&f{command}&c n'est pas disponible sur &f{platform}&c.&r"
 
 [command.runtime.action]
 audit_entry = "&7- &f{id}&7 [{state}] {summary}&r"
-audit_header = "&bAudit des actions LayMonitor :&r"
+audit_header = "&bLayMonitor : audit des actions :&r"
 controller_unavailable = "&cLe contrôleur d'action n'est pas disponible.&r"
 no_description = "Aucune description d'action n'a été fournie."
 
@@ -371,9 +371,9 @@ load_summary_pass = "&bTest de charge :&r &aPASS&r"
 report_failed = "&cÉchec de l'écriture du rapport : &f{reason}&r"
 report_not_written = "(non écrit)"
 report_path = "&bRapport:&r {path}"
-run_start = "&bTest LayMonitor&r - platform={platform} mc={minecraft} {threading}"
-summary_fail = "&bTest LayMonitor :&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
-summary_pass = "&bTest LayMonitor :&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+run_start = "&bLayMonitor : exécution des tests&r - platform={platform} mc={minecraft} {threading}"
+summary_fail = "&bLayMonitor : test&r &cFAIL&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
+summary_pass = "&bLayMonitor : test&r &aPASS&r &7pass={pass} fail={fail} warn={warn} skip={skip}&r"
 threading_folia = "(Folia, threads par région)"
 threading_standard = ""
 
@@ -425,7 +425,7 @@ completed = "{entities} entités élaguées dans {chunks} chunks en {duration}"
 [benchmark]
 busy = "&cUn test est déjà en cours.&r"
 failed = "&cLe test {name} a échoué : {reason}&r"
-header = "&8-=[ &bTest de performance LayMonitor&8 ]=-&r"
+header = "&8-=[ &bLayMonitor test de performance&8 ]=-&r"
 line = "&8 - &7{label}&8: &f{value}&r"
 line_scored = "&8 - &7{label}&8: &f{value}&r &8[&r{bar}&8]&r &b{score}&r &8|&r {rating}"
 overall = "&8 - &7{label}&8: &b{score}&r &8|&r {rating} &8en&r &7{duration}&r"
@@ -3279,7 +3279,7 @@ timing = "Réglage : des valeurs plus basses s'exécutent plus souvent et peuven
 actions = "&7- Actions : &f{registered}&7 enregistrées, &f{enabled}&7 activées&r"
 excluded = "&7- Exclues de la suite de développement : &f{incident}&7 (méta-action récursive), &f{unknown}&r"
 features = "&7- Fonctionnalités : &f{registered}&7 enregistrées, &f{enabled}&7 activées, &f{active}&7 actives&r"
-header = "&bAudit de développement LayMonitor :&r"
+header = "&bLayMonitor : audit de développement :&r"
 samplers = "&7- Échantillonneurs : &f{registered}&7 enregistrés&r"
 tweaks = "&7- Ajustements : &f{registered}&7 enregistrés, &f{enabled}&7 activés, &f{active}&7 actifs&r"
 
@@ -3299,8 +3299,8 @@ starting = "&b[{index}/{total}] Démarrage de {action}&r"
 failed = "&c[{index}/{total}] Échec de {action} : {detail}&r"
 
 [dev.verify]
-complete = "&bVérification LayMonitor&r &7— terminée.&r"
-header = "&bVérification LayMonitor&r &7— contrôles des correctifs de la passe d'optimisation&r"
+complete = "&bLayMonitor vérification&r &7— terminée.&r"
+header = "&bLayMonitor vérification&r &7— contrôles des correctifs de la passe d'optimisation&r"
 
 [dev.verify.bridge]
 fail = "  &c[FAIL]&r &fnms-bridge&7 — {available} disponibles, {unavailable} indisponibles&r"
