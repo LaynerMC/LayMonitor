@@ -3285,7 +3285,7 @@ tweaks = "&7- Usprawnienia: &f{registered}&7 zarejestrowanych, &f{enabled}&7 wł
 
 [dev.suite]
 actions_none = "&eNie ma włączonych bezpośrednich działań dla zestawu testów dev.&r"
-finished = "&aZestaw testów dev LayMonitor zakończony.&r"
+finished = "&aLayMonitor: zestaw testów deweloperskich zakończony.&r"
 queueing = "&7Kolejkowanie &f{count}&7 bezpośrednich działań po kolei. Rekurencyjne działania meta pozostają wyłączone.&r"
 scope = "&7Zakres zestawu dev: world=&f{world}&7, purgeRadius=&f{radius}&7 chunków.&r"
 uncovered = "&eWłączone działania nieobjęte niniejszym pakietem: {actions}&r"
