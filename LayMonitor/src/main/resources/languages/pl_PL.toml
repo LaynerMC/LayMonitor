@@ -271,7 +271,7 @@ renderer = "Moduł renderowania mapy do otwarcia"
 
 [command.parameter.test]
 confirm = "Musi być true; powoduje duże syntetyczne obciążenie świata 0"
-duration = "Sekundy na przebieg: najpierw z włączonym LayMonitor, potem z wyłączonym"
+duration = "Sekundy na przebieg: najpierw z włączonym LayMonitor, potem z wyłączonym LayMonitor"
 full = "Uruchom pełny zestaw testów dogłębnych"
 json = "Zapisz plik raportu JSON"
 players = "Liczba sztucznych graczy"
