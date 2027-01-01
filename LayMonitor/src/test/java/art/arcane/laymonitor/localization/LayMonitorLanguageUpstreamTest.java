@@ -94,49 +94,12 @@ class LayMonitorLanguageUpstreamTest {
   }
 
   @Test
-  void updateMergesTheBranchHeadWhileKeepingManualEditsAndCustomFiles() throws Exception {
-    files.put(REVISION_ONE + "/fr_FR", "# fr v1\n\n[environment]\nlaymonitor_version = \"Version LayMonitor {version}\"\n");
-    languages = selections();
-    UUID player = UUID.randomUUID();
-
-    languages.selectPlayer(player, "fr_FR").get(30, TimeUnit.SECONDS);
-
-    Path french = directory.resolve("languages/fr_FR.toml");
-    assertTrue(Files.isRegularFile(french));
-    assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/fr_FR.toml")));
-    assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/upstream.properties")));
-    assertEquals(new TextValue("Version LayMonitor {version}"), languages.snapshot(player).value(EnvironmentMessages.LAYMONITOR_VERSION));
-
-    Files.writeString(french, TomlLanguageEditor.upsertText(Files.readString(french),
-        EnvironmentMessages.LAYMONITOR_VERSION.id(), "Ma version LayMonitor {version}").content());
-    Path pirate = directory.resolve("languages/pirate.toml");
-    String pirateSource = "[meta]\nname = \"Pirate Speak\"\nbase = \"fr_FR\"\n";
-    Files.writeString(pirate, pirateSource);
-    revision.set(REVISION_TWO);
-    files.put(REVISION_TWO + "/fr_FR", "# fr v2\n\n[environment]\nlaymonitor_version = \"Version LayMonitor v2 {version}\"\n\n"
-        + "[command.description]\nmonitor = \"Surveiller le serveur\"\n");
-
-    LanguageUpstreamSync.SyncReport report = LayMonitorLanguage.updateAction().update().get(30, TimeUnit.SECONDS);
-
-    assertTrue(report.failure().isEmpty());
-    assertEquals(List.of("fr_FR"), report.changedLocales());
-    assertTrue(report.merged().get("fr_FR").kept().contains(EnvironmentMessages.LAYMONITOR_VERSION.id()));
-    assertTrue(report.merged().get("fr_FR").added().contains(CommandMessages.MONITOR_DESCRIPTION.id()));
-    String merged = Files.readString(french);
-    assertTrue(merged.startsWith("# fr v2\n"));
-    assertTrue(merged.contains("Ma version LayMonitor {version}"));
-    assertTrue(merged.contains("Surveiller le serveur"));
-    assertFalse(merged.contains("Version LayMonitor v2"));
-    assertTrue(Files.readString(directory.resolve("languages/.upstream/fr_FR.toml")).contains("Version LayMonitor v2"));
-    assertEquals(pirateSource, Files.readString(pirate));
-    assertEquals(new TextValue("Surveiller le serveur"), languages.snapshot(player).value(CommandMessages.MONITOR_DESCRIPTION));
-    assertEquals(REVISION_TWO, LayMonitorLanguage.upstreamStatus().orElseThrow().revision().orElseThrow());
-
-    LanguageUpstreamSync.SyncReport unchanged = LayMonitorLanguage.updateAction().update().get(30, TimeUnit.SECONDS);
-
-    assertTrue(unchanged.unchanged());
-    assertTrue(unchanged.changedLocales().isEmpty());
-    assertEquals(merged, Files.readString(french));
+  void englishIsTheOnlyPublishedDownloadableLanguage() {
+    assertEquals(List.of("en_US"), LayMonitorLanguage.availableLocales());
+    assertFalse(LayMonitorLanguage.isRepositoryLocale("de_DE"));
+    assertFalse(LayMonitorLanguage.isRepositoryLocale("es_ES"));
+    assertFalse(LayMonitorLanguage.isRepositoryLocale("fr_FR"));
+    assertTrue(LayMonitorLanguage.requestInstall("fr_FR").isCompletedExceptionally());
   }
 
   @Test
@@ -153,7 +116,7 @@ class LayMonitorLanguageUpstreamTest {
     assertEquals(new TextValue("Surveiller"), pirate.value(CommandMessages.MONITOR_DESCRIPTION));
     assertEquals(EnvironmentMessages.SERVER_TYPE.englishValue(), pirate.value(EnvironmentMessages.SERVER_TYPE));
     assertTrue(LayMonitorLanguage.availableLocales().contains("pirate"));
-    assertTrue(LayMonitorLanguage.availableLocales().contains("de_DE"));
+    assertFalse(LayMonitorLanguage.availableLocales().contains("de_DE"));
     assertEquals("Pirate Speak", LayMonitorLanguage.localeDisplayName("pirate"));
     assertEquals("Pirate Speak", LayMonitorLanguage.displayNames().displayName("pirate"));
     assertNull(LayMonitorLanguage.displayNames().displayName("fr_FR"));
